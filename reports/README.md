@@ -18,8 +18,10 @@ It does not contain an implemented research optimization or a performance verdic
 - `results/gpu-power-state.txt`, `cpu-hardware.txt`: original development hardware
   diagnostics. Fresh runs include their own per-case telemetry.
 - `figures/`: current baseline latency and synthetic expert occupancy plots.
+- `results/l4-2026-11-28/`: the same 18 cases and stage profile rerun on an NVIDIA L4
+  in Google Cloud from clean commit `f550cf0`, with its own figures and README.
 
-The report uses the fresh run. Both sets are preliminary laptop/WSL measurements,
+The report uses the fresh run. Both laptop sets are preliminary laptop/WSL measurements,
 not target-cluster, actual decode, pretrained quality or production-performance claims.
 Wall and CUDA-event clocks are retained separately. Bands show p10-p90 timing
 samples, not confidence intervals from independent workload trials.
