@@ -20,6 +20,8 @@ It does not contain an implemented research optimization or a performance verdic
 - `figures/`: current baseline latency and synthetic expert occupancy plots.
 - `results/l4-2026-11-28/`: the same 18 cases and stage profile rerun on an NVIDIA L4
   in Google Cloud from clean commit `f550cf0`, with its own figures and README.
+- `results/l4-graph-2026-12-01/`: the 18 cases on a second L4 with grouped CUDA-graph
+  timing, plus a split of eager latency into GPU busy time and idle launch gaps.
 
 The report uses the fresh run. Both laptop sets are preliminary laptop/WSL measurements,
 not target-cluster, actual decode, pretrained quality or production-performance claims.
