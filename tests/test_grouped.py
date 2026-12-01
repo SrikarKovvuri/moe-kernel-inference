@@ -65,12 +65,17 @@ def test_grouped_benchmark_and_profile_end_to_end(tmp_path):
             "1",
             "--repetitions",
             "2",
+            "--graph",
             "--output",
             str(tmp_path / "bench.json"),
         ]
     )
     assert result["status"] == "complete"
     assert all(r["correctness"]["passed"] for r in result["results"])
+    for r in result["results"]:
+        assert r["graph_timing"]["mode"] == "cuda_graph"
+        assert r["graph_timing"]["output_identical_to_eager"]
+        assert len(r["graph_timing"]["cuda_event"]["samples_ms"]) == 2
     result = profile(
         [
             "--preset",

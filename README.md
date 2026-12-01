@@ -74,6 +74,12 @@ small token counts are not actual decode and large counts are not model prefill.
 Both synchronized wall time and CUDA-event samples are retained. Isolated stage
 medians must not be summed into an end-to-end latency claim.
 
+Add `--graph` to the benchmark to also time `triton_grouped` as a replayed CUDA graph
+(`graph_timing`). Replay removes Python launch gaps between the dispatch and Triton
+launches; the PyTorch loop synchronizes with the host and is timed eagerly only.
+`python scripts/profile_overhead.py` splits eager latency into GPU busy time and idle
+launch gaps at T=1 and T=8.
+
 ## Midpoint evidence and remaining work
 
 Read the [midpoint report](reports/midpoint-report.md), [PDF](reports/midpoint-report.pdf),

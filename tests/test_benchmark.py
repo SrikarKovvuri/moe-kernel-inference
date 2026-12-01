@@ -50,3 +50,8 @@ def test_grouped_baseline_rejects_cpu_execution(tmp_path):
                 str(tmp_path / "run.json"),
             ]
         )
+
+
+def test_graph_timing_rejects_cpu_execution(tmp_path):
+    with pytest.raises(SystemExit):
+        main(["--device", "cpu", "--graph", "--output", str(tmp_path / "run.json")])

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import torch
 
-from phasemoe.benchmark import environment, gpu_telemetry, measure, write_json
+from phasemoe.benchmark import capture_graph, environment, gpu_telemetry, measure, write_json
 from phasemoe.config import MoEConfig
 from phasemoe.grouped import CONFIG, moe_grouped
 from phasemoe.reference import ExpertWeights, validate_inputs
@@ -34,21 +34,6 @@ def make_block(config, tokens, distribution, seed):
     x = x.to(device="cuda", dtype=torch.bfloat16)
     validate_inputs(x, weights, routing)
     return routing, partial(moe_grouped, x, weights, routing)
-
-
-def capture(fn):
-    side = torch.cuda.Stream()
-    side.wait_stream(torch.cuda.current_stream())
-    with torch.cuda.stream(side):
-        for _ in range(3):
-            fn()
-    torch.cuda.current_stream().wait_stream(side)
-    graph = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph):
-        out = fn()
-    graph.replay()
-    torch.cuda.synchronize()
-    return graph, out
 
 
 def gpu_activity(fn, calls):
@@ -117,7 +102,7 @@ def main(argv=None):
         routing, block = make_block(config, tokens, args.distribution, args.seed)
         case = {"tokens": tokens, "routing": routing, "block": block, "expected": block()}
         try:
-            case["graph"], case["out"] = capture(block)
+            case["graph"], case["out"] = capture_graph(block)
             case["graph_error"] = None
         except RuntimeError as exc:
             case.update(graph=None, out=None, graph_error=f"{type(exc).__name__}: {exc}")
