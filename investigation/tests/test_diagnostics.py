@@ -7,6 +7,7 @@ import torch
 from phasemoe.config import MoEConfig
 from phasemoe.reference import ExpertWeights, moe_oracle
 
+from analytical import estimate
 from common import errors, independent_reference, summary
 from workloads import describe, make_route, real_routes
 
@@ -56,3 +57,14 @@ def test_metrics_detect_errors():
     assert not errors(torch.tensor([float("nan")]), torch.zeros(1))["passed"]
     assert not errors(torch.ones(3), torch.zeros(3))["passed"]
     assert summary([1, 2, 3])["stddev_ms"] == 1
+
+
+def test_analytical_singleton_and_heavy_extremes():
+    singles = estimate([1] * 64, tokens=8)
+    assert singles["down_weight_matrix_bytes"] == 4 * 1024**2
+    assert singles["hybrid_projected_write_read_saved_bytes"] == 64 * 8192
+    assert singles["grouped_down_logical_weight_bytes"] == singles["fused_down_logical_weight_bytes"]
+    heavy = estimate([64] * 64, tokens=512)
+    assert heavy["fused_down_logical_weight_bytes"] == 16 * heavy["grouped_down_logical_weight_bytes"]
+    assert heavy["hybrid_down_logical_weight_bytes"] == heavy["grouped_down_logical_weight_bytes"]
+    assert heavy["hybrid_projected_write_read_saved_bytes"] == 0

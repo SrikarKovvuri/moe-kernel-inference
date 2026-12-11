@@ -70,6 +70,14 @@ def stage_functions(x, weights, route, cfg):
     hidden = project_gate_up(x, weights, route, packed, ends, cfg)
     projected_all = project_down(hidden, weights, route, packed, ends, cfg, 0)
     projected_heavy = project_down(hidden, weights, route, packed, ends, cfg, 1)
+    fixed_output = combine(hidden, weights, projected_all, route, packed, cfg, 0)
+
+    def ideal_precomputed_down_combine():
+        # Diagnostic optimistic bound for these FIXED inputs only, never deployment.
+        current_packed, current_ends = prepare(route, cfg)
+        project_gate_up(x, weights, route, current_packed, current_ends, cfg)
+        return fixed_output
+
     functions = {
         "metadata_pack_and_tiles": partial(prepare, route, cfg),
         "metadata_pack_only": partial(pack_routes, route),
@@ -81,6 +89,7 @@ def stage_functions(x, weights, route, cfg):
         "combine_hybrid": partial(combine, hidden, weights, projected_heavy, route, packed, cfg, 1),
         "combine_fused": partial(combine, hidden, weights, hidden, route, packed, cfg, 1, True),
         "classification_only_diagnostic": lambda: (packed.counts > 0) & (packed.counts <= 1),
+        "ideal_precomputed_down_combine": ideal_precomputed_down_combine,
     }
     for strategy in ("grouped", "hybrid", "fused"):
         functions["full_" + strategy] = partial(moe_triton, x, weights, route, strategy=strategy, config=cfg)

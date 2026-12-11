@@ -67,3 +67,27 @@
   variants report zero spills. Default compiler pipeline stages=3. These are
   static/compiler facts, not achieved occupancy or DRAM-counter measurements.
 - Randomized full-block sweep started next; profiler is disabled during timing.
+
+## Randomized workload and stage measurements
+
+- `python investigation/benchmarks.py full --output investigation/raw_results/controlled-full.json`:
+  completed 186 rows: 62 workload configurations across three route/input/order
+  seeds, each with 100 randomized rounds comparing three strategies. All timed
+  standard-scale inputs passed the independent FP32 check. No configuration had
+  a hybrid speedup above 1.02 on both clocks in all three trials. This descriptive
+  threshold is not a prespecified statistical significance test.
+- `python investigation/benchmarks.py stages --output investigation/raw_results/controlled-stages.json`:
+  completed 24 rows, eight workloads and three seeds. Prepared metadata and an
+  artificial precomputed-down-output control establish the size of shared
+  overhead and an optimistic benefit ceiling. Isolated stage medians must not be
+  added to reconstruct end-to-end time. The latter control is not deployable.
+- At T=512 with no singleton experts, hybrid down has essentially the same work
+  as grouped down, but hybrid combine is slower. Source inspection identifies
+  its retained expert lookup and runtime branch; no extra classification kernel
+  or CPU count transfer appears in the original execution path.
+- `python -m ruff check investigation`: passed.
+- `python -m pytest -q -c investigation/pyproject.toml investigation/tests`:
+  41 CPU tests passed, including analytical workload-conservation/traffic checks.
+- `python investigation/run_remaining.py`: started sequential isolated ablations,
+  parameter sensitivity, graph controls, empirical calibration and fresh-cache
+  first-call measurements. These runs do not overlap on the GPU.
