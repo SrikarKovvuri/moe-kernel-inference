@@ -35,3 +35,7 @@ jobs:
         run: python -m ruff check occupancy_specialized_down
       - name: Test down-projection experiment infrastructure on CPU
         run: python -m pytest -q -c occupancy_specialized_down/pyproject.toml occupancy_specialized_down/tests
+      - name: Check mixed-batch routes, packing and assignment-order reference
+        run: |
+          python -m ruff check mixed_batch_bucketing
+          python -m pytest -q -c mixed_batch_bucketing/pyproject.toml mixed_batch_bucketing/tests
