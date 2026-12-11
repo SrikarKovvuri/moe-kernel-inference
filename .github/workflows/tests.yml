@@ -20,7 +20,9 @@ jobs:
       - run: python -m phasemoe.benchmark --tokens 1 8 --warmup 1 --repetitions 3 --output runs/ci-smoke.json
       - name: Lint historical approach 1
         working-directory: approach_1_individual_kernel_fusion
-        run: python -m ruff check src tests
+        run: python -m ruff check src tests verify_snapshot.py
+      - name: Verify historical approach 1 provenance
+        run: python approach_1_individual_kernel_fusion/verify_snapshot.py
       - name: Test historical approach 1 separately
         run: bash approach_1_individual_kernel_fusion/run.sh test
       - name: Smoke-test historical approach 1 on CPU

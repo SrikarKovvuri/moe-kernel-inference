@@ -1,9 +1,17 @@
-# PhaseMoE midpoint checkpoint
+# PhaseMoE: midpoint baseline and experiments
 
-This checkpoint establishes and characterizes an OLMoE-shaped MoE baseline.
+The root project preserves the conservative midpoint checkpoint, which establishes
+and characterizes an OLMoE-shaped MoE baseline.
 The team's second-half research is to independently design, implement and evaluate
 GPU execution strategies for uneven expert workloads. No proposed optimization or
-optimization speedup is part of this checkpoint.
+optimization speedup is part of that baseline checkpoint.
+
+The original brute-force fusion experiment is separately available in
+[approach_1_individual_kernel_fusion](approach_1_individual_kernel_fusion/README.md),
+with its original source, tests, raw measurements, and an isolated runner. It is a
+historical attempt with negative results, not a finished research contribution.
+The commands below run the root baseline; approach-specific commands are in that
+folder's README. Neither package imports the other.
 
 ## What is implemented
 
@@ -18,7 +26,8 @@ All active experts use the same grouped projection path. The retained baseline
 is extracted from the existing grouped implementation, not a new optimization.
 Its gate/up stage computes both projections and SiLU multiplication in one launch;
 its down projection materializes every routed row before output reduction.
-There is no selectable strategy, threshold policy, alternative dispatcher or tuning tool.
+The root baseline has no selectable strategy, threshold policy, alternative
+dispatcher or tuning tool.
 See [baseline design](docs/baseline-design.md) for the exact scope and limitations.
 
 The PyTorch reference loops over experts; it is **not** a grouped-GEMM implementation.

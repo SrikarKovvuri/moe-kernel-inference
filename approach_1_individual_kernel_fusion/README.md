@@ -64,3 +64,55 @@ are exploratory and need controlled clocks and stronger controls for new claims.
 Root CI runs this project's CPU tests in a separate process with its own import
 path, in addition to the unchanged baseline tests. Neither project requires
 installing the other package.
+
+## Original measurements and interpretation
+
+[results/olmoe-bf16-initial.json](results/olmoe-bf16-initial.json) is the original
+60-case artifact, including raw samples, correctness, environment, and all four
+backends (PyTorch, grouped, hybrid, uniformly fused). It was recovered unchanged
+from Git, not regenerated during this restoration. The measured source revision
+is the same `386b9ce` snapshot restored here.
+
+For synthetic uniform routing, median CUDA-event **full expert-block** latency
+was 60.003 ms grouped versus 65.762 ms uniformly fused at 8 tokens (about 9.6%
+slower). At 512 tokens it was 96.593 ms versus 314.802 ms (3.26x slower).
+These numbers include packing, allocation, gate/up, activation, down projection,
+and combination, but exclude router selection, attention, normalization, and
+checkpoint loading. They are not full-model latency.
+
+The run used OLMoE dimensions (64 experts, top-8, H=2048, I=1024), random weights,
+BF16 storage and FP32 accumulation, eager execution, 20 warmups and 100 samples.
+Hardware was an RTX 4060 Laptop under WSL2, with PyTorch 2.9.0+cu128 and Triton 3.5.0.
+The [historical power diagnostic](results/gpu-power-state.txt) reports P8,
+210 MHz SM, 405 MHz memory, a 15 W limit, and active software power/thermal caps.
+Clocks were not locked, backend order was fixed, and no Nsight memory counters
+were collected. These exploratory results do not establish performance on the
+target cluster GPUs or against production MoE implementations.
+
+At H=2048, avoiding a BF16 projected row's write plus read saves 8 KiB per
+assignment; an expert's I-by-H down-weight matrix is 4 MiB. The 8-token uniform
+case has 26 singleton experts: 208 KiB of potentially avoided intermediate
+traffic versus 104 MiB of their down-weight tensors. These are tensor-size
+calculations, not measured DRAM transfers. Reduced weight reuse, scalar reduction
+costs, and weaker Tensor Core use are hypotheses for the slowdown, not proven
+causes. The experiment does not justify treating fusion as universally beneficial
+or harmful, or prescribing a future threshold policy.
+
+## Provenance and restoration validation
+
+[source-manifest.json](source-manifest.json) records the original Git revision,
+path and SHA-256 for all ten recovered source/config/test files and three evidence
+files. The runner, this README, and verification tool are new additions. LF line
+endings are enforced locally so recovered file hashes survive Windows checkouts.
+Verify the snapshot without installing dependencies:
+
+```sh
+python approach_1_individual_kernel_fusion/verify_snapshot.py
+```
+
+During restoration, the original suite passed **125 tests** on the existing
+Linux/WSL CUDA environment (PyTorch 2.9.0+cu128, Triton 3.5.0, RTX 4060 Laptop).
+The runner also passed all **24 tiny BF16 GPU smoke cases** across grouped/fused
+execution, empty/nonempty inputs and three routing distributions. These checks
+verify correctness and wiring; their short timings are not new performance evidence.
+The root baseline suite separately passed all **72 tests** after restoration.

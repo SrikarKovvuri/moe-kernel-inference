@@ -1,0 +1,83 @@
+{
+  "description": "Byte-identical historical source, tests, configuration and evidence. New README, runner and verification tooling are not original experiment files.",
+  "files": [
+    {
+      "path": "pyproject.toml",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "pyproject.toml",
+      "sha256": "dff7effa76fa406db89d5546ce908eb2b1d3754399cbb059df3388f0f8223fef"
+    },
+    {
+      "path": "src/phasemoe/__init__.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/__init__.py",
+      "sha256": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d"
+    },
+    {
+      "path": "src/phasemoe/benchmark.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/benchmark.py",
+      "sha256": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde"
+    },
+    {
+      "path": "src/phasemoe/config.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/config.py",
+      "sha256": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45"
+    },
+    {
+      "path": "src/phasemoe/reference.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/reference.py",
+      "sha256": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651"
+    },
+    {
+      "path": "src/phasemoe/routing.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/routing.py",
+      "sha256": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e"
+    },
+    {
+      "path": "src/phasemoe/triton_backend.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "src/phasemoe/triton_backend.py",
+      "sha256": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9"
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "tests/test_benchmark.py",
+      "sha256": "07ca2cb69a0aa36f013a772371fcd835cc12e8f5cfb8f1a8ec2db925607c02cb"
+    },
+    {
+      "path": "tests/test_reference.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "tests/test_reference.py",
+      "sha256": "a538629bb8019c434206937f8d33640d88c46095a776e08ecaa87d0b70a9ce33"
+    },
+    {
+      "path": "tests/test_triton.py",
+      "source_revision": "386b9ce9bc902cd4dbbde7d5fe28eeaa535ae446",
+      "source_path": "tests/test_triton.py",
+      "sha256": "b43a1215217800fadcec51e2dea7f7a8644511342ad43c84fd197717b96865db"
+    },
+    {
+      "path": "results/olmoe-bf16-initial.json",
+      "source_revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+      "source_path": "reports/results/olmoe-bf16-initial.json",
+      "sha256": "07f57c3bc3e053823558fafddc7c07abaa62093eff53d78c974a48c6785c83bc"
+    },
+    {
+      "path": "results/gpu-power-state.txt",
+      "source_revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+      "source_path": "reports/results/gpu-power-state.txt",
+      "sha256": "f9053a0daf321df3b5ef16f3aa64a7938218bafdae7d557b50c6dd6d958b33cd"
+    },
+    {
+      "path": "results/cpu-hardware.txt",
+      "source_revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+      "source_path": "reports/results/cpu-hardware.txt",
+      "sha256": "0e664c3541f9f568779c5710b0d4e3a5c4dc5783e30f01da83590c615225e176"
+    }
+  ]
+}
