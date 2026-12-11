@@ -17,3 +17,26 @@
 
 The initial evidence records the previous Git HEAD plus dirty-tree status and
 exact source hashes. The first experiment commit preserves those source versions.
+
+## Analysis and matched-row diagnostic (before confirmation)
+
+The primary decision rule is unchanged. Five CPU tests check that a faster library
+baseline, one bad seed, missing wall-clock gains or duplicated seeds prevent a
+false repeatability claim. The analysis validates the frozen measured source and
+configuration choices before producing a decision.
+
+An additional diagnostic will compare RM=1,2 (M=2) and RM=1,2,4 (M=4), for
+E=1,8,32,64, at the **same** BN=32, BK=64, four warps, three stages. These variants
+already belong to the declared tuning catalog. This holds every tile parameter
+except the number of shared rows fixed; comparing independently tuned family
+winners alone cannot attribute a difference to row sharing. It uses seeds
+0,11,22 and the same eager/graph repetitions. It does not choose configurations,
+change the primary decision, or add an optimization family.
+
+## Bounded tuning frozen
+
+The full seed-101 run completed all 30 shapes and 1,790 attempted candidate/control
+measurements. Its complete per-family choices and best specialized family are
+stored in `raw_results/tuning.json`. The best specialized family was `fixed_dot`
+for every shape. The source, catalog and choices are checkpointed before running
+the three confirmation seeds. No candidate is selected using confirmation data.

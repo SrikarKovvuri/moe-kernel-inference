@@ -23,7 +23,16 @@ python occupancy_specialized_down/probe_backends.py --output runs/down/backends.
 python investigation/benchmarks.py ablations --output runs/down/reproduction-legacy.json
 python occupancy_specialized_down/run_experiment.py tune --output runs/down/tuning.json
 python occupancy_specialized_down/run_experiment.py confirm --tuning runs/down/tuning.json --output runs/down/confirmation.json
+python occupancy_specialized_down/row_reuse.py --output runs/down/row-reuse.json
+python occupancy_specialized_down/summarize.py --tuning runs/down/tuning.json --confirmation runs/down/confirmation.json --output-dir runs/down/reports
 ```
+
+Or run `bash occupancy_specialized_down/reproduce.sh runs/new-down-run` for the
+whole isolated experiment, including environment capture and correctness. The
+output directory must be new. `PYTHON=/path/to/python` selects a virtual environment.
+The matched-row diagnostic holds BN/BK/warps/stages fixed and does not affect the
+registered specialization decision. `verify_results.py` audits the checked-in
+evidence and Git provenance without running GPU benchmarks.
 
 CPU-only CI runs the data-layout/oracle tests and skips CUDA kernel tests. GPU
 tests cover every kernel family, full dimensions, masked dimension tails, empty
