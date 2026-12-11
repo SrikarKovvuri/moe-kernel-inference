@@ -5,9 +5,14 @@ original midpoint, historical fusion kernels and investigation results. It tests
 only packed BF16 `[M,1024] @ [1024,2048]` expert down projections. M is the number
 of assignments to **one expert**, not the inference batch size.
 
-Read the [request](request.md) and [registered plan](PLAN.md). The bounded
-[configuration catalog](tuning-catalog.json) is fixed before confirmation. No
-speedup or dispatch policy is established by the initial smoke run.
+**Result: keep grouped GEMM for every tested occupancy.** None of the 30 shapes
+passed the registered repeatability threshold against the strongest baseline.
+See the [short report, table and plot](reports/report.md).
+
+The [request](request.md), [registered plan](PLAN.md) and bounded
+[configuration catalog](tuning-catalog.json) define the experiment. Tuning choices
+were committed before confirmation. The original midpoint and historical kernels
+are unchanged; these experimental kernels are not imported by the root package.
 
 ## Reproduce
 
@@ -66,11 +71,20 @@ persistent scheduling.
 ## Evidence
 
 - [Local environment](environment/local.json), [backend probe](environment/backends.json).
-- [Raw measurements and telemetry](raw_results/), including original-control
-  reproduction and a first-configuration smoke test.
+- [Raw measurements and telemetry](raw_results/): legacy reproduction, smoke,
+  1,790 bounded tuning measurements, 90 confirmation rows and 24 matched-row trials.
+- [Per-baseline comparisons](reports/baseline-comparisons.csv),
+  [per-family comparisons](reports/family-comparisons.csv),
+  [matched row-sharing comparisons](reports/matched-row-reuse.csv), and
+  [frozen configurations/compiler resources](reports/selected-configurations.csv).
+- [Decision](reports/decisions.json) and [evidence audit](reports/evidence-verification.json).
 - [Experiment log](EXPERIMENT_LOG.md). Timing JSON retains samples, trial order,
   correctness, compiler resources, source hashes and Git state.
 
 Graphs replay 16 calls for E<=8 and four otherwise. Per-call and unscaled samples
 are both retained. They are a separate warm repeated-call control, not estimates
 of cold-cache latency or complete model inference.
+
+The conditional dispatcher was skipped because no isolated candidate qualified.
+The reproducibility runner also stops at the isolated decision; a future run that
+finds qualifying pairs still needs a mixed-workload experiment before deployment.

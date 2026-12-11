@@ -1,6 +1,7 @@
 """Isolate this experiment while reusing immutable investigation utilities."""
 
 import hashlib
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,8 @@ class ExperimentRecord(Record):
         super().__init__(path, kind, args)
         self.data["source_sha256_lf"].update({str(p.relative_to(ROOT)): hashlib.sha256(
             p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sorted(BASE.rglob("*.py"))})
-        self.data["environment_file"] = "occupancy_specialized_down/environment/local.json"
+        self.data["environment_file"] = os.environ.get(
+            "PHASEMOE_INVESTIGATION_ENVIRONMENT", "occupancy_specialized_down/environment/local.json")
         self.save()
 
 

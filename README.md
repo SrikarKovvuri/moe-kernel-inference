@@ -17,6 +17,12 @@ The separate [implementation and performance investigation](investigation/README
 audits that attempt with independent correctness checks, controlled experiments,
 and profiling. It preserves the original kernels and labels diagnostic code separately.
 
+The [occupancy-specialized down-projection experiment](occupancy_specialized_down/README.md)
+tests M=1..64 tokens per expert against tuned grouped baselines on the local RTX 4060.
+No tested specialization passed the three-trial repeatability threshold; its
+[report](occupancy_specialized_down/reports/report.md) includes the complete table,
+plot, raw measurements and reproduction commands. It is isolated from the midpoint.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,

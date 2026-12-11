@@ -8,7 +8,8 @@
   ],
   "input_sha256": {
     "occupancy_specialized_down/raw_results/tuning.json": "80f11d14ef3067ed6fb7d7f83de06768da4f1c22d05ee14855ac8e767803e1c4",
-    "occupancy_specialized_down/raw_results/confirmation.json": "a9eaa09e16f2489bf83b0a3ac04891c1a199dbf0ad12314c8f8c4bdd1394eac6"
+    "occupancy_specialized_down/raw_results/confirmation.json": "a9eaa09e16f2489bf83b0a3ac04891c1a199dbf0ad12314c8f8c4bdd1394eac6",
+    "occupancy_specialized_down/raw_results/row-reuse.json": "30f344b1fd3278d04f75cc054404d7cb29a1639a7dbc6508e448b3f798f87a6e"
   },
   "cases": [
     {
@@ -3657,6 +3658,55 @@
       },
       "clocks.current.memory [MHz]": {
         "min": 7001.0,
+        "median": 8001.0,
+        "max": 8001.0
+      }
+    }
+  },
+  "row_reuse_telemetry": {
+    "samples": 25,
+    "samples_utilization_ge_50pct": 22,
+    "filter_note": "Whole-run samples, including validation/warmups; not per-kernel telemetry",
+    "all_samples": {
+      "temperature.gpu": {
+        "min": 42.8,
+        "median": 51.6,
+        "max": 56.1
+      },
+      "power.draw [W]": {
+        "min": 8.44,
+        "median": 52.88,
+        "max": 59.38
+      },
+      "clocks.current.sm [MHz]": {
+        "min": 315.0,
+        "median": 1725.0,
+        "max": 2580.0
+      },
+      "clocks.current.memory [MHz]": {
+        "min": 6001.0,
+        "median": 8001.0,
+        "max": 8001.0
+      }
+    },
+    "utilization_ge_50pct": {
+      "temperature.gpu": {
+        "min": 49.5,
+        "median": 51.55,
+        "max": 56.1
+      },
+      "power.draw [W]": {
+        "min": 9.64,
+        "median": 53.055,
+        "max": 59.38
+      },
+      "clocks.current.sm [MHz]": {
+        "min": 315.0,
+        "median": 1687.5,
+        "max": 2580.0
+      },
+      "clocks.current.memory [MHz]": {
+        "min": 6001.0,
         "median": 8001.0,
         "max": 8001.0
       }

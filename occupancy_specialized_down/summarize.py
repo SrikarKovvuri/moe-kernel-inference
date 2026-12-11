@@ -143,6 +143,8 @@ def main():
               "cases": cases, "eligible_pairs": [[r["tokens_per_expert"], r["active_experts"]]
                                                    for r in cases if r["dispatch_eligible"]],
               "telemetry": telemetry_summary(args.confirmation.with_suffix(".telemetry.csv"))}
+    if args.row_reuse:
+        result["row_reuse_telemetry"] = telemetry_summary(args.row_reuse.with_suffix(".telemetry.csv"))
     (args.output_dir / "decisions.json").write_text(json.dumps(result, indent=2) + "\n")
     plot(cases, args.output_dir / "speedup-vs-occupancy.png")
     table = ["| M | Experts | Weight MiB | Grouped µs | Specialized µs | Speedup (trial range) | Graph winner |",

@@ -53,3 +53,22 @@ that other specialized algorithms cannot win.
 `reports/decisions.json` and the generated CSV files retain comparisons against
 each baseline as well as the conservative fastest-baseline control. The matched
 SIMT diagnostic follows without changing this primary selection or decision.
+
+After all GPU measurements finished, the reproducibility runner gained an
+environment-record override so a new run points to its freshly captured host
+environment. This changes provenance metadata only. The two primary timing
+artifacts still record identical measured harness/kernel hashes, preserved in
+the earlier checkpoints; no kernels or timing loops were changed.
+
+## Matched row sharing and final validation
+
+All 24 matched-row workload/trial rows passed. With BN/BK=32/64 held fixed,
+M=2/E=8 gains 1.358x by sharing two rows; M=4/E=8 gains 1.371x for two rows and
+1.166x for four. Absolute latencies and clocks vary substantially, so the report
+uses paired within-trial comparisons and preserves every sample/outlier. These
+SIMT improvements do not change the primary no-specialization decision.
+
+Final local validation: 31 tests passed in 7.26 s; Ruff passed. The evidence
+verifier checked 353,160 timing scalar samples, frozen tuning choices and every
+source hash in the five timing artifacts against Git history. Original source
+and results remain unchanged. The one scientific plot was visually inspected.
