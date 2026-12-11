@@ -35,3 +35,32 @@ PYTHONPATH="$PWD/src" python -m phasemoe.benchmark \
 The historical reference predates the root baseline's autocast precision fix.
 Keep ambient autocast disabled, as in the standalone CLI. Preserving this snapshot
 does not incorporate later fixes or imply that the original strategy was optimal.
+
+## Tests and reproduction
+
+The original three test files are also preserved. They cover the reference,
+routing, benchmark protocol, and GPU correctness for grouped, fused, and hybrid
+modes, including empty inputs, tails, routing distributions and three dtypes.
+CPU-only environments skip CUDA tests.
+
+The Linux/WSL runner selects this folder's package explicitly and works from any
+working directory. Set `PYTHON` to an absolute interpreter path if needed:
+
+```sh
+bash approach_1_individual_kernel_fusion/run.sh test
+bash approach_1_individual_kernel_fusion/run.sh cpu-smoke
+bash approach_1_individual_kernel_fusion/run.sh gpu-smoke
+bash approach_1_individual_kernel_fusion/run.sh benchmark
+```
+
+`gpu-smoke` checks tiny BF16 grouped/fused workloads; it is not performance
+evidence. `benchmark` runs OLMoE dimensions with 20 warmups and 100 samples,
+comparing grouped with uniform fusion across five token counts and three routing
+distributions. It validates each case before timing. Extra CLI arguments can
+override these defaults. Generated JSON files stay in this folder's ignored
+`runs/` directory. The historical benchmark uses a fixed backend order; reruns
+are exploratory and need controlled clocks and stronger controls for new claims.
+
+Root CI runs this project's CPU tests in a separate process with its own import
+path, in addition to the unchanged baseline tests. Neither project requires
+installing the other package.
