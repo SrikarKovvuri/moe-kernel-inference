@@ -23,6 +23,11 @@ No tested specialization passed the three-trial repeatability threshold; its
 [report](occupancy_specialized_down/reports/report.md) includes the complete table,
 plot, raw measurements and reproduction commands. It is isolated from the midpoint.
 
+The [mixed-batch bucketing report](mixed_batch_bucketing/results/report.md) compares
+one grouped down GEMM with precomputed exact-count buckets on two synthetic mixes
+and six first-layer prefill routes. One launch finished sooner in every mixed
+trial, including when each bucket used its own tuned tile.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
