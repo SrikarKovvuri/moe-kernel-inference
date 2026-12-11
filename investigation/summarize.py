@@ -5,6 +5,7 @@ import csv
 import json
 import statistics
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib
@@ -56,6 +57,7 @@ def main():
     ablations = complete("controlled-ablations.json", args.results_dir)
     sensitivity = complete("controlled-sensitivity.json", args.results_dir)
     calibration = complete("calibration.json", args.results_dir)
+    graphs = complete("controlled-graphs.json", args.results_dir)
     profile = read(args.profile)
     if profile["status"] != "complete":
         raise ValueError("Incomplete profiler artifact")
@@ -93,6 +95,23 @@ def main():
                **estimate(r["occupancy"]["counts"], tokens=r["tokens"])} for r in full["rows"]]
     derived = {"full_block": aggregates, "analytical": models,
                "note": "Trial ranges are not confidence intervals. Three route/input/order seeds, shared weights."}
+    cal = calibration["calibration"]["strategies"]
+    bw = calibration["calibration_definitions"]["copy_logical_bytes"] / (cal["copy_256_MiB"]["event"]["median_ms"] * 1e6)
+    rates = {kind: calibration["calibration_definitions"]["gemm_useful_flops"] / (cal[name]["event"]["median_ms"] * 1e9)
+             for kind, name in [("fp32", "dense_fp32_gemm_4096"), ("bf16", "dense_bf16_gemm_4096")]}
+    derived["empirical_references"] = {"copy_GB_per_second": bw, "dense_TFLOP_per_second": rates,
+                                       "scope": "Measured envelopes; not theoretical peaks or hardware-counter roofline bounds"}
+    derived["down_combine_cost_estimates"] = []
+    for row in ablations["rows"]:
+        model = estimate(row["occupancy"]["counts"], tokens=row["tokens"])
+        for strategy, kind in [("grouped", "bf16"), ("fused", "fp32")]:
+            memory_ms = model[strategy + "_down_combine_logical_bytes"] / (bw * 1e6)
+            compute_ms = model["down_useful_flops"] / (rates[kind] * 1e9)
+            derived["down_combine_cost_estimates"].append({
+                "tokens": row["tokens"], "workload": row["workload"], "seed": row["seed"], "strategy": strategy,
+                "logical_bytes_over_copy_rate_ms": memory_ms, "useful_flops_over_dense_rate_ms": compute_ms,
+                "idealized_max_of_terms_ms": max(memory_ms, compute_ms),
+                "measured_event_ms": med(row, "down_combine_" + strategy)})
     (reports / "derived.json").write_text(json.dumps(derived, indent=2) + "\n")
     caption = "RTX 4060 Laptop; BF16 OLMoE dimensions; eager; 20 warmups/100 samples per strategy per trial.\nSources: investigation/raw_results; bands/ranges span 3 seed trials, not confidence intervals."
 
@@ -248,6 +267,37 @@ def main():
     ax.set_xticks(range(len(labels)), labels, rotation=45, ha="right", fontsize=8)
     ax.set(ylabel="Kernel-duration sum / timeline span (%)", xlabel="Profiled workload and strategy", title="Observed stream activity, not SM occupancy")
     save(fig, folder, "timeline-activity", "Source: nine PyTorch CUDA traces; profiler overhead and host gaps affect this fraction.\nNo achieved-warp-occupancy, Tensor Core utilization or memory-stall counters were collected.")
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    for ax, source, title in zip(axes, (ablations, graphs), ("Eager launches", "CUDA Graph: four calls per replay")):
+        rows = [r for r in source["rows"] if r["seed"] == 0]
+        labels = [f"{r['tokens']} / {r['workload']}" for r in rows]
+        for j, name in enumerate(("down_combine_grouped", "down_combine_hybrid", "down_combine_fused")):
+            ax.bar(np.arange(len(rows)) + j * .25, [med(r, name) for r in rows], width=.25,
+                   color=COLORS[name.removeprefix("down_combine_")], label=name.removeprefix("down_combine_"))
+        ax.set_xticks(np.arange(len(rows)) + .25, labels, rotation=55, ha="right")
+        ax.set(yscale="log", xlabel="Tokens / route distribution", ylabel="Down + combine event latency per call (ms)", title=title)
+        ax.legend(fontsize=8)
+    save(fig, folder, "graph-controls", "Fixed resident tensors and preallocated outputs; seed 0. No metadata or gate/up in either panel.\nGraphs reduce host submission gaps and may change cache residency; these are diagnostic kernel comparisons, not serving latency.")
+
+    with (args.results_dir / "controlled-full.telemetry.csv").open() as stream:
+        samples = [{k.strip(): v.strip() for k, v in row.items()} for row in csv.DictReader(stream)]
+    times = [datetime.strptime(r["timestamp"], "%Y/%m/%d %H:%M:%S.%f") for r in samples]
+    seconds = [(t - times[0]).total_seconds() for t in times]
+    fig, axes = plt.subplots(3, 1, figsize=(11, 7), sharex=True)
+    for column, label in [("clocks.current.sm [MHz]", "SM"), ("clocks.current.memory [MHz]", "memory")]:
+        axes[0].plot(seconds, [float(r[column].split()[0]) for r in samples], label=label)
+    axes[0].set(ylabel="Clock (MHz)", title="Full randomized sweep: sampled local GPU conditions")
+    axes[0].legend()
+    for column, label in [("utilization.gpu [%]", "device active"), ("utilization.memory [%]", "memory active")]:
+        axes[1].plot(seconds, [float(r[column].split()[0]) for r in samples], label=label, alpha=.7)
+    axes[1].set(ylabel="Sampled activity (%)")
+    axes[1].legend()
+    axes[2].plot(seconds, [float(r["power.draw [W]"].split()[0]) for r in samples], label="power (W)")
+    axes[2].plot(seconds, [float(r["temperature.gpu"].split()[0]) for r in samples], label="temperature (degrees C)")
+    axes[2].set(xlabel="Elapsed host telemetry time (s)", ylabel="W / degrees C")
+    axes[2].legend()
+    save(fig, folder, "gpu-telemetry", "Source: controlled-full.telemetry.csv; actual irregular timestamps retained. Clocks were not locked.\nDevice activity is not achieved SM occupancy or FLOP utilization; samples include checks and host work between timed cases.")
     print(f"Wrote derived data and {len(list(folder.glob('*.png')))} figures")
 
 

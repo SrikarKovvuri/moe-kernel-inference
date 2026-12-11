@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import random
 import statistics
 import subprocess
@@ -51,7 +52,7 @@ class Record:
             "git_status": command(["git", "status", "--porcelain"]),
             "source_sha256_lf": {str(p.relative_to(bootstrap.ROOT)): hashlib.sha256(
                 p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sorted(sources)},
-            "environment_file": "investigation/environment/local.json",
+            "environment_file": os.environ.get("PHASEMOE_INVESTIGATION_ENVIRONMENT", "investigation/environment/local.json"),
             "device": torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
             "torch": torch.__version__, "cuda_runtime": torch.version.cuda,
             "gpu_before": telemetry(), "rows": [],

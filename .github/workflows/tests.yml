@@ -27,3 +27,7 @@ jobs:
         run: bash approach_1_individual_kernel_fusion/run.sh test
       - name: Smoke-test historical approach 1 on CPU
         run: bash approach_1_individual_kernel_fusion/run.sh cpu-smoke
+      - name: Lint independent investigation scripts
+        run: python -m ruff check investigation
+      - name: Test independent investigation infrastructure on CPU
+        run: python -m pytest -q -c investigation/pyproject.toml investigation/tests

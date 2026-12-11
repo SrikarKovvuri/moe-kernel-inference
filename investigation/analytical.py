@@ -29,6 +29,8 @@ def estimate(counts, *, tokens, h=2048, i=1024, block_m=16, block_n=64, combine_
         "fused_down_logical_weight_bytes": assignments * matrix,
         "hybrid_down_logical_weight_bytes": (heavy_tiles + light_assignments) * matrix,
         "common_gate_up_logical_weight_bytes": 2 * tiles * matrix,
+        "common_gate_up_logical_input_read_bytes": assignments * h * element_bytes * math.ceil(i / block_n),
+        "common_hidden_write_bytes": assignments * i * element_bytes,
         "grouped_down_logical_hidden_read_bytes": grouped_hidden_reads,
         "fused_down_logical_hidden_read_bytes": gemv_hidden_reads,
         "projected_buffer_bytes_grouped_and_hybrid": output_rows,
@@ -52,4 +54,8 @@ def estimate(counts, *, tokens, h=2048, i=1024, block_m=16, block_n=64, combine_
         total = weight_bytes + hidden_bytes + projected_bytes + tokens * h * element_bytes
         values[strategy + "_down_combine_logical_bytes"] = total
         values[strategy + "_down_combine_logical_intensity_flops_per_byte"] = values["down_useful_flops"] / total if total else 0
+        full_bytes = (total + values["common_gate_up_logical_weight_bytes"]
+                      + values["common_gate_up_logical_input_read_bytes"] + values["common_hidden_write_bytes"])
+        values[strategy + "_expert_mlp_logical_bytes"] = full_bytes
+        values[strategy + "_expert_mlp_logical_intensity_flops_per_byte"] = values["expert_mlp_useful_flops"] / full_bytes if full_bytes else 0
     return values

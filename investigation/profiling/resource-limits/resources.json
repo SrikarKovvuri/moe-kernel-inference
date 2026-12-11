@@ -1,0 +1,640 @@
+{
+  "kind": "driver_resource_ceilings_and_layouts",
+  "status": "complete",
+  "started_at_utc": "2026-12-11T18:41:38.263222+00:00",
+  "argv": [
+    "investigation/resource_limits.py",
+    "--output",
+    "investigation/profiling/resource-limits/resources.json"
+  ],
+  "arguments": {},
+  "git_head": {
+    "returncode": 0,
+    "stdout": "c7c5d1e02a4231000544d0658f26afa143005514",
+    "stderr": ""
+  },
+  "git_status": {
+    "returncode": 0,
+    "stdout": "M .github/workflows/tests.yml\n M investigation/analytical.py\n M investigation/summarize.py\n?? investigation/plots/\n?? investigation/raw_results/calibration.json\n?? investigation/raw_results/calibration.telemetry.csv\n?? investigation/raw_results/cold-start.json\n?? investigation/raw_results/controlled-ablations.json\n?? investigation/raw_results/controlled-ablations.telemetry.csv\n?? investigation/raw_results/controlled-graphs.json\n?? investigation/raw_results/controlled-graphs.telemetry.csv\n?? investigation/raw_results/controlled-sensitivity.json\n?? investigation/raw_results/controlled-sensitivity.telemetry.csv\n?? investigation/report_facts.py\n?? investigation/reports/\n?? investigation/resource_limits.py\n?? investigation/verify_evidence.py",
+    "stderr": ""
+  },
+  "source_sha256_lf": {
+    "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+    "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+    "approach_1_individual_kernel_fusion/src/phasemoe/config.py": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+    "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+    "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+    "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+    "investigation/analytical.py": "e24669c1d7a114d787fc957c39683921da911eaae6d51c1fbba2bd6cedbae96e",
+    "investigation/benchmarks.py": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+    "investigation/bootstrap.py": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+    "investigation/calibrate.py": "25a49810433288864c923b577e685d8325ec1d9ef8034c684ea61ad8a0d4976e",
+    "investigation/cold_start.py": "8f212e83f7056930f8fa2caa4d43d62f8f8a65edbc85eca2cd5e042443fdb2be",
+    "investigation/common.py": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+    "investigation/correctness.py": "b3d8a1f82deca85cbceff2dbb6422ad2031de39382f44d5d9d00fd01fcf4908c",
+    "investigation/diagnostic_kernels.py": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+    "investigation/environment/collect.py": "c10d77ce2f2bb0776d4d632cdcd60ba19ad1f32f587cd4c2ea66a6468a0517ce",
+    "investigation/gpu_profile.py": "772f7a9c0426379525e8365fbd9d349fbdfd4895a3dc19c0bd4a4a7f00337db2",
+    "investigation/graph_controls.py": "db7fcc7d6a693b72cd9fd03ed39c90a4ecece2a8e9150af6a9b0579cf7a5db91",
+    "investigation/numerical_diagnostic.py": "c754b2651aed96bb7043c8821c4da05db70636eb9bcc7f3b1ecd99ba5f660e39",
+    "investigation/report_facts.py": "2ca1854cc56486f8c94770d219d267b4cb8e63603666c59a285c825265c60023",
+    "investigation/reproduce.py": "67ac1e46ef4a7495aeecead51e8dc9444444f79a4781e1290f540a47d21c9135",
+    "investigation/resource_limits.py": "0cd6545b898c7e131f728317e5d5347311f3b3e82bc559ba87c0333721ad755b",
+    "investigation/run_remaining.py": "8d75cd95e8e6bb39bb0faf349a79f8732f4d98034070ff5786c52771c5c84edc",
+    "investigation/summarize.py": "d23f8c7bb73140ede5c26b7d111846467ef625193cc05c7a3fb4f61668b739ab",
+    "investigation/tests/test_diagnostics.py": "5f8ff34e7e3c2a425185125ed517ec262734078873eced95a193a4ee2a8b5992",
+    "investigation/verify_evidence.py": "97b6d813563f93a21326fceb7c805008073a5ebf14c0a2695dfe082f0cad256d",
+    "investigation/workloads.py": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2"
+  },
+  "environment_file": "investigation/environment/local.json",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.9.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu_before": {
+    "utc": "2026-12-11T18:41:40.879942+00:00",
+    "query": "name,pstate,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,utilization.gpu,utilization.memory",
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, P8, 37.80, 4.03, [N/A], 210, 405, 0, 0",
+    "stderr": ""
+  },
+  "rows": [
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "842a9e56654a2b8b0101682bb92372c2e89661c5e4eccd3a39859502dd2af31c",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_gate_up",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 18432,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 56,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 8,
+        "fp32_fma": 0,
+        "fp32_mul": 24,
+        "shuffle": 1,
+        "barrier": 8,
+        "global_load": 5,
+        "global_store": 1,
+        "shared_load": 6,
+        "shared_store": 6,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/gate_up.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "gate_up",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 5,
+      "driver_theoretical_warp_occupancy_fraction": 0.4166666666666667,
+      "layout_path": "investigation/profiling/resource-limits/gate_up.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "e2ab485137b0161fe87298570b502eb2549a8304019bc5d9b21e7fa7e9a705fd",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_down",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 10240,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 41,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 4,
+        "fp32_fma": 0,
+        "fp32_mul": 0,
+        "shuffle": 1,
+        "barrier": 8,
+        "global_load": 4,
+        "global_store": 1,
+        "shared_load": 6,
+        "shared_store": 6,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/down_grouped.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "down_grouped",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 9,
+      "driver_theoretical_warp_occupancy_fraction": 0.75,
+      "layout_path": "investigation/profiling/resource-limits/down_grouped.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "2904d355074144e59ed5c88487f8bdde660269c70738f43cc1e3ba64f94435e9",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_down",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 10240,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 41,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 4,
+        "fp32_fma": 0,
+        "fp32_mul": 0,
+        "shuffle": 1,
+        "barrier": 8,
+        "global_load": 4,
+        "global_store": 1,
+        "shared_load": 6,
+        "shared_store": 6,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/down_heavy.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "down_heavy",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 9,
+      "driver_theoretical_warp_occupancy_fraction": 0.75,
+      "layout_path": "investigation/profiling/resource-limits/down_heavy.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "8fdf7a88aca9eb9e13f9e223faf6a87f0a418cec143577ae8f88a32756f8fd67",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_combine",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 0,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 34,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 0,
+        "fp32_fma": 8,
+        "fp32_mul": 0,
+        "shuffle": 0,
+        "barrier": 0,
+        "global_load": 24,
+        "global_store": 1,
+        "shared_load": 0,
+        "shared_store": 0,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/combine_grouped.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "combine_grouped",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 12,
+      "driver_theoretical_warp_occupancy_fraction": 1.0,
+      "layout_path": "investigation/profiling/resource-limits/combine_grouped.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "abfdf66f93cbbbc81426edd18204f3a33363ba088dc8054bd3228fa9a855dd67",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_combine",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 512,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 48,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 0,
+        "fp32_fma": 32,
+        "fp32_mul": 8,
+        "shuffle": 26,
+        "barrier": 7,
+        "global_load": 10,
+        "global_store": 1,
+        "shared_load": 12,
+        "shared_store": 11,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/combine_hybrid.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "combine_hybrid",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 10,
+      "driver_theoretical_warp_occupancy_fraction": 0.8333333333333334,
+      "layout_path": "investigation/profiling/resource-limits/combine_hybrid.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "86eb23092622815c51570f77a2bfc4b4791e58d20a0405d78a4893a0217e5c5f",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_combine",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 512,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 48,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 0,
+        "fp32_fma": 32,
+        "fp32_mul": 8,
+        "shuffle": 26,
+        "barrier": 7,
+        "global_load": 8,
+        "global_store": 1,
+        "shared_load": 12,
+        "shared_store": 11,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/combine_fused.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "combine_fused",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 10,
+      "driver_theoretical_warp_occupancy_fraction": 0.8333333333333334,
+      "layout_path": "investigation/profiling/resource-limits/combine_fused.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    },
+    {
+      "metadata": {
+        "allowed_dot_input_precisions": [
+          "tf32",
+          "tf32x3",
+          "ieee"
+        ],
+        "arch": "sm89",
+        "backend_name": "cuda",
+        "cluster_dims": [
+          1,
+          1,
+          1
+        ],
+        "debug": false,
+        "default_dot_input_precision": "tf32",
+        "deprecated_fp8_dot_operand_dtypes": [],
+        "enable_fp_fusion": true,
+        "extern_libs": [
+          [
+            "libdevice",
+            "/home/skovvuri/phasemoe-venv/lib/python3.12/site-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+          ]
+        ],
+        "global_scratch_align": 1,
+        "global_scratch_size": 0,
+        "hash": "5c905d20b4289878deaabec515344439a446bdd2b4e0e8e93b95a78708df5258",
+        "instrumentation_mode": "",
+        "ir_override": null,
+        "launch_cooperative_grid": false,
+        "launch_pdl": false,
+        "max_num_imprecise_acc_default": 0,
+        "maxnreg": null,
+        "name": "_split_gemv",
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "profile_scratch_align": 1,
+        "profile_scratch_size": 0,
+        "ptx_options": null,
+        "ptx_version": null,
+        "sanitize_overflow": true,
+        "shared": 512,
+        "supported_fp8_dtypes": [
+          "fp8e4b15",
+          "fp8e4nv",
+          "fp8e5"
+        ],
+        "target": "GPUTarget(backend='cuda', arch=89, warp_size=32)",
+        "tensordesc_meta": [],
+        "tmem_size": 0,
+        "triton_version": "3.5.0",
+        "warp_size": 32
+      },
+      "registers_per_thread": 48,
+      "spill_count_reported_by_triton": 0,
+      "static_ptx_instruction_patterns": {
+        "mma": 0,
+        "fp32_fma": 24,
+        "fp32_mul": 8,
+        "shuffle": 26,
+        "barrier": 7,
+        "global_load": 7,
+        "global_store": 1,
+        "shared_load": 12,
+        "shared_store": 11,
+        "local_load": 0,
+        "local_store": 0,
+        "atomic": 0
+      },
+      "ptx_path": "investigation/profiling/resource-limits/gemv_split.ptx",
+      "meaning": "Static compiler evidence; no measured DRAM/cache/warp-stall counters",
+      "name": "gemv_split",
+      "threads_per_block": 128,
+      "driver_max_blocks_per_sm": 10,
+      "driver_theoretical_warp_occupancy_fraction": 0.8333333333333334,
+      "layout_path": "investigation/profiling/resource-limits/gemv_split.ttgir",
+      "scope": "Resource ceiling for a loaded kernel with this dynamic shared memory; not measured active warps or grid utilization"
+    }
+  ],
+  "gate_launch_check": {
+    "passed": true,
+    "finite": true,
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "atol": 0.02,
+    "rtol": 0.03,
+    "relative_l2_limit": 0.01,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "rmse": 0.0,
+    "relative_l2": 0.0,
+    "cosine_similarity": 1.0,
+    "max_relative_denominator_floor_1e-4": 0.0,
+    "fraction_outside_element_tolerance": 0.0
+  },
+  "api_reference": "https://docs.nvidia.com/cuda/archive/13.5.0/cuda-driver-api/cuda_driver_api/group__CUDA__OCCUPANCY.html",
+  "ended_at_utc": "2026-12-11T18:41:46.119179+00:00",
+  "gpu_after": {
+    "utc": "2026-12-11T18:41:46.119209+00:00",
+    "query": "name,pstate,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,utilization.gpu,utilization.memory",
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, P3, 39.10, 10.59, [N/A], 1890, 7001, 0, 0",
+    "stderr": ""
+  }
+}

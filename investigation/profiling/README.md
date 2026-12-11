@@ -37,6 +37,15 @@ All traces contain three calls after twenty warmups, with resident tensors.
   Compiler-reported spill counts are zero for the six collected variants.
 - **Pipeline stages and warps:** compiler metadata; this environment defaults to
   three stages and the source requests four warps.
+- **Theoretical warp occupancy (%):** `resource_limits.py` calls the CUDA driver
+  `cuOccupancyMaxActiveBlocksPerMultiprocessor` on loaded kernels, using 128
+  threads and the actual dynamic shared-memory requirement. Maximum blocks times
+  threads divided by the device's maximum threads/SM gives a resource ceiling.
+  It does not measure achieved active warps, eligible warps or grid utilization.
+  Seven original/diagnostic kernels have PTX and TTGIR under `resource-limits/`.
+  The [CUDA API reference](https://docs.nvidia.com/cuda/archive/13.5.0/cuda-driver-api/cuda_driver_api/group__CUDA__OCCUPANCY.html)
+  defines this calculation. Cached compiler debug paths may name the old checkout;
+  executed source hashes and bootstrap checks establish source identity.
 - **PTX instruction patterns (static counts):** inspect matrix instructions,
   FP32 arithmetic, shuffle/barrier, local/shared/global memory and atomics. These
   counts are not executed instruction totals; loops, unrolling and compiler
