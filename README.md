@@ -13,6 +13,10 @@ historical attempt with negative results, not a finished research contribution.
 The commands below run the root baseline; approach-specific commands are in that
 folder's README. Neither package imports the other.
 
+The separate [implementation and performance investigation](investigation/README.md)
+audits that attempt with independent correctness checks, controlled experiments,
+and profiling. It preserves the original kernels and labels diagnostic code separately.
+
 ## What is implemented
 
 - OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,

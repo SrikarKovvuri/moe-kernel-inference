@@ -42,3 +42,28 @@
   down and are not read by selective combination; heavy rows are populated.
 - Next: exact original 60-case eager reproduction, then randomized paired
   full-block/stage/diagnostic comparisons and hardware/compiler inspection.
+
+## Historical reproduction and CUDA timelines
+
+- `python investigation/reproduce.py --output investigation/raw_results/reproduction-original.json`:
+  all 60 original-protocol cases completed and passed correctness. Original seed,
+  shape, dtype, routing distributions, 20 warmups and 100 samples retained.
+  Absolute latencies differ sharply from November's power-capped measurements.
+  Uniform T=512 CUDA medians: grouped 5.19936 ms, hybrid 5.45126 ms, fused 29.66784 ms.
+  Uniform T=8: 4.01357 / 3.46726 / 3.71507 ms. Fixed order means the apparent
+  small-batch differences require randomized confirmation. Continuous telemetry
+  is stored alongside the result, not inferred from a single diagnostic snapshot.
+- `python investigation/gpu_profile.py --output investigation/profiling/local/profile.json`:
+  first capture succeeded but bookkeeping failed on relative-vs-absolute trace path.
+  Its trace and failed record are preserved. No kernel code changed.
+- Corrected run: `python investigation/gpu_profile.py --output investigation/profiling/local-v2/profile.json`.
+  Nine CUDA traces completed (T=1 balanced, T=8 mixed, T=512 balanced; three strategies).
+  Each grouped/hybrid call launches 19 CUDA kernels, uniformly fused 18. Sorting
+  also issues DtoD copies; no route-count DtoH transfer observed. Profiler timings
+  are diagnostic, not substituted for ordinary latency samples.
+- Compiled PTX confirms matrix instructions in grouped down, none in direct GEMV.
+  Compiler metadata: grouped down 41 registers/thread and 10,240 B shared memory;
+  direct combine 48 registers/thread and 512 B shared memory. All inspected
+  variants report zero spills. Default compiler pipeline stages=3. These are
+  static/compiler facts, not achieved occupancy or DRAM-counter measurements.
+- Randomized full-block sweep started next; profiler is disabled during timing.

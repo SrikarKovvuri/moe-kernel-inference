@@ -1,0 +1,56 @@
+{
+  "kind": "pytorch_timeline_and_ptx",
+  "status": "failed",
+  "started_at_utc": "2026-12-11T18:13:21.064233+00:00",
+  "argv": [
+    "investigation/gpu_profile.py",
+    "--output",
+    "investigation/profiling/local/profile.json"
+  ],
+  "arguments": {
+    "iterations": 3
+  },
+  "git_head": {
+    "returncode": 0,
+    "stdout": "e38898bfbcc39e2862649075722bcceb04c5c074",
+    "stderr": ""
+  },
+  "git_status": {
+    "returncode": 0,
+    "stdout": "M investigation/benchmarks.py\n?? investigation/calibrate.py\n?? investigation/gpu_profile.py\n?? investigation/raw_results/reproduction-original.json\n?? investigation/raw_results/reproduction-original.telemetry.csv",
+    "stderr": ""
+  },
+  "source_sha256_lf": {
+    "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+    "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+    "approach_1_individual_kernel_fusion/src/phasemoe/config.py": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+    "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+    "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+    "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+    "investigation/benchmarks.py": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+    "investigation/bootstrap.py": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+    "investigation/calibrate.py": "25a49810433288864c923b577e685d8325ec1d9ef8034c684ea61ad8a0d4976e",
+    "investigation/common.py": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+    "investigation/correctness.py": "b3d8a1f82deca85cbceff2dbb6422ad2031de39382f44d5d9d00fd01fcf4908c",
+    "investigation/diagnostic_kernels.py": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+    "investigation/environment/collect.py": "c10d77ce2f2bb0776d4d632cdcd60ba19ad1f32f587cd4c2ea66a6468a0517ce",
+    "investigation/gpu_profile.py": "44c6a4437fd48fa4f336e94eec6cb629f02f8f5fa08ed6fe49535985c6186068",
+    "investigation/numerical_diagnostic.py": "c754b2651aed96bb7043c8821c4da05db70636eb9bcc7f3b1ecd99ba5f660e39",
+    "investigation/reproduce.py": "67ac1e46ef4a7495aeecead51e8dc9444444f79a4781e1290f540a47d21c9135",
+    "investigation/tests/test_diagnostics.py": "824e70e3693b45a5de468d3c69842d41556f520622b2588d2cdae0c70f326ae7",
+    "investigation/workloads.py": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2"
+  },
+  "environment_file": "investigation/environment/local.json",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.9.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu_before": {
+    "utc": "2026-12-11T18:13:24.035574+00:00",
+    "query": "name,pstate,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,utilization.gpu,utilization.memory",
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, P8, 40.90, 3.22, [N/A], 210, 405, 0, 0",
+    "stderr": ""
+  },
+  "rows": [],
+  "error": "ValueError resolving a relative trace path against the absolute repository root; trace retained; corrected run uses local-v2."
+}
