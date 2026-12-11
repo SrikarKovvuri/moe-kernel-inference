@@ -31,3 +31,7 @@ jobs:
         run: python -m ruff check investigation
       - name: Test independent investigation infrastructure on CPU
         run: python -m pytest -q -c investigation/pyproject.toml investigation/tests
+      - name: Lint occupancy-specialized down experiment
+        run: python -m ruff check occupancy_specialized_down
+      - name: Test down-projection experiment infrastructure on CPU
+        run: python -m pytest -q -c occupancy_specialized_down/pyproject.toml occupancy_specialized_down/tests

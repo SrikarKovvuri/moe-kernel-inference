@@ -1,0 +1,2856 @@
+{
+  "1": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ]
+  },
+  "2": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  },
+  "4": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  },
+  "8": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  },
+  "16": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  },
+  "32": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  },
+  "64": {
+    "historical_tuned": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "scheduled_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "fixed_dot": [
+      {
+        "bm": 16,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 2
+      },
+      {
+        "bm": 16,
+        "bn": 256,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 16,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "bm": 32,
+        "bn": 128,
+        "bk": 64,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "independent_simt": [
+      {
+        "rm": 1,
+        "bn": 16,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 256,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 32,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 64,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      },
+      {
+        "rm": 1,
+        "bn": 128,
+        "bk": 128,
+        "warps": 8,
+        "stages": 3
+      }
+    ],
+    "shared_simt": [
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 2,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 4,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 32,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 32,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      },
+      {
+        "rm": 8,
+        "bn": 64,
+        "bk": 64,
+        "warps": 4,
+        "stages": 3
+      }
+    ]
+  }
+}

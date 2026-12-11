@@ -1,0 +1,2083 @@
+{
+  "created_at_utc": "2026-12-11T20:08:24.526342+00:00",
+  "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.9.0+cu128",
+    "triton": "3.5.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0",
+    "transformers": "4.46.3"
+  },
+  "cuda_runtime": "12.8",
+  "device_properties": {
+    "L2_cache_size": 33554432,
+    "gcnArchName": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "is_integrated": 0,
+    "is_multi_gpu_board": 0,
+    "major": 8,
+    "max_threads_per_multi_processor": 1536,
+    "minor": 9,
+    "multi_processor_count": 24,
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "pci_bus_id": 1,
+    "pci_device_id": 0,
+    "pci_domain_id": 0,
+    "regs_per_multiprocessor": 65536,
+    "shared_memory_per_block": 49152,
+    "shared_memory_per_block_optin": 101376,
+    "shared_memory_per_multiprocessor": 102400,
+    "total_memory": 8585216000,
+    "warp_size": 32,
+    "representation": "_CudaDeviceProperties(name='NVIDIA GeForce RTX 4060 Laptop GPU', major=8, minor=9, total_memory=8187MB, multi_processor_count=24, uuid=2d54717f-6a8c-5312-0265-0183ba055a50, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=32MB)"
+  },
+  "tools": {
+    "ncu": null,
+    "nsys": null,
+    "nvidia-smi": "/usr/lib/wsl/lib/nvidia-smi"
+  },
+  "git_head": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "e25128bb9c7c303957203254af6ad551b512eb02\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "returncode": 0,
+    "stdout": "?? occupancy_specialized_down/\n",
+    "stderr": ""
+  },
+  "nvidia_smi": {
+    "argv": [
+      "nvidia-smi",
+      "-q"
+    ],
+    "returncode": 0,
+    "stdout": "\n==============NVSMI LOG==============\n\nTimestamp                                              : Fri Dec 11 15:08:25 2026\nDriver Version                                         : 621.14 [Deprecated; will be removed in CUDA 14.0. Use KMD Version instead]\nCUDA Version                                           : 13.5 [Deprecated; will be removed in CUDA 14.0. Use CUDA UMD Version instead]\nKMD Version                                            : 621.14\nCUDA UMD Version                                       : 13.5\n\nAttached GPUs                                          : 1\nGPU 00000000:01:00.0\n    Product Name                                       : NVIDIA GeForce RTX 4060 Laptop GPU\n    Product Brand                                      : GeForce\n    Product Architecture                               : Ada Lovelace\n    Display Mode                                       : Requested functionality has been deprecated\n    Display Attached                                   : No\n    Display Active                                     : Disabled\n    Persistence Mode                                   : Enabled\n    Addressing Mode                                    : N/A\n    MIG Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    Accounting Mode                                    : Disabled\n    Accounting Mode Buffer Size                        : 4000\n    Driver Model\n        Current                                        : WDDM\n        Pending                                        : WDDM\n    Serial Number                                      : N/A\n    GPU UUID                                           : GPU-2d54717f-6a8c-5312-0265-0183ba055a50\n    GPU PDI                                            : 0x294ca5bb269f1430\n    Minor Number                                       : N/A\n    VBIOS Version                                      : 95.07.42.00.9a\n    MultiGPU Board                                     : No\n    Board ID                                           : 0x100\n    Board Part Number                                  : N/A\n    GPU Part Number                                    : 28E0-775-A1\n    FRU Part Number                                    : N/A\n    Platform Info\n        Chassis Serial Number                          : N/A\n        Slot Number                                    : N/A\n        Tray Index                                     : N/A\n        Host ID                                        : N/A\n        Peer Type                                      : N/A\n        Module Id                                      : 1\n        GPU Fabric GUID                                : N/A\n    Inforom Version\n        Image Version                                  : G002.0000.00.03\n        OEM Object                                     : 2.0\n        ECC Object                                     : N/A\n        Power Management Object                        : N/A\n    Inforom BBX Object Flush\n        Latest Timestamp                               : N/A\n        Latest Duration                                : N/A\n    Inforom Time Data\n        Time Run                                       : N/A\n    GPU Uptime                                         : 1928330 seconds\n    GPU Operation Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    GPU C2C Mode                                       : N/A\n    GPU Virtualization Mode\n        Virtualization Mode                            : None\n        Host VGPU Mode                                 : N/A\n        vGPU Heterogeneous Mode                        : N/A\n    GPU Recovery Action                                : None\n    GSP Firmware Version                               : N/A\n    IBMNPU\n        Relaxed Ordering Mode                          : N/A\n    PCI\n        Bus                                            : 0x01\n        Device                                         : 0x00\n        Domain                                         : 0x0000\n        Device Id                                      : 0x28E010DE\n        Bus Id                                         : 00000000:01:00.0\n        CXL Device                                     : No\n        Sub System Id                                  : 0x3E4717AA\n        GPU Link Info\n            PCIe Generation\n                Max                                    : 4\n                Current                                : 4\n                Device Current                         : 4\n                Device Max                             : 4\n                Host Max                               : 5\n            Link Width\n                Max                                    : 8x\n                Current                                : 8x\n        Bridge Chip\n            Type                                       : N/A\n            Firmware                                   : N/A\n        Replays Since Reset                            : 0\n        Replay Number Rollovers                        : 0\n        Tx Throughput                                  : 97 KB/s\n        Rx Throughput                                  : 97 KB/s\n        Atomic Caps Outbound                           : N/A\n        Atomic Caps Inbound                            : N/A\n    Fan Speed                                          : N/A\n    Performance State                                  : P3\n    Clocks Event Reasons\n        Idle                                           : Not Active\n        Applications Clocks Setting                    : Not Active\n        SW Power Cap                                   : Active\n        HW Slowdown                                    : Not Active\n            HW Thermal Slowdown                        : Not Active\n            HW Power Brake Slowdown                    : Not Active\n        Sync Boost                                     : Not Active\n        SW Thermal Slowdown                            : Active\n        Display Clock Setting                          : Not Active\n        Board Limit                                    : Not Active\n        Reliability                                    : Not Active\n    Clocks Event Reasons Counters\n        SW Power Capping                               : 1342402 us\n        Sync Boost                                     : 0 us\n        SW Thermal Slowdown                            : 1342402 us\n        HW Thermal Slowdown                            : 0 us\n        HW Power Braking                               : 0 us\n    Sparse Operation Mode                              : N/A\n    FB Memory Usage\n        Total                                          : 8188 MiB\n        Reserved                                       : 232 MiB\n        Used                                           : 0 MiB\n        Free                                           : 7956 MiB\n    BAR1 Memory Usage\n        Total                                          : 8192 MiB\n        Used                                           : 0 MiB\n        Free                                           : 8192 MiB\n    Conf Compute Protected Memory Usage\n        Total                                          : N/A\n        Used                                           : N/A\n        Free                                           : N/A\n    Compute Mode                                       : Default\n    Utilization\n        GPU                                            : 0 %\n        Memory                                         : 0 %\n        Encoder                                        : 0 %\n        Decoder                                        : 0 %\n        JPEG                                           : 0 %\n        OFA                                            : 0 %\n    Encoder Stats\n        Active Sessions                                : 0\n        Average FPS                                    : 0\n        Average Latency                                : 0\n    FBC Stats\n        Active Sessions                                : 0\n        Average FPS                                    : 0\n        Average Latency                                : 0\n    DRAM Encryption Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    ECC Mode\n        Current                                        : N/A\n        Pending                                        : N/A\n    ECC Errors\n        Volatile\n            SRAM Correctable                           : N/A\n            SRAM Uncorrectable Parity                  : N/A\n            SRAM Uncorrectable SEC-DED                 : N/A\n            DRAM Correctable                           : N/A\n            DRAM Uncorrectable                         : N/A\n        Aggregate\n            SRAM Correctable                           : N/A\n            SRAM Uncorrectable Parity                  : N/A\n            SRAM Uncorrectable SEC-DED                 : N/A\n            DRAM Correctable                           : N/A\n            DRAM Uncorrectable                         : N/A\n            SRAM Threshold Exceeded                    : N/A\n        Aggregate Uncorrectable SRAM Sources\n            SRAM L2                                    : N/A\n            SRAM SM                                    : N/A\n            SRAM Microcontroller                       : N/A\n            SRAM PCIE                                  : N/A\n            SRAM Other                                 : N/A\n        Channel Repair Pending                         : No\n        TPC Repair Pending                             : No\n        Unrepairable Memory                            : N/A\n    Retired Pages\n        Single Bit ECC                                 : N/A\n        Double Bit ECC                                 : N/A\n        Pending Page Blacklist                         : N/A\n    Remapped Rows\n        Correctable Error                              : 0\n        Inactive Correctable Error                     : 0\n        Uncorrectable Error                            : 0\n        Inactive Uncorrectable Error                   : 0\n        Pending                                        : No\n        Remapping Failure Occurred                     : No\n        Bank Remap Availability Histogram\n            Max                                        : 64 bank(s)\n            High                                       : 0 bank(s)\n            Partial                                    : 0 bank(s)\n            Low                                        : 0 bank(s)\n            None                                       : 0 bank(s)\n    Remapped Banks                                     : N/A\n    Temperature\n        GPU Current Temp                               : 39.60 C\n        GPU Current Max Temp                           : N/A\n        GPU Current T.Limit Temp                       : 47 C\n        GPU Shutdown T.Limit Temp Specification        : -12 C\n        GPU Slowdown T.Limit Temp Specification        : -2 C\n        GPU Max Operating T.Limit Temp Specification   : 0 C\n        GPU Target Temperature Specification           : 87 C\n        Memory Current Temp                            : N/A\n        Memory Max Operating T.Limit Temp Specification: N/A\n    GPU Power Readings\n        Average Power Draw                             : 9.31 W\n        Instantaneous Power Draw                       : 9.27 W\n        GPU Ceiling Power Limit\n            Current Power Limit                        : 55.00 W\n            Requested Power Limit                      : 55.00 W\n            Default Power Limit                        : 55.00 W\n        GPU Base Power\n            Current Base Power                         : N/A\n            Requested Base Power                       : N/A\n            Default Base Power                         : N/A\n        Min Power Limit                                : 5.00 W\n        Max Power Limit                                : 100.00 W\n    GPU Memory Power Readings \n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n    Module Power Readings\n        Average Power Draw                             : N/A\n        Instantaneous Power Draw                       : N/A\n        Current Power Limit                            : N/A\n        Requested Power Limit                          : N/A\n        Default Power Limit                            : N/A\n        Min Power Limit                                : N/A\n        Max Power Limit                                : N/A\n    Power Smoothing                                    : N/A\n    Workload Power Profiles\n        Requested Profiles                             : N/A\n        Enforced Profiles                              : N/A\n    EDPp Multiplier                                    : N/A\n    Clocks\n        Graphics                                       : 1890 MHz\n        SM                                             : 1890 MHz\n        Memory                                         : 7001 MHz\n        Video                                          : 1725 MHz\n    Applications Clocks\n        Graphics                                       : Requested functionality has been deprecated\n        Memory                                         : Requested functionality has been deprecated\n    Default Applications Clocks\n        Graphics                                       : Requested functionality has been deprecated\n        Memory                                         : Requested functionality has been deprecated\n    Deferred Clocks\n        Memory                                         : N/A\n    Max Clocks\n        Graphics                                       : 3105 MHz\n        SM                                             : 3105 MHz\n        Memory                                         : 8001 MHz\n        Video                                          : 2415 MHz\n    Max Customer Boost Clocks\n        Graphics                                       : N/A\n    Clock Policy\n        Auto Boost                                     : N/A\n        Auto Boost Default                             : N/A\n    DLA Clocks\n        Engine                                         : N/A\n        Max Engine                                     : N/A\n    Fabric\n        State                                          : N/A\n        Status                                         : N/A\n        CliqueId                                       : N/A\n        ClusterUUID                                    : N/A\n        Health\n            Summary                                    : N/A\n            Bandwidth                                  : N/A\n            Route Recovery in progress                 : N/A\n            Route Unhealthy                            : N/A\n            Access Timeout Recovery                    : N/A\n            Incorrect Configuration                    : N/A\n            Partition Assigned                         : N/A\n            Global Fabric Manager State                : N/A\n        Cliques                                        : \n    Processes                                          : None\n    Capabilities\n        EGM                                            : disabled\n\n",
+    "stderr": ""
+  },
+  "compute_processes": {
+    "argv": [
+      "nvidia-smi",
+      "--query-compute-apps=pid,process_name,used_memory",
+      "--format=csv"
+    ],
+    "returncode": 0,
+    "stdout": "pid, process_name, used_gpu_memory [MiB]\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "argv": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                       x86_64\nCPU op-mode(s):                     32-bit, 64-bit\nAddress sizes:                      46 bits physical, 48 bits virtual\nByte Order:                         Little Endian\nCPU(s):                             22\nOn-line CPU(s) list:                0-21\nVendor ID:                          GenuineIntel\nModel name:                         Intel(R) Core(TM) Ultra 9 185H\nCPU family:                         6\nModel:                              170\nThread(s) per core:                 2\nCore(s) per socket:                 11\nSocket(s):                          1\nStepping:                           4\nBogoMIPS:                           6143.99\nFlags:                              fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities\nVirtualization:                     VT-x\nHypervisor vendor:                  Microsoft\nVirtualization type:                full\nL1d cache:                          528 KiB (11 instances)\nL1i cache:                          704 KiB (11 instances)\nL2 cache:                           22 MiB (11 instances)\nL3 cache:                           24 MiB (1 instance)\nVulnerability Gather data sampling: Not affected\nVulnerability Itlb multihit:        Not affected\nVulnerability L1tf:                 Not affected\nVulnerability Mds:                  Not affected\nVulnerability Meltdown:             Not affected\nVulnerability Mmio stale data:      Not affected\nVulnerability Retbleed:             Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow: Not affected\nVulnerability Spec store bypass:    Mitigation; Speculative Store Bypass disabled via prctl and seccomp\nVulnerability Spectre v1:           Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:           Mitigation; Enhanced IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence\nVulnerability Srbds:                Not affected\nVulnerability Tsx async abort:      Not affected\n",
+    "stderr": ""
+  },
+  "inventory": [
+    {
+      "path": ".gitattributes",
+      "bytes": 59,
+      "sha256": "527bbe1efdb6e26ba9423fbb03093cca43c606940d613d698456051c4ceace7d"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 1454,
+      "sha256": "1b2b7808734911c0025d29873d580b0e6b26431ff22b09a2fad89edc3bec7f4d"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 176,
+      "sha256": "dbddde35710cd1244d29d265eaf54b3e5ff30c0643e9b659031054d9c241b371"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5820,
+      "sha256": "3d33b6242bc72347e32e3d0cb90a665b3a541865503078f87c3c279c5bddc50c"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/.gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/README.md",
+      "bytes": 6457,
+      "sha256": "3c733ec8311296d9c23e7802b90a8471311bdd5313d6f3ad48da838d13addbac"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/pyproject.toml",
+      "bytes": 859,
+      "sha256": "dff7effa76fa406db89d5546ce908eb2b1d3754399cbb059df3388f0f8223fef"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/results/cpu-hardware.txt",
+      "bytes": 2590,
+      "sha256": "0e664c3541f9f568779c5710b0d4e3a5c4dc5783e30f01da83590c615225e176"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/results/gpu-power-state.txt",
+      "bytes": 5751,
+      "sha256": "f9053a0daf321df3b5ef16f3aa64a7938218bafdae7d557b50c6dd6d958b33cd"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/results/olmoe-bf16-initial.json",
+      "bytes": 552173,
+      "sha256": "07f57c3bc3e053823558fafddc7c07abaa62093eff53d78c974a48c6785c83bc"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/run.sh",
+      "bytes": 1406,
+      "sha256": "13a3bddb59a3053281bd0696a446e4b6d657861fb8dc5252c5bab9d01f3e1ca3"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/source-manifest.json",
+      "bytes": 3538,
+      "sha256": "ec8564f1a1028f45d8457bde1958432ce8887ddc8da5db300b577c08e35a3e41"
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py",
+      "bytes": 130,
+      "sha256": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+      "definitions": []
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py",
+      "bytes": 11056,
+      "sha256": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+      "definitions": [
+        {
+          "name": "_command",
+          "line": 23,
+          "end_line": 29
+        },
+        {
+          "name": "environment",
+          "line": 32,
+          "end_line": 67
+        },
+        {
+          "name": "summarize",
+          "line": 70,
+          "end_line": 88
+        },
+        {
+          "name": "measure",
+          "line": 92,
+          "end_line": 133
+        },
+        {
+          "name": "write_json",
+          "line": 136,
+          "end_line": 142
+        },
+        {
+          "name": "run_case",
+          "line": 145,
+          "end_line": 213
+        },
+        {
+          "name": "main",
+          "line": 216,
+          "end_line": 284
+        },
+        {
+          "name": "quantile",
+          "line": 75,
+          "end_line": 78
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/config.py",
+      "bytes": 947,
+      "sha256": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+      "definitions": [
+        {
+          "name": "MoEConfig",
+          "line": 7,
+          "end_line": 27
+        },
+        {
+          "name": "__post_init__",
+          "line": 14,
+          "end_line": 20
+        },
+        {
+          "name": "tiny",
+          "line": 23,
+          "end_line": 24
+        },
+        {
+          "name": "weight_bytes",
+          "line": 26,
+          "end_line": 27
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/reference.py",
+      "bytes": 4977,
+      "sha256": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+      "definitions": [
+        {
+          "name": "ExpertWeights",
+          "line": 17,
+          "end_line": 38
+        },
+        {
+          "name": "validate_inputs",
+          "line": 41,
+          "end_line": 55
+        },
+        {
+          "name": "moe_oracle",
+          "line": 59,
+          "end_line": 71
+        },
+        {
+          "name": "moe_torch",
+          "line": 75,
+          "end_line": 94
+        },
+        {
+          "name": "error_metrics",
+          "line": 97,
+          "end_line": 117
+        },
+        {
+          "name": "random",
+          "line": 23,
+          "end_line": 32
+        },
+        {
+          "name": "to",
+          "line": 34,
+          "end_line": 35
+        },
+        {
+          "name": "tensors",
+          "line": 37,
+          "end_line": 38
+        },
+        {
+          "name": "sample",
+          "line": 29,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/routing.py",
+      "bytes": 5330,
+      "sha256": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+      "definitions": [
+        {
+          "name": "Routing",
+          "line": 11,
+          "end_line": 46
+        },
+        {
+          "name": "PackedRouting",
+          "line": 50,
+          "end_line": 54
+        },
+        {
+          "name": "pack_routes",
+          "line": 57,
+          "end_line": 71
+        },
+        {
+          "name": "synthetic_routing",
+          "line": 74,
+          "end_line": 98
+        },
+        {
+          "name": "occupancy",
+          "line": 101,
+          "end_line": 118
+        },
+        {
+          "name": "validate",
+          "line": 16,
+          "end_line": 35
+        },
+        {
+          "name": "num_tokens",
+          "line": 38,
+          "end_line": 39
+        },
+        {
+          "name": "top_k",
+          "line": 42,
+          "end_line": 43
+        },
+        {
+          "name": "to",
+          "line": 45,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py",
+      "bytes": 11296,
+      "sha256": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+      "definitions": [
+        {
+          "name": "KernelConfig",
+          "line": 24,
+          "end_line": 38
+        },
+        {
+          "name": "require_triton",
+          "line": 194,
+          "end_line": 200
+        },
+        {
+          "name": "prepare",
+          "line": 203,
+          "end_line": 206
+        },
+        {
+          "name": "project_gate_up",
+          "line": 209,
+          "end_line": 232
+        },
+        {
+          "name": "project_down",
+          "line": 235,
+          "end_line": 255
+        },
+        {
+          "name": "combine",
+          "line": 258,
+          "end_line": 279
+        },
+        {
+          "name": "moe_triton",
+          "line": 283,
+          "end_line": 328
+        },
+        {
+          "name": "__post_init__",
+          "line": 32,
+          "end_line": 38
+        },
+        {
+          "name": "_expert_tile",
+          "line": 44,
+          "end_line": 52
+        },
+        {
+          "name": "_gate_up",
+          "line": 55,
+          "end_line": 102
+        },
+        {
+          "name": "_down",
+          "line": 105,
+          "end_line": 143
+        },
+        {
+          "name": "_combine",
+          "line": 146,
+          "end_line": 191
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/tests/test_benchmark.py",
+      "bytes": 1374,
+      "sha256": "07ca2cb69a0aa36f013a772371fcd835cc12e8f5cfb8f1a8ec2db925607c02cb",
+      "definitions": [
+        {
+          "name": "test_cpu_benchmark_artifact_is_self_describing",
+          "line": 8,
+          "end_line": 20
+        },
+        {
+          "name": "test_measure_counts_warmup_and_repetitions",
+          "line": 23,
+          "end_line": 28
+        },
+        {
+          "name": "test_summary_quantiles_and_invalid_samples",
+          "line": 31,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/tests/test_reference.py",
+      "bytes": 3801,
+      "sha256": "a538629bb8019c434206937f8d33640d88c46095a776e08ecaa87d0b70a9ce33",
+      "definitions": [
+        {
+          "name": "test_packing_is_a_bijection_and_conserves_assignments",
+          "line": 11,
+          "end_line": 24
+        },
+        {
+          "name": "test_expert_baseline_matches_independent_oracle",
+          "line": 30,
+          "end_line": 39
+        },
+        {
+          "name": "test_weighted_slots_and_expert_orientation_by_hand",
+          "line": 42,
+          "end_line": 52
+        },
+        {
+          "name": "test_invalid_routes_rejected",
+          "line": 64,
+          "end_line": 66
+        },
+        {
+          "name": "test_inputs_and_empty_comparison",
+          "line": 69,
+          "end_line": 74
+        },
+        {
+          "name": "test_balanced_occupancy_and_singleton_extremes",
+          "line": 77,
+          "end_line": 82
+        },
+        {
+          "name": "test_bfloat16_baseline_is_numerically_close",
+          "line": 85,
+          "end_line": 91
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/tests/test_triton.py",
+      "bytes": 2123,
+      "sha256": "b43a1215217800fadcec51e2dea7f7a8644511342ad43c84fd197717b96865db",
+      "definitions": [
+        {
+          "name": "test_triton_matches_oracle_with_tail_dimensions",
+          "line": 26,
+          "end_line": 37
+        },
+        {
+          "name": "test_hybrid_matches_grouped_and_torch",
+          "line": 42,
+          "end_line": 53
+        }
+      ]
+    },
+    {
+      "path": "approach_1_individual_kernel_fusion/verify_snapshot.py",
+      "bytes": 824,
+      "sha256": "5e61fd373d61dcf4f57e297336c7b1454f41b9940eca9120a8951c6139270d98",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 8,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "path": "docs/baseline-design.md",
+      "bytes": 2884,
+      "sha256": "f6ac9215c67788792314171552dfe5ad087fe56e5562aaaaf4b8db6b7ad88109"
+    },
+    {
+      "path": "docs/cluster-runbook.md",
+      "bytes": 1663,
+      "sha256": "368f486c69f5610b03cf75d024e34888358b70346ab12ce18708e786116ba2a5"
+    },
+    {
+      "path": "docs/experiment-plan.md",
+      "bytes": 2923,
+      "sha256": "5a1f041a893a94e9470e31b702201a534aca4ac477c9ac7c4d766e85049d1272"
+    },
+    {
+      "path": "investigation/README.md",
+      "bytes": 8417,
+      "sha256": "f858a0237c74a49b7dade57c67dcb016ecdeb2ec2ef20e9cc7910cbc9b56213b"
+    },
+    {
+      "path": "investigation/analytical.py",
+      "bytes": 3938,
+      "sha256": "e24669c1d7a114d787fc957c39683921da911eaae6d51c1fbba2bd6cedbae96e",
+      "definitions": [
+        {
+          "name": "estimate",
+          "line": 6,
+          "end_line": 61
+        }
+      ]
+    },
+    {
+      "path": "investigation/audit/implementation.md",
+      "bytes": 13345,
+      "sha256": "90543553b567ca3e73c8b92e7208a82f9ee42fbe33e8e4a8c5932cfc7d6cba96"
+    },
+    {
+      "path": "investigation/audit/request.md",
+      "bytes": 29381,
+      "sha256": "a3cdf58d3fc2069d0e35c5a52fd4fac292ffa55a23f3d6d918595dffd60a0521"
+    },
+    {
+      "path": "investigation/benchmarks.py",
+      "bytes": 11068,
+      "sha256": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+      "definitions": [
+        {
+          "name": "ablation_functions",
+          "line": 23,
+          "end_line": 65
+        },
+        {
+          "name": "stage_functions",
+          "line": 68,
+          "end_line": 98
+        },
+        {
+          "name": "sensitivity_functions",
+          "line": 101,
+          "end_line": 125
+        },
+        {
+          "name": "workload_cases",
+          "line": 128,
+          "end_line": 145
+        },
+        {
+          "name": "main",
+          "line": 149,
+          "end_line": 208
+        },
+        {
+          "name": "down",
+          "line": 29,
+          "end_line": 31
+        },
+        {
+          "name": "gemv",
+          "line": 33,
+          "end_line": 34
+        },
+        {
+          "name": "reduction",
+          "line": 36,
+          "end_line": 38
+        },
+        {
+          "name": "grouped",
+          "line": 40,
+          "end_line": 42
+        },
+        {
+          "name": "hybrid",
+          "line": 44,
+          "end_line": 46
+        },
+        {
+          "name": "separate",
+          "line": 48,
+          "end_line": 50
+        },
+        {
+          "name": "ideal_precomputed_down_combine",
+          "line": 75,
+          "end_line": 79
+        }
+      ]
+    },
+    {
+      "path": "investigation/bootstrap.py",
+      "bytes": 446,
+      "sha256": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+      "definitions": []
+    },
+    {
+      "path": "investigation/calibrate.py",
+      "bytes": 3726,
+      "sha256": "25a49810433288864c923b577e685d8325ec1d9ef8034c684ea61ad8a0d4976e",
+      "definitions": [
+        {
+          "name": "_one_store",
+          "line": 23,
+          "end_line": 24
+        },
+        {
+          "name": "main",
+          "line": 28,
+          "end_line": 83
+        },
+        {
+          "name": "route_fn",
+          "line": 59,
+          "end_line": 63
+        },
+        {
+          "name": "layer",
+          "line": 68,
+          "end_line": 69
+        }
+      ]
+    },
+    {
+      "path": "investigation/cold_start.py",
+      "bytes": 2063,
+      "sha256": "8f212e83f7056930f8fa2caa4d43d62f8f8a65edbc85eca2cd5e042443fdb2be",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 13,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "path": "investigation/common.py",
+      "bytes": 9146,
+      "sha256": "54dfc4b6f33ff0b5c5d6f5c3f84d4078fafed80d7e05f82b197185a0172398cd",
+      "definitions": [
+        {
+          "name": "utc",
+          "line": 20,
+          "end_line": 21
+        },
+        {
+          "name": "command",
+          "line": 24,
+          "end_line": 29
+        },
+        {
+          "name": "telemetry",
+          "line": 32,
+          "end_line": 36
+        },
+        {
+          "name": "Record",
+          "line": 39,
+          "end_line": 69
+        },
+        {
+          "name": "setup",
+          "line": 72,
+          "end_line": 76
+        },
+        {
+          "name": "independent_reference",
+          "line": 80,
+          "end_line": 113
+        },
+        {
+          "name": "errors",
+          "line": 116,
+          "end_line": 137
+        },
+        {
+          "name": "summary",
+          "line": 140,
+          "end_line": 151
+        },
+        {
+          "name": "paired_measure",
+          "line": 155,
+          "end_line": 192
+        },
+        {
+          "name": "TelemetryLog",
+          "line": 195,
+          "end_line": 215
+        },
+        {
+          "name": "__init__",
+          "line": 42,
+          "end_line": 60
+        },
+        {
+          "name": "save",
+          "line": 62,
+          "end_line": 65
+        },
+        {
+          "name": "finish",
+          "line": 67,
+          "end_line": 69
+        },
+        {
+          "name": "q",
+          "line": 143,
+          "end_line": 146
+        },
+        {
+          "name": "__init__",
+          "line": 196,
+          "end_line": 198
+        },
+        {
+          "name": "__enter__",
+          "line": 200,
+          "end_line": 209
+        },
+        {
+          "name": "__exit__",
+          "line": 211,
+          "end_line": 215
+        }
+      ]
+    },
+    {
+      "path": "investigation/correctness.py",
+      "bytes": 6264,
+      "sha256": "b3d8a1f82deca85cbceff2dbb6422ad2031de39382f44d5d9d00fd01fcf4908c",
+      "definitions": [
+        {
+          "name": "check_case",
+          "line": 23,
+          "end_line": 64
+        },
+        {
+          "name": "main",
+          "line": 68,
+          "end_line": 114
+        }
+      ]
+    },
+    {
+      "path": "investigation/diagnostic_kernels.py",
+      "bytes": 4706,
+      "sha256": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+      "definitions": [
+        {
+          "name": "_split_gemv",
+          "line": 21,
+          "end_line": 41
+        },
+        {
+          "name": "launch_down",
+          "line": 44,
+          "end_line": 55
+        },
+        {
+          "name": "launch_combine",
+          "line": 58,
+          "end_line": 70
+        },
+        {
+          "name": "launch_split",
+          "line": 73,
+          "end_line": 81
+        },
+        {
+          "name": "instrumented_full",
+          "line": 84,
+          "end_line": 103
+        },
+        {
+          "name": "scope",
+          "line": 88,
+          "end_line": 89
+        }
+      ]
+    },
+    {
+      "path": "investigation/environment/collect.py",
+      "bytes": 3223,
+      "sha256": "c10d77ce2f2bb0776d4d632cdcd60ba19ad1f32f587cd4c2ea66a6468a0517ce",
+      "definitions": [
+        {
+          "name": "command",
+          "line": 19,
+          "end_line": 25
+        },
+        {
+          "name": "main",
+          "line": 28,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "path": "investigation/environment/local.json",
+      "bytes": 48280,
+      "sha256": "355f01320616d1e3ad1aed59f2531108f85f342ca67d9fa804881cfa3faec312"
+    },
+    {
+      "path": "investigation/environment/model-source.json",
+      "bytes": 280,
+      "sha256": "86eba55b2dee7191f7a51dae8b7022871bca8688758a468aed110fd5f2a386f7"
+    },
+    {
+      "path": "investigation/environment/olmoe-config.json",
+      "bytes": 759,
+      "sha256": "3643aa880d2f1c9b418156269ae791c73e5612d6b6b6fde0724d927cf89b6335"
+    },
+    {
+      "path": "investigation/experiment-log.md",
+      "bytes": 11524,
+      "sha256": "c847c0f682f35f90c3d1b4e8a4348f8fab24cc1beb2b474ef11993e69d54fd9e"
+    },
+    {
+      "path": "investigation/gpu_profile.py",
+      "bytes": 7603,
+      "sha256": "772f7a9c0426379525e8365fbd9d349fbdfd4895a3dc19c0bd4a4a7f00337db2",
+      "definitions": [
+        {
+          "name": "timeline_summary",
+          "line": 25,
+          "end_line": 44
+        },
+        {
+          "name": "compiled_record",
+          "line": 47,
+          "end_line": 64
+        },
+        {
+          "name": "main",
+          "line": 68,
+          "end_line": 131
+        }
+      ]
+    },
+    {
+      "path": "investigation/graph_controls.py",
+      "bytes": 3311,
+      "sha256": "db7fcc7d6a693b72cd9fd03ed39c90a4ecece2a8e9150af6a9b0579cf7a5db91",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 21,
+          "end_line": 63
+        }
+      ]
+    },
+    {
+      "path": "investigation/inputs/first-layer-routes/capture-manifest.json",
+      "bytes": 14145,
+      "sha256": "02c51ca77a4e2ff6de7600e8d4a1bceb2f3095696a7b2ce60cc0117d5e3b330e"
+    },
+    {
+      "path": "investigation/inputs/first-layer-routes/probe-00-prefill.json",
+      "bytes": 30926,
+      "sha256": "f63ea49215c0e503a0fbf5b59347943a2feede78f7eb3cf35b50ac61e8542e8d"
+    },
+    {
+      "path": "investigation/inputs/first-layer-routes/probe-01-prefill.json",
+      "bytes": 30712,
+      "sha256": "aff669349dfb7869dce9d2d67a677afee85e776829194b17db189ecaca7549c2"
+    },
+    {
+      "path": "investigation/inputs/first-layer-routes/probe-02-prefill.json",
+      "bytes": 32584,
+      "sha256": "6c265461c5111b1045a7b005c0a36ba23acfa33c42f53a447f98af979ccca080"
+    },
+    {
+      "path": "investigation/inputs/manifest.json",
+      "bytes": 2301,
+      "sha256": "159c9a5928deddc2907bd0aa20b47562a5c26ac3f1b2a62385ab442f4b0d3917"
+    },
+    {
+      "path": "investigation/inputs/wikitext-routes/capture-manifest.json",
+      "bytes": 16543,
+      "sha256": "c72b0875acfc0624337283ca8835ebbf88639d574220d7e177585c5b9396c35d"
+    },
+    {
+      "path": "investigation/inputs/wikitext-routes/probe-00-prefill.json",
+      "bytes": 44450,
+      "sha256": "8bb608d2c788b88f6beb5245c99c1fd39cf6582c3d3c1f6780814d09f7779e7a"
+    },
+    {
+      "path": "investigation/inputs/wikitext-routes/probe-01-prefill.json",
+      "bytes": 44502,
+      "sha256": "003db77d355608056b098c7885acfe64e8f408f121c97f1fabaa438481586b1b"
+    },
+    {
+      "path": "investigation/inputs/wikitext-routes/probe-02-prefill.json",
+      "bytes": 44555,
+      "sha256": "8da08e9fd94a6406350fd270a1d7a2a35b15779559d27c95d7e7ebf880914049"
+    },
+    {
+      "path": "investigation/numerical_diagnostic.py",
+      "bytes": 3339,
+      "sha256": "c754b2651aed96bb7043c8821c4da05db70636eb9bcc7f3b1ecd99ba5f660e39",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 20,
+          "end_line": 64
+        }
+      ]
+    },
+    {
+      "path": "investigation/plots/cuda-timeline.pdf",
+      "bytes": 24715,
+      "sha256": "743ea6da6ea51e2549c38f9641c89ade99c0f257192e49989bb199ec42c97baa"
+    },
+    {
+      "path": "investigation/plots/cuda-timeline.png",
+      "bytes": 123367,
+      "sha256": "e5ee1fe3700e5e334ca6c3c0f12f85355ad4710fdf0a35949e44f380cbc9c1ec"
+    },
+    {
+      "path": "investigation/plots/empirical-roofline.pdf",
+      "bytes": 22456,
+      "sha256": "eb259e73748041be1e9b4eeb5150ebf38f6c00b7223ba775d042c63e1d878fe6"
+    },
+    {
+      "path": "investigation/plots/empirical-roofline.png",
+      "bytes": 99041,
+      "sha256": "9c27012f296585bb302ca3c57cd773f383bd1089880581a1128f8e2fed9c47e8"
+    },
+    {
+      "path": "investigation/plots/expert-occupancy.pdf",
+      "bytes": 24817,
+      "sha256": "3f92364e47823e080006bcf470091ebe9cbac68fc48d0dccd55cb381af04a43d"
+    },
+    {
+      "path": "investigation/plots/expert-occupancy.png",
+      "bytes": 117246,
+      "sha256": "09b1b5a7da0c0dd7f283f4a64fa3207a7ac8d055e2ed10c8f1402abf511f5a84"
+    },
+    {
+      "path": "investigation/plots/full-block-latency.pdf",
+      "bytes": 25205,
+      "sha256": "969368f8de80385d56a4538fa4a9053c352c7fd319c2c828fef73ec4373ca5fd"
+    },
+    {
+      "path": "investigation/plots/full-block-latency.png",
+      "bytes": 147313,
+      "sha256": "d5f57c4ce60d954eedd7fa49bc6ca2e2e9c13d64087ba6deede1ac844b2be20a"
+    },
+    {
+      "path": "investigation/plots/gemv-and-fusion-ablation.pdf",
+      "bytes": 23440,
+      "sha256": "54b6a39c4acbe291d170b2c4f1347be370be274190260f4abe128b0426c572d6"
+    },
+    {
+      "path": "investigation/plots/gemv-and-fusion-ablation.png",
+      "bytes": 155710,
+      "sha256": "2d7d1a94a15940d2b48c3e64dbe423de7b514c2aec983e961741e910f9c1978c"
+    },
+    {
+      "path": "investigation/plots/gpu-telemetry.pdf",
+      "bytes": 35364,
+      "sha256": "f9e8868fe28528a45d21b813b6102866c563199a671fd71066ca47ba3e11cabf"
+    },
+    {
+      "path": "investigation/plots/gpu-telemetry.png",
+      "bytes": 380696,
+      "sha256": "fa9b0915ecac2ef76de877cd73b6c30a0f11e792868c03de0640310e157e3dc5"
+    },
+    {
+      "path": "investigation/plots/graph-controls.pdf",
+      "bytes": 21412,
+      "sha256": "2adde37909d1fd75467288aefaca764e32ee27dbb1c87a3162d53ee477d10ae7"
+    },
+    {
+      "path": "investigation/plots/graph-controls.png",
+      "bytes": 145405,
+      "sha256": "48de69ad08379250bb258c07160683882125f5b5e2538391741240289a042798"
+    },
+    {
+      "path": "investigation/plots/logical-traffic-and-bandwidth.pdf",
+      "bytes": 24712,
+      "sha256": "eb4e510f23782b32bf90ad2a30f628eefcc755b8add38823a6b4176c45ad1af5"
+    },
+    {
+      "path": "investigation/plots/logical-traffic-and-bandwidth.png",
+      "bytes": 162697,
+      "sha256": "e053b26b5de8e5c439d7ced7696245bf0af0d3fa2724ec841126e47a5b21ab94"
+    },
+    {
+      "path": "investigation/plots/metadata-and-sensitivity.pdf",
+      "bytes": 22620,
+      "sha256": "74128535f1e00ad8b1dc2230424f2a7d9d05d8a02b52a07df90c11b2a62faab8"
+    },
+    {
+      "path": "investigation/plots/metadata-and-sensitivity.png",
+      "bytes": 144495,
+      "sha256": "c9d9bf431a9f53725c98e76bc908e53a71c6fcfbcec6c9fba6b0a5affc0d32bb"
+    },
+    {
+      "path": "investigation/plots/singleton-prevalence.pdf",
+      "bytes": 28375,
+      "sha256": "4f28114970f09bc55940970f9310c9cefefbd086d47a6433acdf28d0f7ad08ae"
+    },
+    {
+      "path": "investigation/plots/singleton-prevalence.png",
+      "bytes": 196370,
+      "sha256": "6316f56dd426fc5eb3e7b8e7c03c44bc398ead312f1c0e5b4c33595a32c591ed"
+    },
+    {
+      "path": "investigation/plots/speedup.pdf",
+      "bytes": 28683,
+      "sha256": "dfb8f819bfbcd27788760454442268ca2610175d7516885e3cce6c949e3ea20e"
+    },
+    {
+      "path": "investigation/plots/speedup.png",
+      "bytes": 217330,
+      "sha256": "435aa65c57270af7c2e42d8890d4b99242bb68fd33ee7860100713de4fb3a4ef"
+    },
+    {
+      "path": "investigation/plots/stage-breakdown.pdf",
+      "bytes": 22475,
+      "sha256": "92854afa263cdb7c1b8fc9e1ec2a70f8b50ffd4d220afb8ca5dcdf36aa1e505f"
+    },
+    {
+      "path": "investigation/plots/stage-breakdown.png",
+      "bytes": 137453,
+      "sha256": "1d3a8d33346da04112658ef8b71e6a01e0504b16d5c9c1334c6d372a53977547"
+    },
+    {
+      "path": "investigation/plots/timeline-activity.pdf",
+      "bytes": 21723,
+      "sha256": "c6d4584ac255a95ed698cda399d4c2fc537c15982941486c96cc9006ea3a3c4b"
+    },
+    {
+      "path": "investigation/plots/timeline-activity.png",
+      "bytes": 99132,
+      "sha256": "035b97ce476c731f640959550692bc04b39914fd48f82c69cab5226c5f3b7b4d"
+    },
+    {
+      "path": "investigation/profiling/README.md",
+      "bytes": 4705,
+      "sha256": "5b17277f51cf68038674836e98576e998f2227db636486dae7b85bddd40c3f19"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T1-balanced-fused.trace.json",
+      "bytes": 201238,
+      "sha256": "8bf69f9d1a7ba60af46357ea1dc378fe19e90e6b2e1c801967ea6720b4c8160c"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T1-balanced-grouped.trace.json",
+      "bytes": 207233,
+      "sha256": "e327f598639c3c72cf07bc74083225f95494d7011f8de67fb867d097f4789cfe"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T1-balanced-hybrid.trace.json",
+      "bytes": 207825,
+      "sha256": "f3d22b7005454f0568d718a598f05ecae60501749f64050c8664fa2bab30b5fc"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T512-balanced-fused.trace.json",
+      "bytes": 201789,
+      "sha256": "e8627fd1aa5151fbb0217c48b8fe0072c0ede5428e4b17b06087f71c63886aaf"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T512-balanced-grouped.trace.json",
+      "bytes": 209076,
+      "sha256": "ef9a5abf18ab5db06b51e5cd187663dc11dd55e5791044b65fbc0ea9ff92a7ba"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T512-balanced-hybrid.trace.json",
+      "bytes": 209099,
+      "sha256": "6c7c02b7c7dd240afc6cf9cf388c6443545861028757d93b53b8b9e5ba9d09bf"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T8-mix_32-fused.trace.json",
+      "bytes": 201374,
+      "sha256": "9fb93c78d2b1bea9f3a4b3726014c1041b655f3d4cebb96408bf8f31c70a2c97"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T8-mix_32-grouped.trace.json",
+      "bytes": 208631,
+      "sha256": "76981078b8212b1a9cc0661ea962c2f0fcfb77c6dd803e3fa5681e385ac72079"
+    },
+    {
+      "path": "investigation/profiling/local-v2/T8-mix_32-hybrid.trace.json",
+      "bytes": 208677,
+      "sha256": "2855ee0577f123a2dc35e47e0f0abae94b57509f35fcfc6ed48a27b33b97564f"
+    },
+    {
+      "path": "investigation/profiling/local-v2/combine_fused.ptx",
+      "bytes": 27175,
+      "sha256": "a17f30b5979d7e2c366f5bd6d09312b7689227a681e966184ddb423c14884204"
+    },
+    {
+      "path": "investigation/profiling/local-v2/combine_grouped.ptx",
+      "bytes": 14835,
+      "sha256": "b7fe56626ce51de63863eb20a8fe50e82d221a9592bf971706bb1470a2b4919f"
+    },
+    {
+      "path": "investigation/profiling/local-v2/combine_hybrid.ptx",
+      "bytes": 28678,
+      "sha256": "32f26f198bb80cc10d1f6f53ca55569226b8fa35b8116d07b6f39de61606b5de"
+    },
+    {
+      "path": "investigation/profiling/local-v2/down_grouped.ptx",
+      "bytes": 21004,
+      "sha256": "45204914ffe73909f4bf2995d4c9ce4914d733e43152cb294449a0273d9fe047"
+    },
+    {
+      "path": "investigation/profiling/local-v2/down_heavy.ptx",
+      "bytes": 21004,
+      "sha256": "efa2063052f2c3467706c618f42ce583574469387c81549a82ae357ca26cf5bc"
+    },
+    {
+      "path": "investigation/profiling/local-v2/gemv_split.ptx",
+      "bytes": 25468,
+      "sha256": "9c1ece5f09d027f23b99987ad8cf6d1580590967ba22be5d9c95a8e2f4bb0408"
+    },
+    {
+      "path": "investigation/profiling/local-v2/profile.json",
+      "bytes": 635904,
+      "sha256": "fcbf3b43ebb9436c4396c45580379f2ab73b7dba9abe4c470da1154571cc5d6c"
+    },
+    {
+      "path": "investigation/profiling/local/T1-balanced-grouped.trace.json",
+      "bytes": 207254,
+      "sha256": "0ebdd1a551802ed8a309e535d19cfa4ed7d0141bd81ed1781c9be5edb6134490"
+    },
+    {
+      "path": "investigation/profiling/local/profile.json",
+      "bytes": 3450,
+      "sha256": "f40d7186f6e0cf2ff4abcb1a46c8da1660a54b8e305c3d8ba68856bae660e0e8"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_fused.ptx",
+      "bytes": 27175,
+      "sha256": "a17f30b5979d7e2c366f5bd6d09312b7689227a681e966184ddb423c14884204"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_fused.ttgir",
+      "bytes": 18109,
+      "sha256": "abd9dfe111bca0b8a6f2873130910f6e873d7b295614507d763a4a033416c1ab"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_grouped.ptx",
+      "bytes": 14835,
+      "sha256": "b7fe56626ce51de63863eb20a8fe50e82d221a9592bf971706bb1470a2b4919f"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_grouped.ttgir",
+      "bytes": 8085,
+      "sha256": "d193739ee1a55ab84d98f24ed5726cd7cf9be0668884292bf85fc975327f634c"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_hybrid.ptx",
+      "bytes": 28678,
+      "sha256": "32f26f198bb80cc10d1f6f53ca55569226b8fa35b8116d07b6f39de61606b5de"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/combine_hybrid.ttgir",
+      "bytes": 21530,
+      "sha256": "703e071ea436d6e178ac1b0c64129307fce02364d79558a6f76fd431948f9a92"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/down_grouped.ptx",
+      "bytes": 21004,
+      "sha256": "45204914ffe73909f4bf2995d4c9ce4914d733e43152cb294449a0273d9fe047"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/down_grouped.ttgir",
+      "bytes": 31900,
+      "sha256": "04a7a19476f7900671e8bd6ae24e48089f0c0b88f3eaf82801246b144bb245db"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/down_heavy.ptx",
+      "bytes": 21004,
+      "sha256": "efa2063052f2c3467706c618f42ce583574469387c81549a82ae357ca26cf5bc"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/down_heavy.ttgir",
+      "bytes": 31948,
+      "sha256": "58ed88e7f515083fd62bdebb0896a08e057be077e564a4bfb0fe72b29fcb0bc4"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/gate_up.ptx",
+      "bytes": 30931,
+      "sha256": "234557870b100ec51d46d0ace0fffaf62931406c04391d09a71e8d16df260b6d"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/gate_up.ttgir",
+      "bytes": 39882,
+      "sha256": "f431050be17e6847241683e561593f56633b493a92a955f93953fcddd634db56"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/gemv_split.ptx",
+      "bytes": 25468,
+      "sha256": "9c1ece5f09d027f23b99987ad8cf6d1580590967ba22be5d9c95a8e2f4bb0408"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/gemv_split.ttgir",
+      "bytes": 16041,
+      "sha256": "719ce8e30da873e6575e752b822f817c6970d2bae1ef2bf3b054da902611646e"
+    },
+    {
+      "path": "investigation/profiling/resource-limits/resources.json",
+      "bytes": 23346,
+      "sha256": "47e84d9b758de1c81cacbb3433a5e246def2fbabef8eee037d65d238c3b1a30d"
+    },
+    {
+      "path": "investigation/pyproject.toml",
+      "bytes": 254,
+      "sha256": "cf09087bbfa1ceb9f89cb19a5dd922a12408c652da4ed7d7e3a2c40321450944"
+    },
+    {
+      "path": "investigation/raw_results/calibration.json",
+      "bytes": 243952,
+      "sha256": "31f5b93a4e389da489d01a16b57f34feb102f66ff6c7f535cab7b734e827ca98"
+    },
+    {
+      "path": "investigation/raw_results/calibration.telemetry.csv",
+      "bytes": 1890,
+      "sha256": "73b47eeaf6ebfcd7d1cf7dfa83f6bc969b46715242036b0d3778726991641f97"
+    },
+    {
+      "path": "investigation/raw_results/cold-start.json",
+      "bytes": 31260,
+      "sha256": "0d9f7c328bd46f5d045d0eaacd22a13b1b58b5a0b55b88689f49d735fb3f76a7"
+    },
+    {
+      "path": "investigation/raw_results/controlled-ablations.json",
+      "bytes": 2030354,
+      "sha256": "49e8e071b3d2b8e57a7c08388ec32d861f551e33c807ce744f2edd6187d0b154"
+    },
+    {
+      "path": "investigation/raw_results/controlled-ablations.telemetry.csv",
+      "bytes": 7623,
+      "sha256": "ed5050220a44b804d33f5320a1c7f1d0dab8bf2661ae7bcd41b3b1dc892a8820"
+    },
+    {
+      "path": "investigation/raw_results/controlled-full.json",
+      "bytes": 6534072,
+      "sha256": "2f2cf22452e96c87f846d905f1114a18558cf03d8fcb7032ffcdf873d26c6549"
+    },
+    {
+      "path": "investigation/raw_results/controlled-full.telemetry.csv",
+      "bytes": 38751,
+      "sha256": "107edb35bcd391fb41b8a5fb3e165fd667dd36961bd0de013f3d9543aaa10725"
+    },
+    {
+      "path": "investigation/raw_results/controlled-graphs.json",
+      "bytes": 1544290,
+      "sha256": "9be4f7d88a40fd1969f4eb3cf59bc65f981224a31f213c6fba3bf59e100a9681"
+    },
+    {
+      "path": "investigation/raw_results/controlled-graphs.telemetry.csv",
+      "bytes": 12098,
+      "sha256": "44bbd1bdeed4790b22541041b0395fb0214f5098c156baa87fbe57add32b7ea9"
+    },
+    {
+      "path": "investigation/raw_results/controlled-sensitivity.json",
+      "bytes": 829614,
+      "sha256": "a07b82aa2ff0d554d2306f761137b3c3a10bbd36870878bf65098c9e600c7d83"
+    },
+    {
+      "path": "investigation/raw_results/controlled-sensitivity.telemetry.csv",
+      "bytes": 1238,
+      "sha256": "6afa3db135c582efeb707dd7694383adc27f9fcff852e99a10fcacd4dc81feb6"
+    },
+    {
+      "path": "investigation/raw_results/controlled-stages.json",
+      "bytes": 4438187,
+      "sha256": "47d691458908a2cac9bc68dc3a368a270a615ec15eabb0ab4d5b41c315c57f90"
+    },
+    {
+      "path": "investigation/raw_results/controlled-stages.telemetry.csv",
+      "bytes": 14021,
+      "sha256": "793733a5ad4fa8678e839a1d4e8344e0ac9496902aa2bf441c4abdec3713e64b"
+    },
+    {
+      "path": "investigation/raw_results/correctness-full.json",
+      "bytes": 648584,
+      "sha256": "53a0a57a0ff469603ef5f40c83eec80ac00595e50fa4a20754c558178268a6b5"
+    },
+    {
+      "path": "investigation/raw_results/numerical-stress-diagnostic.json",
+      "bytes": 10936,
+      "sha256": "6fc3518e511c0ba49d415f329f0ae538777485f99874be4f1f381f4286f22b68"
+    },
+    {
+      "path": "investigation/raw_results/reproduction-original.json",
+      "bytes": 547023,
+      "sha256": "0583b8282274497a26f2bdd2f6cba220a89a9d96a9c39f306bd63edc5ff224e1"
+    },
+    {
+      "path": "investigation/raw_results/reproduction-original.telemetry.csv",
+      "bytes": 23971,
+      "sha256": "12bed996b5d84b0270aee35fb44c3a95042cb25bcca166864193b5674c160c2a"
+    },
+    {
+      "path": "investigation/report_facts.py",
+      "bytes": 4425,
+      "sha256": "2ca1854cc56486f8c94770d219d267b4cb8e63603666c59a285c825265c60023",
+      "definitions": [
+        {
+          "name": "load",
+          "line": 11,
+          "end_line": 12
+        },
+        {
+          "name": "median",
+          "line": 15,
+          "end_line": 16
+        },
+        {
+          "name": "span",
+          "line": 19,
+          "end_line": 20
+        },
+        {
+          "name": "family",
+          "line": 23,
+          "end_line": 39
+        },
+        {
+          "name": "main",
+          "line": 42,
+          "end_line": 87
+        }
+      ]
+    },
+    {
+      "path": "investigation/reports/completion-audit.md",
+      "bytes": 9754,
+      "sha256": "bfa4c7eda0d28aba97a24f6cf06638bb75489157697f8ad34173fb26ebab10c4"
+    },
+    {
+      "path": "investigation/reports/derived.json",
+      "bytes": 564128,
+      "sha256": "48e09f8d7cfb4488aef9166374dc9d08ef584beeab7970a3ed9b4d58503666df"
+    },
+    {
+      "path": "investigation/reports/evidence-verification.json",
+      "bytes": 25481,
+      "sha256": "991084e19a105d1fc49c5844d3838cf9d3be16e9198edbc4123784a4c92e95a1"
+    },
+    {
+      "path": "investigation/reports/full-block-summary.csv",
+      "bytes": 51678,
+      "sha256": "00bf33042d12bff325643d625b8b47ba88cfa131fec2d14f5e38b4daf6f9ff6e"
+    },
+    {
+      "path": "investigation/reports/investigation.md",
+      "bytes": 53889,
+      "sha256": "183831584569113d76db4c2c870cba77e1320cbc37cf44e6bb530cfc0b0e48cb"
+    },
+    {
+      "path": "investigation/reports/measurement-summary.json",
+      "bytes": 220651,
+      "sha256": "f87464fef453ff5e476e2eabd5871591342fbd92b4bc68bd77ca97a3fce0bcc2"
+    },
+    {
+      "path": "investigation/reproduce.py",
+      "bytes": 1060,
+      "sha256": "67ac1e46ef4a7495aeecead51e8dc9444444f79a4781e1290f540a47d21c9135",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 15,
+          "end_line": 29
+        }
+      ]
+    },
+    {
+      "path": "investigation/resource_limits.py",
+      "bytes": 4273,
+      "sha256": "0cd6545b898c7e131f728317e5d5347311f3b3e82bc559ba87c0333721ad755b",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 24,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "path": "investigation/run_remaining.py",
+      "bytes": 1328,
+      "sha256": "8d75cd95e8e6bb39bb0faf349a79f8732f4d98034070ff5786c52771c5c84edc",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 9,
+          "end_line": 28
+        },
+        {
+          "name": "out",
+          "line": 16,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "path": "investigation/summarize.py",
+      "bytes": 20984,
+      "sha256": "d23f8c7bb73140ede5c26b7d111846467ef625193cc05c7a3fb4f61668b739ab",
+      "definitions": [
+        {
+          "name": "read",
+          "line": 23,
+          "end_line": 24
+        },
+        {
+          "name": "complete",
+          "line": 27,
+          "end_line": 31
+        },
+        {
+          "name": "med",
+          "line": 34,
+          "end_line": 35
+        },
+        {
+          "name": "save",
+          "line": 38,
+          "end_line": 43
+        },
+        {
+          "name": "main",
+          "line": 46,
+          "end_line": 301
+        }
+      ]
+    },
+    {
+      "path": "investigation/tests/test_diagnostics.py",
+      "bytes": 2909,
+      "sha256": "5f8ff34e7e3c2a425185125ed517ec262734078873eced95a193a4ee2a8b5992",
+      "definitions": [
+        {
+          "name": "test_route_contract_and_counts",
+          "line": 17,
+          "end_line": 23
+        },
+        {
+          "name": "test_fixed_assignment_singleton_controls",
+          "line": 26,
+          "end_line": 31
+        },
+        {
+          "name": "test_independent_oracle_against_token_loop_float64",
+          "line": 34,
+          "end_line": 44
+        },
+        {
+          "name": "test_real_trace_provenance_and_contract",
+          "line": 47,
+          "end_line": 52
+        },
+        {
+          "name": "test_metrics_detect_errors",
+          "line": 55,
+          "end_line": 59
+        },
+        {
+          "name": "test_analytical_singleton_and_heavy_extremes",
+          "line": 62,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "path": "investigation/verify_evidence.py",
+      "bytes": 8773,
+      "sha256": "05a62759e1d5e3c1892c7045e1e7621195ff96cc5c937525804f41f78cf475d2",
+      "definitions": [
+        {
+          "name": "git",
+          "line": 17,
+          "end_line": 18
+        },
+        {
+          "name": "digest",
+          "line": 21,
+          "end_line": 22
+        },
+        {
+          "name": "read",
+          "line": 25,
+          "end_line": 26
+        },
+        {
+          "name": "versions",
+          "line": 30,
+          "end_line": 38
+        },
+        {
+          "name": "check_timing",
+          "line": 41,
+          "end_line": 52
+        },
+        {
+          "name": "no_failed_checks",
+          "line": 55,
+          "end_line": 63
+        },
+        {
+          "name": "main",
+          "line": 66,
+          "end_line": 161
+        }
+      ]
+    },
+    {
+      "path": "investigation/workloads.py",
+      "bytes": 3364,
+      "sha256": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+      "definitions": [
+        {
+          "name": "make_route",
+          "line": 14,
+          "end_line": 38
+        },
+        {
+          "name": "describe",
+          "line": 41,
+          "end_line": 57
+        },
+        {
+          "name": "real_routes",
+          "line": 60,
+          "end_line": 65
+        },
+        {
+          "name": "fingerprint",
+          "line": 68,
+          "end_line": 71
+        }
+      ]
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 914,
+      "sha256": "acc56d3e64607b18805eee29c7ccbde6fa5cfcdf3d639cfbdebdd631bbd5ad98"
+    },
+    {
+      "path": "reports/README.md",
+      "bytes": 2864,
+      "sha256": "bc884ab893a04f3d119feefd14917227ceaf7864a00c195bca3f6d5361e448f0"
+    },
+    {
+      "path": "reports/figures/latency-cuda_event.pdf",
+      "bytes": 25840,
+      "sha256": "d5eb3b8d49e2767b8c39eb4c47af2dd935280f8258584640f70bda487ca9841d"
+    },
+    {
+      "path": "reports/figures/latency-cuda_event.png",
+      "bytes": 191770,
+      "sha256": "c4e3e1fafe43ca9b081ffcd5e340f3652cede16a3f65fc5a48ff63ec39182050"
+    },
+    {
+      "path": "reports/figures/latency-wall.pdf",
+      "bytes": 26434,
+      "sha256": "8d91e58df53b503545f8e0c87001e7265b5f228d8c3b8d892191b091fb37a098"
+    },
+    {
+      "path": "reports/figures/latency-wall.png",
+      "bytes": 231565,
+      "sha256": "ebc19c4e044dd9dd37beff79e9ae52c8078e649d84c617a22d8d407066c236b2"
+    },
+    {
+      "path": "reports/figures/occupancy.pdf",
+      "bytes": 16868,
+      "sha256": "9eb1f0cfd37eaf04804338dc370ea97ee299c37d9eff7daac81b30c9644fb39a"
+    },
+    {
+      "path": "reports/figures/occupancy.png",
+      "bytes": 76385,
+      "sha256": "513043954c40ae4c79e1715e29b3bd4291d1f866b0981ea367570386f82a1e9e"
+    },
+    {
+      "path": "reports/midpoint-report.docx",
+      "bytes": 40891,
+      "sha256": "9373cf8537800825cd2d51486c088a84be69da24ac9223d4dff76a703503e739"
+    },
+    {
+      "path": "reports/midpoint-report.md",
+      "bytes": 5474,
+      "sha256": "64f94778a2c9a41949b2b8fd7b5fc84004dc8ec5cc0f2ad3d2897551d9329190"
+    },
+    {
+      "path": "reports/midpoint-report.pdf",
+      "bytes": 124542,
+      "sha256": "56327fb0647eab55958c61bbf823d4824c95350c0df62b758e5531e7872d4a9c"
+    },
+    {
+      "path": "reports/results/baseline-current.json",
+      "bytes": 170782,
+      "sha256": "318b9344dcf82d8bc0ac1d1c5be4c35f5ca68386c25cd2a185d0a0f182967dd8"
+    },
+    {
+      "path": "reports/results/baseline-initial.json",
+      "bytes": 285557,
+      "sha256": "aeb248f30ffa6fe5b3b71c0fcb5d39c44ece48edb9734c2548bb22e4420e5ba4"
+    },
+    {
+      "path": "reports/results/baseline-profile.json",
+      "bytes": 41477,
+      "sha256": "feb852bc8a6ae9774a5256e21b7b7e1ab5c7444deb75df6aa50443c68425d612"
+    },
+    {
+      "path": "reports/results/baseline-trace.json",
+      "bytes": 59469,
+      "sha256": "3a2ba106e56b669d6a7cd5764f4162745b3e2987f849c2f287d0df89713ea71c"
+    },
+    {
+      "path": "reports/results/cpu-hardware.txt",
+      "bytes": 2590,
+      "sha256": "0e664c3541f9f568779c5710b0d4e3a5c4dc5783e30f01da83590c615225e176"
+    },
+    {
+      "path": "reports/results/gpu-power-state.txt",
+      "bytes": 5852,
+      "sha256": "5343de1c4db2432a147a1bfcf7ba42ee62fd4aa6238ce31683cc876e166d2a5d"
+    },
+    {
+      "path": "reports/results/source-audit.json",
+      "bytes": 2360,
+      "sha256": "2bda31b7bb56705b88386848e9b95dfe0a951da99e58d0d11b4187f4a8c224a8"
+    },
+    {
+      "path": "requirements/validation-linux.txt",
+      "bytes": 295,
+      "sha256": "3e18265fe35da727a014117bd4ddcdb3434bc392231951d58a41a25bb8a373ae"
+    },
+    {
+      "path": "scripts/build_midpoint_report.py",
+      "bytes": 16752,
+      "sha256": "988e937bd25211aec4aa3a858f2350ec4310d65e5fd839240cbb44f6d4ba7fde",
+      "definitions": [
+        {
+          "name": "add_prose",
+          "line": 23,
+          "end_line": 46
+        },
+        {
+          "name": "add_table",
+          "line": 49,
+          "end_line": 98
+        },
+        {
+          "name": "build",
+          "line": 101,
+          "end_line": 331
+        },
+        {
+          "name": "main",
+          "line": 334,
+          "end_line": 340
+        },
+        {
+          "name": "section",
+          "line": 282,
+          "end_line": 287
+        },
+        {
+          "name": "tab",
+          "line": 289,
+          "end_line": 293
+        }
+      ]
+    },
+    {
+      "path": "scripts/midpoint.slurm",
+      "bytes": 505,
+      "sha256": "f97dd17bc49fb36918a46ddf6567f54bc02aa9599a6766b9a4837b62032fb94d"
+    },
+    {
+      "path": "scripts/run_midpoint.sh",
+      "bytes": 613,
+      "sha256": "523203f02da1d34564c818ed66e7a1d46eaeb0b417eba83498b1bda96593e3c7"
+    },
+    {
+      "path": "src/phasemoe/__init__.py",
+      "bytes": 130,
+      "sha256": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+      "definitions": []
+    },
+    {
+      "path": "src/phasemoe/benchmark.py",
+      "bytes": 12739,
+      "sha256": "8f8ca5fd200ffd6d83c528440e2b70149088a36ff6347694c0d3069a7bf35fd1",
+      "definitions": [
+        {
+          "name": "_command",
+          "line": 25,
+          "end_line": 31
+        },
+        {
+          "name": "environment",
+          "line": 34,
+          "end_line": 102
+        },
+        {
+          "name": "gpu_telemetry",
+          "line": 105,
+          "end_line": 117
+        },
+        {
+          "name": "summarize",
+          "line": 120,
+          "end_line": 138
+        },
+        {
+          "name": "measure",
+          "line": 142,
+          "end_line": 183
+        },
+        {
+          "name": "write_json",
+          "line": 186,
+          "end_line": 192
+        },
+        {
+          "name": "run_case",
+          "line": 195,
+          "end_line": 256
+        },
+        {
+          "name": "main",
+          "line": 259,
+          "end_line": 324
+        },
+        {
+          "name": "quantile",
+          "line": 125,
+          "end_line": 128
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/config.py",
+      "bytes": 947,
+      "sha256": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+      "definitions": [
+        {
+          "name": "MoEConfig",
+          "line": 7,
+          "end_line": 27
+        },
+        {
+          "name": "__post_init__",
+          "line": 14,
+          "end_line": 20
+        },
+        {
+          "name": "tiny",
+          "line": 23,
+          "end_line": 24
+        },
+        {
+          "name": "weight_bytes",
+          "line": 26,
+          "end_line": 27
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/grouped.py",
+      "bytes": 8071,
+      "sha256": "9e69f4955fa762e8c353d1f3c4a4c45d36c772656a97aa7530ef6dfd3288bc4b",
+      "definitions": [
+        {
+          "name": "GroupedConfig",
+          "line": 23,
+          "end_line": 28
+        },
+        {
+          "name": "prepare",
+          "line": 157,
+          "end_line": 160
+        },
+        {
+          "name": "project_gate_up",
+          "line": 163,
+          "end_line": 186
+        },
+        {
+          "name": "project_down",
+          "line": 189,
+          "end_line": 208
+        },
+        {
+          "name": "reduce_output",
+          "line": 211,
+          "end_line": 224
+        },
+        {
+          "name": "moe_grouped",
+          "line": 228,
+          "end_line": 244
+        },
+        {
+          "name": "_expert_tile",
+          "line": 37,
+          "end_line": 45
+        },
+        {
+          "name": "_gate_up",
+          "line": 48,
+          "end_line": 93
+        },
+        {
+          "name": "_down",
+          "line": 96,
+          "end_line": 133
+        },
+        {
+          "name": "_reduce",
+          "line": 136,
+          "end_line": 154
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/plots.py",
+      "bytes": 7269,
+      "sha256": "7d01305bbb7eb9c28c9a6806998e83dcbb6c839f83fe775f8c36cf51fac54407",
+      "definitions": [
+        {
+          "name": "load_report",
+          "line": 9,
+          "end_line": 39
+        },
+        {
+          "name": "make_plots",
+          "line": 42,
+          "end_line": 149
+        },
+        {
+          "name": "main",
+          "line": 152,
+          "end_line": 164
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/profiling.py",
+      "bytes": 5522,
+      "sha256": "e654fd3af81c103c363054f7049359f577d793e06bb926e4818d14506458fe5e",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 18,
+          "end_line": 121
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/reference.py",
+      "bytes": 5344,
+      "sha256": "786c07285ef8a976c9a4747fd567faf08afaa909578aca5a0e7da045765e72bc",
+      "definitions": [
+        {
+          "name": "ExpertWeights",
+          "line": 17,
+          "end_line": 38
+        },
+        {
+          "name": "validate_inputs",
+          "line": 41,
+          "end_line": 55
+        },
+        {
+          "name": "moe_oracle",
+          "line": 59,
+          "end_line": 73
+        },
+        {
+          "name": "moe_torch",
+          "line": 77,
+          "end_line": 98
+        },
+        {
+          "name": "error_metrics",
+          "line": 101,
+          "end_line": 121
+        },
+        {
+          "name": "random",
+          "line": 23,
+          "end_line": 32
+        },
+        {
+          "name": "to",
+          "line": 34,
+          "end_line": 35
+        },
+        {
+          "name": "tensors",
+          "line": 37,
+          "end_line": 38
+        },
+        {
+          "name": "sample",
+          "line": 29,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "path": "src/phasemoe/routing.py",
+      "bytes": 5012,
+      "sha256": "767f98e500e63b1d5d42abaf132cdce1691b4e1e1b136a6deb0c44794bb601f6",
+      "definitions": [
+        {
+          "name": "Routing",
+          "line": 11,
+          "end_line": 46
+        },
+        {
+          "name": "PackedRouting",
+          "line": 50,
+          "end_line": 54
+        },
+        {
+          "name": "pack_routes",
+          "line": 57,
+          "end_line": 71
+        },
+        {
+          "name": "synthetic_routing",
+          "line": 74,
+          "end_line": 98
+        },
+        {
+          "name": "occupancy",
+          "line": 101,
+          "end_line": 112
+        },
+        {
+          "name": "validate",
+          "line": 16,
+          "end_line": 35
+        },
+        {
+          "name": "num_tokens",
+          "line": 38,
+          "end_line": 39
+        },
+        {
+          "name": "top_k",
+          "line": 42,
+          "end_line": 43
+        },
+        {
+          "name": "to",
+          "line": 45,
+          "end_line": 46
+        }
+      ]
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "bytes": 1762,
+      "sha256": "6d8f9048e5baf22a67b4de0b6f0d1a7351a748a9c0dfc38e3d59520d71acbbb1",
+      "definitions": [
+        {
+          "name": "test_cpu_benchmark_artifact_is_self_describing",
+          "line": 8,
+          "end_line": 20
+        },
+        {
+          "name": "test_measure_counts_warmup_and_repetitions",
+          "line": 23,
+          "end_line": 28
+        },
+        {
+          "name": "test_summary_quantiles_and_invalid_samples",
+          "line": 31,
+          "end_line": 38
+        },
+        {
+          "name": "test_grouped_baseline_rejects_cpu_execution",
+          "line": 41,
+          "end_line": 52
+        }
+      ]
+    },
+    {
+      "path": "tests/test_grouped.py",
+      "bytes": 3008,
+      "sha256": "5ff168ff2f4eefead193ba0dd51b42fca8ce761aeb665ce6bff9bb3d86f70320",
+      "definitions": [
+        {
+          "name": "test_grouped_matches_independent_oracle_with_tail_dimensions",
+          "line": 22,
+          "end_line": 31
+        },
+        {
+          "name": "test_grouped_matches_pytorch_with_64_experts",
+          "line": 36,
+          "end_line": 44
+        },
+        {
+          "name": "test_grouped_benchmark_and_profile_end_to_end",
+          "line": 47,
+          "end_line": 95
+        }
+      ]
+    },
+    {
+      "path": "tests/test_plots.py",
+      "bytes": 701,
+      "sha256": "65edfb542cc2f8e700c399be75e0935db0409124beef747ecffc93c4e2e16bf6",
+      "definitions": [
+        {
+          "name": "test_plot_loader_refuses_incomplete_or_mixed_experiments",
+          "line": 9,
+          "end_line": 22
+        }
+      ]
+    },
+    {
+      "path": "tests/test_reference.py",
+      "bytes": 4570,
+      "sha256": "dba7e4e5a62d358b2feff45969271f140dee7f7432b84c4220b8771796aab56d",
+      "definitions": [
+        {
+          "name": "test_packing_is_a_bijection_and_conserves_assignments",
+          "line": 11,
+          "end_line": 24
+        },
+        {
+          "name": "test_expert_baseline_matches_independent_oracle",
+          "line": 30,
+          "end_line": 39
+        },
+        {
+          "name": "test_weighted_slots_and_expert_orientation_by_hand",
+          "line": 42,
+          "end_line": 52
+        },
+        {
+          "name": "test_invalid_routes_rejected",
+          "line": 64,
+          "end_line": 66
+        },
+        {
+          "name": "test_inputs_and_empty_comparison",
+          "line": 69,
+          "end_line": 74
+        },
+        {
+          "name": "test_balanced_occupancy_and_singleton_extremes",
+          "line": 77,
+          "end_line": 82
+        },
+        {
+          "name": "test_bfloat16_baseline_is_numerically_close",
+          "line": 85,
+          "end_line": 91
+        },
+        {
+          "name": "test_reference_precision_is_independent_of_ambient_autocast",
+          "line": 96,
+          "end_line": 106
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only local device discovery; no A100 claim; no privileged changes"
+}
