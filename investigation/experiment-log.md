@@ -19,3 +19,26 @@
   hybrid still allocates full projected rows; no atomics in output combination;
   main compute launches are grouped=3, hybrid=3, uniform fusion=2, plus shared
   metadata work. Do not confuse launch grids with actual nonempty expert tiles.
+
+## Independent numerical checks and a preserved failure
+
+- `python -m pytest -q -c investigation/pyproject.toml investigation/tests`: 40
+  infrastructure tests passed. An import-order issue introduced by import sorting
+  was fixed before committing the numerical harness; no kernel code changed.
+- `python investigation/correctness.py --output investigation/raw_results/correctness-full.json`:
+  54 full-shape cases recorded. Standard-scale synthetic cases, six real-route
+  replays, and scale 0.25 passed. Scale 4 failed the unchanged historical
+  atol=0.02/rtol=0.03 test in every strategy. The artifact intentionally remains
+  `status=failed`; it is not overwritten or relabeled as a successful full suite.
+- `python investigation/numerical_diagnostic.py --output investigation/raw_results/numerical-stress-diagnostic.json`:
+  investigates the failure using FP64 and rounded references. Token 0, column 363:
+  FP64=-0.09760323, FP32=-0.09760427; rounded reference, historical PyTorch and
+  grouped=-0.07275390625. Allowed error=0.02292813; observed error=0.02485037.
+  This demonstrates a shared intermediate-rounding limitation of the fixed
+  tolerance on scaled inputs, not a selective-only indexing error. No tolerance
+  was relaxed. Performance work is confined to independently checked standard-scale
+  inputs; no pretrained-quality claim follows.
+- NaN-poisoned projected storage confirms light rows remain unwritten by grouped
+  down and are not read by selective combination; heavy rows are populated.
+- Next: exact original 60-case eager reproduction, then randomized paired
+  full-block/stage/diagnostic comparisons and hardware/compiler inspection.
