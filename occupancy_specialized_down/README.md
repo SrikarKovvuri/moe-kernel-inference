@@ -24,7 +24,7 @@ python investigation/benchmarks.py ablations --output runs/down/reproduction-leg
 python occupancy_specialized_down/run_experiment.py tune --output runs/down/tuning.json
 python occupancy_specialized_down/run_experiment.py confirm --tuning runs/down/tuning.json --output runs/down/confirmation.json
 python occupancy_specialized_down/row_reuse.py --output runs/down/row-reuse.json
-python occupancy_specialized_down/summarize.py --tuning runs/down/tuning.json --confirmation runs/down/confirmation.json --output-dir runs/down/reports
+python occupancy_specialized_down/summarize.py --tuning runs/down/tuning.json --confirmation runs/down/confirmation.json --row-reuse runs/down/row-reuse.json --output-dir runs/down/reports
 ```
 
 Or run `bash occupancy_specialized_down/reproduce.sh runs/new-down-run` for the

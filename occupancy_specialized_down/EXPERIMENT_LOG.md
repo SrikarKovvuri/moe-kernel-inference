@@ -40,3 +40,16 @@ measurements. Its complete per-family choices and best specialized family are
 stored in `raw_results/tuning.json`. The best specialized family was `fixed_dot`
 for every shape. The source, catalog and choices are checkpointed before running
 the three confirmation seeds. No candidate is selected using confirmation data.
+
+## Confirmation complete
+
+All 90 workload/trial rows completed with correctness and repeated-output checks.
+The frozen candidate did not pass the registered >=1.05x rule for **any** of the
+30 shapes, on either graph-event timing or both eager clocks. Consequently the
+conditional mixed-workload dispatcher is not implemented. The three input/order
+trials are descriptive repeatability evidence, not confidence intervals or proof
+that other specialized algorithms cannot win.
+
+`reports/decisions.json` and the generated CSV files retain comparisons against
+each baseline as well as the conservative fastest-baseline control. The matched
+SIMT diagnostic follows without changing this primary selection or decision.

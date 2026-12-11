@@ -83,7 +83,7 @@ def main():
     decisions = read(BASE / "reports/decisions.json")
     for path, digest in decisions["input_sha256"].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
-    report["checks"].append("Every recorded source hash is recoverable from Git; decisions match input artifact hashes")
+    report["checks"].append("Every source hash in the five timing artifacts is recoverable from Git; decisions match input hashes")
     report["status"] = "complete"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")

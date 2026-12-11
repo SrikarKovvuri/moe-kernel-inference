@@ -50,6 +50,24 @@ def telemetry_summary(path):
     return summary
 
 
+def summarize_reuse(path, output):
+    data = json.loads(path.read_text())
+    if data["status"] != "complete" or len(data["rows"]) != 24:
+        raise ValueError("Matched-row diagnostic must have all 24 rows")
+    output_rows = []
+    for m in (2, 4):
+        for e in (1, 8, 32, 64):
+            rows = sorted((r for r in data["rows"] if r["tokens_per_expert"] == m and r["active_experts"] == e),
+                          key=lambda r: r["seed"])
+            if [r["seed"] for r in rows] != [0, 11, 22]:
+                raise ValueError("Missing independent matched-row seed")
+            for rm in (2, 4) if m == 4 else (2,):
+                for mode, clock in (*MODES, ("graph", "wall")):
+                    output_rows.append(flattened(m, e, f"rows_{rm}", "rows_1", mode, clock,
+                                                 compare(rows, mode, clock, "rows_1", f"rows_{rm}")))
+    write_csv(output, output_rows)
+
+
 def plot(cases, output):
     import matplotlib
     matplotlib.use("Agg")
@@ -85,6 +103,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tuning", type=Path, required=True)
     parser.add_argument("--confirmation", type=Path, required=True)
+    parser.add_argument("--row-reuse", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     tuning = json.loads(args.tuning.read_text())
@@ -116,8 +135,11 @@ def main():
     write_csv(args.output_dir / "baseline-comparisons.csv", comparisons)
     write_csv(args.output_dir / "family-comparisons.csv", families)
     write_csv(args.output_dir / "selected-configurations.csv", sorted(configs, key=lambda r: (r["M"], r["active_experts"], r["family"])))
+    if args.row_reuse:
+        summarize_reuse(args.row_reuse, args.output_dir / "matched-row-reuse.csv")
     result = {"kind": "registered_rule_decision", "threshold": 1.05, "confirmation_seeds": [0, 11, 22],
-              "input_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in (args.tuning, args.confirmation)},
+              "input_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                               for p in (args.tuning, args.confirmation, args.row_reuse) if p is not None},
               "cases": cases, "eligible_pairs": [[r["tokens_per_expert"], r["active_experts"]]
                                                    for r in cases if r["dispatch_eligible"]],
               "telemetry": telemetry_summary(args.confirmation.with_suffix(".telemetry.csv"))}
