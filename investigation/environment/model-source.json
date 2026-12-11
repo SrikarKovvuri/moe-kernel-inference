@@ -1,0 +1,10 @@
+{
+  "url": "https://huggingface.co/allenai/OLMoE-1B-7B-0924/resolve/6d84c48581ece794365f2b8e9cfb043c68ade9c5/config.json",
+  "sha256": "3643aa880d2f1c9b418156269ae791c73e5612d6b6b6fde0724d927cf89b6335",
+  "verified_dimensions": [
+    2048,
+    1024,
+    64,
+    8
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "inputs/first-layer-routes/capture-manifest.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/first-layer-routes/capture-manifest.json",
+    "sha256": "02c51ca77a4e2ff6de7600e8d4a1bceb2f3095696a7b2ce60cc0117d5e3b330e"
+  },
+  {
+    "path": "inputs/first-layer-routes/probe-00-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/first-layer-routes/probe-00-prefill.json",
+    "sha256": "f63ea49215c0e503a0fbf5b59347943a2feede78f7eb3cf35b50ac61e8542e8d"
+  },
+  {
+    "path": "inputs/first-layer-routes/probe-01-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/first-layer-routes/probe-01-prefill.json",
+    "sha256": "aff669349dfb7869dce9d2d67a677afee85e776829194b17db189ecaca7549c2"
+  },
+  {
+    "path": "inputs/first-layer-routes/probe-02-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/first-layer-routes/probe-02-prefill.json",
+    "sha256": "6c265461c5111b1045a7b005c0a36ba23acfa33c42f53a447f98af979ccca080"
+  },
+  {
+    "path": "inputs/wikitext-routes/capture-manifest.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/wikitext-routes/capture-manifest.json",
+    "sha256": "c72b0875acfc0624337283ca8835ebbf88639d574220d7e177585c5b9396c35d"
+  },
+  {
+    "path": "inputs/wikitext-routes/probe-00-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/wikitext-routes/probe-00-prefill.json",
+    "sha256": "8bb608d2c788b88f6beb5245c99c1fd39cf6582c3d3c1f6780814d09f7779e7a"
+  },
+  {
+    "path": "inputs/wikitext-routes/probe-01-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/wikitext-routes/probe-01-prefill.json",
+    "sha256": "003db77d355608056b098c7885acfe64e8f408f121c97f1fabaa438481586b1b"
+  },
+  {
+    "path": "inputs/wikitext-routes/probe-02-prefill.json",
+    "revision": "905a50cfe5eadce872ee6e7bfc859863c4e0083b",
+    "source_path": "reports/wikitext-routes/probe-02-prefill.json",
+    "sha256": "8da08e9fd94a6406350fd270a1d7a2a35b15779559d27c95d7e7ebf880914049"
+  }
+]
