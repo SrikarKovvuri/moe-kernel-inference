@@ -39,7 +39,7 @@ contiguous inside each matrix. Expert assignments A=T*8 can exceed T.
 3. **Gate/up/SwiGLU (`K:55-102`, `209-232`).** A grouped Triton launch gathers X,
    performs both projections using `tl.dot`, rounds each projection to BF16,
    computes SiLU and multiplication in FP32, then stores hidden[A,I] in BF16.
-4. **Grouped mode (`K:311-330`).** Threshold is forced to zero; `_down` computes
+4. **Grouped mode (`K:311-328`).** Threshold is forced to zero; `_down` computes
    every active expert and stores projected[A,H]. `_combine` reads each selected
    projected row, multiplies its routing weight, accumulates eight contributions
    in FP32, and stores the token output once in BF16.
@@ -170,15 +170,15 @@ in the final report and raw results, rather than retroactively changing this aud
 | Per-expert fusion decisions | Fully implemented structurally; numerical verification pending audit runs | K:123,171-186,283 |
 | Direct singleton down projection + weighted accumulation | Fully implemented structurally | K:172-191 |
 | Heavy grouped outputs consumed in same combine | Fully implemented structurally | K:184-190 |
-| Singleton then broader thresholds | Partially implemented | K:299-300; tests/test_triton.py:20 includes 0/1/2/4; optimality unproven |
-| Grouped, uniform, selective comparison | Fully implemented structurally | K:297; B:227-234; original 60-case artifact |
+| Singleton then broader thresholds | Partially implemented | K:288,302; tests/test_triton.py:20 includes 0/1/2/4; optimality unproven |
+| Grouped, uniform, selective comparison | Fully implemented structurally | K:289,300; B:227-234; original 60-case artifact |
 | A100 evaluation | Missing | Archived GPU is RTX 4060 Laptop; local substituted with explicit permission |
 | Single-GPU execution | Fully implemented | K:194-200; no expert parallelism across devices |
 | Real prefill and decode benchmarks | Partially implemented / missing decode | B:182-183 labels flattened tokens; archived traces layer-0 prefill; no generation in initial code |
 | Real routing traces | Partially implemented | Six archived layer-0 prefill captures at 905a50c; initial B:149 uses synthetic only |
 | Complete MoE layer latency | Partially implemented | B:187-194 excludes router; attention/norm also excluded; measures full expert block |
 | Resource usage | Partially implemented | B:175-176,212 peak allocation; no hardware counters |
-| Metadata overhead | Partially implemented | Included in default K:311; `prepared` enables diagnostic exclusion, no original isolated attribution |
+| Metadata overhead | Partially implemented | Included in default K:310; `prepared` enables diagnostic exclusion, no original isolated attribution |
 | Numerical correctness | Implemented but audit verification required | P:59/75/97; original tests cover dtype/tails; ambient autocast caveat |
 | Benefit beyond batch-wide selection | Unable to verify as a general claim | Hybrid-versus-grouped/fused measured; fixed order and constrained hardware; no robust general speedup established |
 

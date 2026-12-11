@@ -91,3 +91,75 @@
 - `python investigation/run_remaining.py`: started sequential isolated ablations,
   parameter sensitivity, graph controls, empirical calibration and fresh-cache
   first-call measurements. These runs do not overlap on the GPU.
+
+## Isolated ablations, graph controls and calibration
+
+- `python investigation/run_remaining.py` completed all five sequential phases:
+  24 ablation rows, nine sensitivity rows, 24 graph-control rows, calibration plus
+  four synthetic-router workloads, and fresh-cache first-call measurements.
+  All ablation equivalence checks and pre-timing standard-scale checks passed.
+- Direct GEMV remains slower than grouped down when fusion is removed. At T=512
+  balanced, trial-0 eager down is 1.40954 ms grouped versus 25.58720 ms GEMV.
+  Fusing GEMV/combine changes 25.70650 to 25.40032 ms. These establish different
+  costs for the matrix algorithm and the fusion epilogue.
+- Graph controls preserve the penalty and the zero-singleton hybrid overhead.
+  At T=512 balanced, trial-0 graph down+combine is 1.351424 ms grouped versus
+  1.776128 ms hybrid. No extra hybrid launch versus grouped is present.
+- Combine N=64 improves mixed T=8 combine by a median factor 1.117 across seeds;
+  the isolated sweep does not select new defaults or demonstrate full-block gain.
+- Empirical references: copy 195.81 GB/s, dense FP32 6.553 TFLOP/s, dense BF16
+  20.331 TFLOP/s. Logical traffic divided by these rates overpredicts some kernel
+  times because logical loads are not DRAM bytes. The report explicitly rejects
+  a hardware-counter roofline interpretation.
+- Empty-cache first calls: grouped 5428.89 ms, hybrid 1014.00 ms, fused 578.85 ms.
+  CUDA context/weights were initialized and later paths reuse common compilation.
+
+## Resource ceilings, synthesis and verification
+
+- `python investigation/resource_limits.py --output investigation/profiling/resource-limits/resources.json`:
+  seven kernels recorded with PTX/TTGIR and read-only CUDA-driver resource ceilings.
+  Theoretical warp occupancy: gate/up 41.7%, down 75%, grouped combine 100%, direct
+  combine/split GEMV 83.3%. No measured achieved occupancy is implied. All compiler
+  spill counts are zero. Direct GEMV is slower despite a higher theoretical
+  ceiling than grouped down; generic occupancy claims are therefore insufficient.
+- `python investigation/summarize.py`: generated 13 PNG/PDF figures plus analytical
+  JSON and full-block CSV. All 13 figures inspected for legible labels/units/scope.
+- `python investigation/report_facts.py`: generated compact three-trial ranges,
+  paired ratios, numerical limits and telemetry summaries. An initial missing-key
+  error exposed that the separate-GEMV diagnostic lacks repeat tests; the summary
+  now reports 324 original-strategy repeat checks rather than claiming 374 repeats.
+  No raw measurements were modified by this reporting fix.
+- `python investigation/verify_evidence.py`: checks expected numerical failure,
+  raw samples, route conservation, source recovery and immutable inputs. The
+  initial completed check covered 254,640 event/wall scalar samples; the final
+  version additionally checks calibration/cold-start samples and resource artifacts.
+- `python -m pytest -q`: 72 passed (one existing PyTorch TF32 API deprecation warning).
+- `PYTHON=/home/skovvuri/phasemoe-venv/bin/python bash approach_1_individual_kernel_fusion/run.sh test`:
+  125 passed (one existing PyTorch deprecation warning).
+- Final report covers all 15 requested sections; completion audit maps every phase
+  and requested plot. Unsupported A100/decode/counter claims remain explicitly
+  absent. The only post-measurement timing-helper change allows a fresh replay to
+  point at its own environment inventory using `PHASEMOE_INVESTIGATION_ENVIRONMENT`;
+  old executed versions are retained in Git and hash-mapped by the verifier.
+- Final expanded evidence verification passed: 259,440 controlled/calibration/
+  cold-start event/wall scalar samples checked, original 60-case artifact present,
+  nine timelines and seven resource records verified, executed dependencies
+  recoverable in Git. All 101 local Markdown links resolve; the report has 15
+  numbered sections and the figure set has 13 PNGs and 13 PDFs.
+- Final investigation lint and 41 infrastructure tests pass. GitHub CPU CI for
+  code checkpoint `d3feacf4c60928b0a515851d3727e6617950bba1` completed successfully:
+  https://github.com/SrikarKovvuri/moe-kernel-inference/actions/runs/48852222478
+
+## Incremental published checkpoints
+
+Each checkpoint was committed and pushed to `origin/main` after its relevant
+checks. No new optimization or archive branch was created.
+
+- `751427a`: source/environment audit and investigation scope.
+- `f518e65`: independent numerical oracle and diagnostic fusion controls.
+- `e38898b`: numerical limitation and controlled performance harness.
+- `17176f4`: original-protocol reproduction and CUDA execution evidence.
+- `c7c5d1e`: randomized workload sweep and stage overhead.
+- `d3feacf`: isolated ablations, graph controls, calibration and resource ceilings.
+- Final documentation checkpoint: report, completion audit, figures, derived
+  summaries and reproducibility instructions (see Git history for its revision).

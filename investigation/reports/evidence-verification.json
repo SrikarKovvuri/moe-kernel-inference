@@ -1,0 +1,451 @@
+{
+  "status": "complete",
+  "git_head": "d3feacf4c60928b0a515851d3727e6617950bba1",
+  "checks": [
+    "Historical 13-file snapshot verified; root source/tests/scripts/config/environment unchanged",
+    "All eight preserved route/capture files match original Git hashes",
+    "full: 186 rows, conserved assignments, passing prechecks and valid raw timing summaries",
+    "stages: 24 rows, conserved assignments, passing prechecks and valid raw timing summaries",
+    "ablations: 24 rows, conserved assignments, passing prechecks and valid raw timing summaries",
+    "sensitivity: 9 rows, conserved assignments, passing prechecks and valid raw timing summaries",
+    "graphs: 24 rows, conserved assignments, passing prechecks and valid raw timing summaries",
+    "Known scale-4 numerical failure retained in seven variants; other cases pass; all finite; original strategies repeat-identical",
+    "Original reproduction has 60 cases; calibration and fresh-cache raw timing summaries verified",
+    "Nine profiler traces present with observed 19/19/18 launches; executed measurement dependencies recoverable in Git",
+    "Seven loaded-kernel resource ceilings have compiler artifacts and recoverable source"
+  ],
+  "source_revisions": {
+    "correctness-full.json": {
+      "investigation/correctness.py": {
+        "sha256_lf": "b3d8a1f82deca85cbceff2dbb6422ad2031de39382f44d5d9d00fd01fcf4908c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "numerical-stress-diagnostic.json": {
+      "investigation/numerical_diagnostic.py": {
+        "sha256_lf": "c754b2651aed96bb7043c8821c4da05db70636eb9bcc7f3b1ecd99ba5f660e39",
+        "recoverable_at_commit": "e38898bfbcc39e2862649075722bcceb04c5c074"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "controlled-full.json": {
+      "investigation/benchmarks.py": {
+        "sha256_lf": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "controlled-stages.json": {
+      "investigation/benchmarks.py": {
+        "sha256_lf": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "controlled-ablations.json": {
+      "investigation/benchmarks.py": {
+        "sha256_lf": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "controlled-sensitivity.json": {
+      "investigation/benchmarks.py": {
+        "sha256_lf": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "controlled-graphs.json": {
+      "investigation/graph_controls.py": {
+        "sha256_lf": "db7fcc7d6a693b72cd9fd03ed39c90a4ecece2a8e9150af6a9b0579cf7a5db91",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/benchmarks.py": {
+        "sha256_lf": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "calibration.json": {
+      "investigation/calibrate.py": {
+        "sha256_lf": "25a49810433288864c923b577e685d8325ec1d9ef8034c684ea61ad8a0d4976e",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "cold-start.json": {
+      "investigation/cold_start.py": {
+        "sha256_lf": "8f212e83f7056930f8fa2caa4d43d62f8f8a65edbc85eca2cd5e042443fdb2be",
+        "recoverable_at_commit": "c7c5d1e02a4231000544d0658f26afa143005514"
+      },
+      "investigation/bootstrap.py": {
+        "sha256_lf": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+        "recoverable_at_commit": "751427ae6fbd282783d2f1210fc54ecedc08aee8"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/workloads.py": {
+        "sha256_lf": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": {
+        "sha256_lf": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": {
+        "sha256_lf": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/config.py": {
+        "sha256_lf": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": {
+        "sha256_lf": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": {
+        "sha256_lf": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      },
+      "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": {
+        "sha256_lf": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+        "recoverable_at_commit": "72152ef5a56abcbc93dc3dacc024529402ad7fc8"
+      }
+    },
+    "profile.json": {
+      "investigation/gpu_profile.py": {
+        "sha256_lf": "772f7a9c0426379525e8365fbd9d349fbdfd4895a3dc19c0bd4a4a7f00337db2",
+        "recoverable_at_commit": "17176f450356e648ef38f993fa6299b158ee9275"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      },
+      "investigation/common.py": {
+        "sha256_lf": "354c41be433175d43c3b4a5095d9551b5558ca852cc44aa0a8a7101c0e282626",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      }
+    },
+    "resources.json": {
+      "investigation/resource_limits.py": {
+        "sha256_lf": "0cd6545b898c7e131f728317e5d5347311f3b3e82bc559ba87c0333721ad755b",
+        "recoverable_at_commit": "d3feacf4c60928b0a515851d3727e6617950bba1"
+      },
+      "investigation/gpu_profile.py": {
+        "sha256_lf": "772f7a9c0426379525e8365fbd9d349fbdfd4895a3dc19c0bd4a4a7f00337db2",
+        "recoverable_at_commit": "17176f450356e648ef38f993fa6299b158ee9275"
+      },
+      "investigation/diagnostic_kernels.py": {
+        "sha256_lf": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+        "recoverable_at_commit": "f518e65afe7d0e48f5a6bafd5472c03bf7fd3775"
+      }
+    }
+  },
+  "timing_scalar_samples_checked": 259440,
+  "provenance_scope": "Recorded executed dependencies are mapped to Git versions. Whole-tree snapshots also hash unrelated scripts under development; those unused drafts are not asserted to have been executed or preserved."
+}
