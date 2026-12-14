@@ -22,6 +22,9 @@ It does not contain an implemented research optimization or a performance verdic
   in Google Cloud from clean commit `f550cf0`, with its own figures and README.
 - `results/l4-graph-2026-12-01/`: the 18 cases on a second L4 with grouped CUDA-graph
   timing, plus a split of eager latency into GPU busy time and idle launch gaps.
+- `h100-moe-gemm-feasibility.md`: a literature and source review (no new measurements)
+  of whether an independent H100 BF16 expert-GEMM optimization is worth pursuing,
+  based on main at `6bc3bc4`, upstream vLLM and FlashInfer, and published work.
 
 The report uses the fresh run. Both laptop sets are preliminary laptop/WSL measurements,
 not target-cluster, actual decode, pretrained quality or production-performance claims.
