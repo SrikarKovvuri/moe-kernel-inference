@@ -19,6 +19,10 @@ The backend's GPU job: vLLM's tests for it and for the CuTeDSL experts, then the
 timing with Frost's tactic also pinned, so layout cost is separated from tuner choices:
 
 FROST_RUN=hybrid1 python -m frost_integration.modal_app hybrid1
+
+The backend's dispatch cutoffs, timed through vLLM against CuTeDSL:
+
+FROST_RUN=cutoffs1 python -m frost_integration.modal_app cutoffs1
 """
 
 import os
@@ -29,7 +33,7 @@ import time
 
 import modal
 
-from h100_profiling.modal_app import PIN, base
+from h100_profiling.modal_app import PIN, ROUTES, base
 
 PATCH = "/patch/vllm-flashinfer-frost.patch"
 KERNEL_TESTS = "tests/kernels/moe/test_flashinfer_frost_moe.py"
@@ -196,13 +200,42 @@ def hybrid(outdir, tests_s=900, sweep_s=900):
     return dict(tests=tests, sweep=sweep)
 
 
+CUTOFF_SWEEPS = {
+    # Every Frost-sized batch, with the raw Frost kernel on the same weights as the
+    # integration-overhead baseline, and real decode routing for Qwen3.5.
+    "decode": (["cutedsl", "flashinfer_frost", "frost_il"], ["1", "2", "3", "4", "5", "6", "7", "8"],
+               ["uniform", "determinism", "tactics", "real"]),
+    # Batches past every cutoff, where the backend should be exactly CuTeDSL.
+    "large": (["cutedsl", "flashinfer_frost"], ["16", "128", "1024", "8192"], ["uniform", "determinism"]),
+}
+
+
+@app.function(image=image.add_local_dir("h100_profiling/routes", ROUTES.rpartition("/")[0]),
+              gpu="H100!", cpu=8.0, memory=32768, timeout=2400, volumes=VOLUMES)
+def cutoffs(outdir, decode_s=1080, large_s=720):
+    """The flashinfer_frost backend timed through vLLM against CuTeDSL, so the cutoffs
+    include its integration overhead. Frost runs every batch of up to 8 tokens here."""
+    env = _restore(dict(os.environ), ("vllm3", "vllm"))
+    env.update(VLLM_FLASHINFER_FROST_MAX_TOKENS="8", H100_ROUTES=ROUTES)
+    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+    runs = {}
+    for name, budget in (("decode", decode_s), ("large", large_s)):
+        arms, tokens, scenarios = CUTOFF_SWEEPS[name]
+        sweep_dir = f"/out/{outdir}/{name}"
+        cmd = [sys.executable, "-u", "-m", "h100_profiling.run", "--image", "vllm",
+               "--shapes", "olmoe", "qwen3", "qwen35", "--arms", *arms, "--tokens", *tokens,
+               "--scenarios", *scenarios, "--repeats", "50", "--no-ceiling", "--out", sweep_dir]
+        runs[name] = _stream(cmd, "/root", env, sweep_dir, budget, f"{outdir}/{name}")
+    return runs
+
+
 @app.local_entrypoint()
 def main(plan: str = "cpu"):
     fn = {"cpu": cpu_tests, "gpu": gpu_tests}[plan]
     print("finished", fn.remote(f"{RUN}/{plan}-tests"), flush=True)
 
 
-DEPLOYED = {"feas1": "feasibility", "hybrid1": "hybrid"}
+DEPLOYED = {"feas1": "feasibility", "hybrid1": "hybrid", "cutoffs1": "cutoffs"}
 
 
 def spawn_deployed(plan):

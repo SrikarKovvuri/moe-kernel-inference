@@ -85,6 +85,9 @@ def build(shape, names, w13, w2, inp):
                 out[name] = A.VllmArm(base.runner, base.ex, inp, capture=A.fused_finalize, autotune=True)
             elif name == "cutlass":
                 out[name] = A.VllmArm(*A.vllm_layer(shape, "FLASHINFER_CUTLASS", w13, w2), inp, autotune=True)
+            elif name == "flashinfer_frost":
+                # Needs vllm-flashinfer-frost.patch; VLLM_FLASHINFER_FROST_MAX_TOKENS sets its cutoff.
+                out[name] = A.VllmArm(*A.vllm_layer(shape, "FLASHINFER_FROST", w13, w2), inp, autotune=True)
             elif name == "fp8_triton":
                 out[name] = A.Fp8Arm(shape, w13, w2, inp)
             elif name in A.COLONELS_VARIANTS:
