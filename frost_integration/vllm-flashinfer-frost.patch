@@ -12,10 +12,10 @@ index 02d66bf83f..42868ebbca 100644
  | trtllm | standard | mxfp4,</br>nvfp4 | G(16),G(32) | <sup>7</sup> | N | Y | [`TrtLlmMxfp4ExpertsMonolithic`][vllm.model_executor.layers.fused_moe.experts.trtllm_mxfp4_moe.TrtLlmMxfp4ExpertsMonolithic],</br>[`TrtLlmMxfp4ExpertsModular`][vllm.model_executor.layers.fused_moe.experts.trtllm_mxfp4_moe.TrtLlmMxfp4ExpertsModular],</br>[`TrtLlmNvFp4ExpertsMonolithic`][vllm.model_executor.layers.fused_moe.experts.trtllm_nvfp4_moe.TrtLlmNvFp4ExpertsMonolithic],</br>[`TrtLlmNvfp4ExpertsModular`][vllm.model_executor.layers.fused_moe.experts.trtllm_nvfp4_moe.TrtLlmNvFp4ExpertsModular] |
 diff --git a/tests/kernels/moe/test_flashinfer_frost_moe.py b/tests/kernels/moe/test_flashinfer_frost_moe.py
 new file mode 100644
-index 0000000000..a234b211cf
+index 0000000000..b0bb1ac5f0
 --- /dev/null
 +++ b/tests/kernels/moe/test_flashinfer_frost_moe.py
-@@ -0,0 +1,391 @@
+@@ -0,0 +1,399 @@
 +# SPDX-License-Identifier: Apache-2.0
 +# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 +"""Tests for the FlashInfer Frost unquantized (bf16) MoE on SM90, which runs
@@ -140,7 +140,15 @@ index 0000000000..a234b211cf
 +    return kernel, w13, w2
 +
 +
-+def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -> torch.Tensor:
++def _apply(
++    kernel,
++    w13,
++    w2,
++    a,
++    topk_weights,
++    topk_ids,
++    apply_router_weight_on_input: bool = False,
++) -> torch.Tensor:
 +    output = kernel.apply(
 +        hidden_states=a,
 +        w1=w13,
@@ -150,7 +158,7 @@ index 0000000000..a234b211cf
 +        activation=MoEActivation.SILU,
 +        global_num_experts=w13.shape[0],
 +        expert_map=None,
-+        **kwargs,
++        apply_router_weight_on_input=apply_router_weight_on_input,
 +    )
 +    assert isinstance(output, torch.Tensor)
 +    return output

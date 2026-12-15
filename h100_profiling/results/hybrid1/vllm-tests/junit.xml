@@ -1,0 +1,2381 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="42" skipped="6" tests="156" time="48.208" timestamp="2026-12-15T21:45:16.288018+00:00" hostname="modal"><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-1]" time="4.955"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2faf786ed0&gt;, m = 1
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2d8fca8da0&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-3.0518e-02,  1.0449e-01, -2.7954e-02,  7.1777e-02, -7.9102e-02,
+         -1.1230e-01, -8.0566e-02, -1.0059e-...-01,  5.0781e-02, -7.3730e-02, -8.2520e-02,
+         -2.2949e-02, -1.8677e-02]], device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794]], device='cuda:0')
+topk_ids = tensor([[5, 2]], device='cuda:0', dtype=torch.int32), kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-2]" time="0.013"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1229df0&gt;, m = 2
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2facfa3170&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.0718,  0.1631, -0.1475]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-3]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1261a00&gt;, m = 3
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1262ea0&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.071...],
+        [ 0.0026,  0.0068, -0.0133,  ..., -0.1118, -0.0126,  0.1001]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-4]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1269a00&gt;, m = 4
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb126af00&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.071...],
+        [-0.1157,  0.0366,  0.0014,  ..., -0.0041, -0.0491,  0.1118]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154],
+        [0.8819, 0.1181]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7],
+        [0, 1]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-5]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb126aa50&gt;, m = 5
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb126baa0&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-3.0518e-02,  1.0449e-01, -2.7954e-02,  ..., -8.2520e-02,
+         -2.2949e-02, -1.8677e-02],
+        [-9.863...6.2500e-02, -1.0449e-01,  ..., -3.1738e-02,
+          3.3203e-02, -6.7711e-05]], device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154],
+        [0.8819, 0.1181],
+        [0.7210, 0.2790]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7],
+        [0, 1],
+        [6, 1]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-8]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb127e540&gt;, m = 8
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127ca70&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.071...],
+        [-0.1270, -0.1279,  0.2451,  ...,  0.0349, -0.0762, -0.0762]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154],
+        [0.8819, 0.1181],
+        [0.7210, 0.2790],
+        [0.5083, 0.4917],
+        [0.5842, 0.4158],
+        [0.5679, 0.4321]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7],
+        [0, 1],
+        [6, 1],
+        [1, 4],
+        [7, 3],
+        [0, 7]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-16]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb127c830&gt;, m = 16
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127d760&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.071...],
+        [ 0.0214,  0.0215,  0.2236,  ...,  0.0713, -0.0043,  0.0439]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154],
+        [0.8819, 0.1181],
+        [0.721...      [0.6593, 0.3407],
+        [0.5699, 0.4301],
+        [0.6319, 0.3681],
+        [0.5020, 0.4980]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7],
+        [0, 1],
+        [6, 1],
+        [1, 4],
+        [7, 3],
+      ...],
+        [2, 5],
+        [7, 6],
+        [6, 2],
+        [0, 2],
+        [2, 3]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[small-64]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb126aba0&gt;, m = 64
+e = 8, topk = 2, k = 512, n = 256
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12686e0&gt;
+w13 = tensor([[[ 0.0996, -0.0664, -0.0089,  ..., -0.0381, -0.0574,  0.0684],
+         [ 0.0302, -0.2197, -0.0403,  ..., -0.0...
+         [ 0.1118,  0.0630,  0.0571,  ..., -0.0483,  0.0879,  0.0840]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0918,  0.0182,  0.0471,  ..., -0.1069, -0.0308, -0.0903],
+         [-0.0615,  0.0474,  0.1162,  ...,  0.0...
+         [-0.0718,  0.0554,  0.1235,  ...,  0.0747,  0.1260,  0.1348]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0305,  0.1045, -0.0280,  ..., -0.0825, -0.0229, -0.0187],
+        [-0.0986, -0.1211, -0.0664,  ..., -0.071...],
+        [-0.1133,  0.1445, -0.1816,  ...,  0.0625,  0.0542,  0.2168]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.6206, 0.3794],
+        [0.8502, 0.1498],
+        [0.7846, 0.2154],
+        [0.8819, 0.1181],
+        [0.721...      [0.7074, 0.2926],
+        [0.5276, 0.4724],
+        [0.5651, 0.4349],
+        [0.6243, 0.3757]], device='cuda:0')
+topk_ids = tensor([[5, 2],
+        [0, 7],
+        [0, 7],
+        [0, 1],
+        [6, 1],
+        [1, 4],
+        [7, 3],
+      ...],
+        [3, 7],
+        [7, 5],
+        [1, 5],
+        [7, 3],
+        [3, 1]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-1]" time="3.352"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12685f0&gt;, m = 1
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2facfa3170&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-2]" time="0.012"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1257920&gt;, m = 2
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb124bef0&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.0175, -0.0381, -0.0381]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1130, 0.1078, 0.0915, 0.0853]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-3]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb0cc9b80&gt;, m = 3
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb123eba0&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [ 0.0014,  0.0413, -0.0011,  ..., -0.0574, -0.0417, -0.0309]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...78, 0.0915, 0.0853],
+        [0.2992, 0.1247, 0.1153, 0.1042, 0.1018, 0.0934, 0.0824, 0.0790]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 31, 60]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-4]" time="0.018"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb0ccb770&gt;, m = 4
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1262780&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0928, -0.0113,  0.0610,  ...,  0.0356, -0.0022,  0.0220]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...34, 0.0824, 0.0790],
+        [0.2148, 0.1895, 0.1511, 0.1038, 0.0909, 0.0874, 0.0822, 0.0802]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 31, 60],
+        [ 8, 24, 63, 42, 28, 60,  0, 36]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-5]" time="0.041"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb126bd40&gt;, m = 5
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12692e0&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0674, -0.0155,  0.0337,  ..., -0.0104, -0.0442,  0.0535]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...74, 0.0822, 0.0802],
+        [0.2002, 0.1753, 0.1234, 0.1186, 0.1114, 0.0946, 0.0917, 0.0848]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 3...       [ 8, 24, 63, 42, 28, 60,  0, 36],
+        [24, 56, 54, 49, 44, 43, 48, 52]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-8]" time="0.009"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12681a0&gt;, m = 8
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fafa62450&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0493, -0.0771, -0.0258,  ..., -0.0098, -0.0036,  0.0291]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...64, 0.0643, 0.0623],
+        [0.1739, 0.1621, 0.1596, 0.1263, 0.0991, 0.0968, 0.0920, 0.0902]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 3...       [25, 22,  2, 50, 51, 62, 53, 60],
+        [58, 22, 10, 51, 54, 14, 17, 44]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-16]" time="0.012"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb127fb30&gt;, m = 16
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127f440&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0552, -0.0752,  0.0334,  ...,  0.0312,  0.0271,  0.1084]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...45, 0.0565, 0.0565],
+        [0.1558, 0.1545, 0.1498, 0.1343, 0.1122, 0.1013, 0.1006, 0.0916]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 3...       [31, 45,  2, 21, 19, 30, 16, 22],
+        [42, 16,  4, 32, 41, 33, 30, 25]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[olmoe-64]" time="0.051"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12eaab0&gt;, m = 64
+e = 64, topk = 8, k = 2048, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12eab10&gt;
+w13 = tensor([[[ 0.0427,  0.0255,  0.0586,  ..., -0.0033,  0.0640, -0.0674],
+         [-0.0928, -0.1069, -0.0062,  ..., -0.0...
+         [ 0.0464, -0.0608, -0.0194,  ..., -0.0116, -0.0781, -0.0542]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-1.7776e-03, -3.6621e-02, -1.9653e-02,  ...,  4.6387e-02,
+           2.5391e-02, -6.0059e-02],
+         [-3....2490e-02, -1.6357e-02,  ...,  1.8311e-02,
+          -6.0791e-02, -5.8594e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0090,  0.0542, -0.0039,  ..., -0.0693, -0.0884,  0.0359]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2546, 0.1473, 0.1428, 0.1222, 0.0951, 0.0859, 0.0807, 0.0713],
+        [0.2045, 0.1406, 0.1362, 0.1212, 0.1...49, 0.1025, 0.0951],
+        [0.1802, 0.1590, 0.1393, 0.1318, 0.1068, 0.0980, 0.0957, 0.0892]],
+       device='cuda:0')
+topk_ids = tensor([[18, 14, 56, 12,  7, 44,  0, 20],
+        [13, 42, 18, 57, 16, 47, 37, 60],
+        [56, 57,  7, 62, 27,  8, 3...       [38,  0, 24, 44,  6, 31, 55, 58],
+        [37, 30,  9, 46, 11, 14, 60, 18]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-1]" time="3.337"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12e9970&gt;, m = 1
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12efe00&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-2]" time="0.015"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb0d83050&gt;, m = 2
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1257da0&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.0175, -0.0381, -0.0381]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1209, 0.1084, 0.1059, 0.0934]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-3]" time="0.009"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb0d81df0&gt;, m = 3
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb0d83020&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [ 0.0014,  0.0413, -0.0011,  ..., -0.0574, -0.0417, -0.0309]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...84, 0.1059, 0.0934],
+        [0.2143, 0.1669, 0.1406, 0.1138, 0.1112, 0.0873, 0.0846, 0.0813]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,  77,  81,  53,  62,  24,  11]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-4]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13459a0&gt;, m = 4
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb0da26c0&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0928, -0.0113,  0.0610,  ...,  0.0356, -0.0022,  0.0220]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...73, 0.0846, 0.0813],
+        [0.1667, 0.1566, 0.1258, 0.1163, 0.1110, 0.1093, 0.1076, 0.1068]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,... 81,  53,  62,  24,  11],
+        [125,  50,  37,  51,  12,  20,   4,  90]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-5]" time="0.051"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1263a40&gt;, m = 5
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1229490&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0674, -0.0155,  0.0337,  ..., -0.0104, -0.0442,  0.0535]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...93, 0.1076, 0.1068],
+        [0.1879, 0.1711, 0.1510, 0.1087, 0.1029, 0.0967, 0.0930, 0.0887]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,... 51,  12,  20,   4,  90],
+        [123,  14,  47, 102,  61, 106,  57, 124]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-8]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12eba10&gt;, m = 8
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12ea6c0&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0493, -0.0771, -0.0258,  ..., -0.0098, -0.0036,  0.0291]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...31, 0.1096, 0.1021],
+        [0.2655, 0.2167, 0.1536, 0.1274, 0.0677, 0.0661, 0.0544, 0.0487]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,...113,  25,  91, 100,  10],
+        [ 67,   3,  34,  15, 112,  63,   2,  19]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-16]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb127c470&gt;, m = 16
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127f170&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0552, -0.0752,  0.0334,  ...,  0.0312,  0.0271,  0.1084]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...37, 0.0824, 0.0793],
+        [0.1728, 0.1466, 0.1421, 0.1254, 0.1090, 0.1032, 0.1024, 0.0985]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,... 61,  98,  97,  46,  85],
+        [125,  73, 106,  77,  83,  33, 115,  87]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3-30b-a3b-64]" time="0.026"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb123c4d0&gt;, m = 64
+e = 128, topk = 8, k = 2048, n = 768
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb126a7e0&gt;
+w13 = tensor([[[-0.1045, -0.0562, -0.1050,  ..., -0.0491, -0.0192,  0.1123],
+         [-0.0267,  0.0525, -0.0270,  ..., -0.0...
+         [-0.0238,  0.0654,  0.0108,  ..., -0.0535,  0.0308,  0.0044]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0583, -0.0400,  0.0030,  ...,  0.1592, -0.0576, -0.0649],
+         [ 0.0645,  0.1226,  0.1162,  ...,  0.1...
+         [-0.0481, -0.0825,  0.0757,  ...,  0.0530, -0.0562, -0.0145]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0090,  0.0542, -0.0039,  ..., -0.0693, -0.0884,  0.0359]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.3233, 0.1930, 0.1100, 0.0912, 0.0750, 0.0699, 0.0694, 0.0683],
+        [0.1718, 0.1381, 0.1307, 0.1307, 0.1...34, 0.0985, 0.0883],
+        [0.2155, 0.1759, 0.1257, 0.1200, 0.0972, 0.0956, 0.0920, 0.0781]],
+       device='cuda:0')
+topk_ids = tensor([[ 89,  57,  25,  95,  78, 110,   0,  90],
+        [ 73,  57,   6, 122,   4,  31,  48,  95],
+        [ 86,  20,... 68,  66,  16,  20,  25],
+        [108, 121,  18,  60, 127,   9,  78,  75]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-1]" time="3.359"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12074d0&gt;, m = 1
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1206060&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-2]" time="0.059"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb127c1a0&gt;, m = 2
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127cb00&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.0175, -0.0381, -0.0381]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0955, 0.0870, 0.0850, 0.0817]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-3]" time="0.014"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12ff920&gt;, m = 3
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12fe300&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [ 0.0014,  0.0413, -0.0011,  ..., -0.0574, -0.0417, -0.0309]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...70, 0.0850, 0.0817],
+        [0.1704, 0.1348, 0.1327, 0.1266, 0.1189, 0.1100, 0.1050, 0.1017]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,  76,  25, 131, 177, 180, 150]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-4]" time="0.016"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1344980&gt;, m = 4
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13462d0&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0928, -0.0113,  0.0610,  ...,  0.0356, -0.0022,  0.0220]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...00, 0.1050, 0.1017],
+        [0.3370, 0.1362, 0.1240, 0.0936, 0.0866, 0.0813, 0.0776, 0.0638]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,... 25, 131, 177, 180, 150],
+        [ 89,  42, 165,  43,  49, 106, 237, 205]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-5]" time="0.012"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12ec320&gt;, m = 5
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12ed340&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0674, -0.0155,  0.0337,  ..., -0.0104, -0.0442,  0.0535]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...13, 0.0776, 0.0638],
+        [0.1873, 0.1873, 0.1172, 0.1154, 0.1084, 0.1018, 0.0956, 0.0871]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,... 43,  49, 106, 237, 205],
+        [ 14, 110,  64, 189, 197,  36, 248, 120]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-8]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fafa61a90&gt;, m = 8
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12ee270&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0493, -0.0771, -0.0258,  ..., -0.0098, -0.0036,  0.0291]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...96, 0.1064, 0.1023],
+        [0.2171, 0.1946, 0.1276, 0.0979, 0.0941, 0.0912, 0.0898, 0.0877]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,...  9, 131,  60, 157,   7],
+        [241, 160,  75, 248, 219, 110, 203,  49]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-16]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1344980&gt;, m = 16
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1346d80&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0552, -0.0752,  0.0334,  ...,  0.0312,  0.0271,  0.1084]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...90, 0.0967, 0.0909],
+        [0.2214, 0.1522, 0.1282, 0.1185, 0.1167, 0.0923, 0.0854, 0.0854]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,...121, 125,  64, 153,  46],
+        [ 26, 211, 142, 218, 105,  92,  65, 255]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe[qwen3.5-35b-a3b-64]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12ef3e0&gt;, m = 64
+e = 256, topk = 8, k = 2048, n = 512
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
+    @pytest.mark.parametrize("e,topk,k,n", _SHAPES)
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
+        """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
+        the fp32 reference."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        set_random_seed(7)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+&gt;       output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:172: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb123d6d0&gt;
+w13 = tensor([[[-4.3945e-02,  6.7139e-03,  1.1292e-02,  ..., -1.4258e-01,
+           6.1279e-02,  1.0645e-01],
+         [ 1....4180e-02,  4.6875e-02,  ..., -5.7373e-03,
+           1.8501e-04, -7.9102e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-8.3618e-03, -2.1484e-02, -8.5449e-02,  ...,  3.1891e-03,
+           1.3046e-03,  1.3977e-02],
+         [ 1....6895e-01, -1.0498e-02,  ...,  2.2583e-03,
+          -9.8145e-02,  7.5378e-03]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0153,  0.0522, -0.0140,  ..., -0.0020, -0.0245,  0.0559],
+        [ 0.0020, -0.0312, -0.0522,  ...,  0.017...],
+        [-0.0090,  0.0542, -0.0039,  ..., -0.0693, -0.0884,  0.0359]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2537, 0.1445, 0.1316, 0.1276, 0.0877, 0.0856, 0.0850, 0.0843],
+        [0.2807, 0.1412, 0.1207, 0.1082, 0.0...55, 0.0925, 0.0911],
+        [0.3531, 0.1077, 0.0981, 0.0921, 0.0921, 0.0907, 0.0893, 0.0770]],
+       device='cuda:0')
+topk_ids = tensor([[ 70, 221, 198,  15, 157, 142,  39, 154],
+        [125, 145, 102, 232,  37,  95,  54,  16],
+        [111, 185,... 17,  76, 250,  77,  14],
+        [ 27, 154, 239,  93, 183, 192,   1, 238]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_agrees_with_cutedsl[1]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb0d81490&gt;, m = 1
+
+    @pytest.mark.parametrize("m", [1, 4, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_agrees_with_cutedsl(monkeypatch, m):
+        """Frost and CuTe-DSL read the same converted weights."""
+        e, topk, k, n = 64, 8, 2048, 1024
+        set_random_seed(13)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        outputs = {}
+        for max_tokens in ("8", "0"):
+            monkeypatch.setenv(_MAX_TOKENS_ENV, max_tokens)
+            kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+&gt;           outputs[max_tokens] = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb127c2c0&gt;
+w13 = tensor([[[-4.6143e-02,  5.0781e-02, -2.4536e-02,  ..., -2.9419e-02,
+          -2.5391e-02, -4.2236e-02],
+         [ 6....1719e-02,  4.4678e-02,  ...,  4.2236e-02,
+           2.2705e-02,  6.7139e-04]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-3.8574e-02,  8.0109e-04,  7.2754e-02,  ...,  9.0332e-02,
+          -1.7822e-02, -1.4160e-01],
+         [ 5....1635e-04, -3.6621e-02,  ...,  3.4637e-03,
+          -8.0566e-03,  4.6387e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[ 0.0532,  0.0190,  0.0197,  ...,  0.0586, -0.0317, -0.0032]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2700, 0.1491, 0.1236, 0.1049, 0.1009, 0.0986, 0.0768, 0.0762]],
+       device='cuda:0')
+topk_ids = tensor([[29,  2,  9, 27, 59, 51, 23, 45]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_agrees_with_cutedsl[4]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb12e8980&gt;, m = 4
+
+    @pytest.mark.parametrize("m", [1, 4, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_agrees_with_cutedsl(monkeypatch, m):
+        """Frost and CuTe-DSL read the same converted weights."""
+        e, topk, k, n = 64, 8, 2048, 1024
+        set_random_seed(13)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        outputs = {}
+        for max_tokens in ("8", "0"):
+            monkeypatch.setenv(_MAX_TOKENS_ENV, max_tokens)
+            kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+&gt;           outputs[max_tokens] = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb12e98b0&gt;
+w13 = tensor([[[-4.6143e-02,  5.0781e-02, -2.4536e-02,  ..., -2.9419e-02,
+          -2.5391e-02, -4.2236e-02],
+         [ 6....1719e-02,  4.4678e-02,  ...,  4.2236e-02,
+           2.2705e-02,  6.7139e-04]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-3.8574e-02,  8.0109e-04,  7.2754e-02,  ...,  9.0332e-02,
+          -1.7822e-02, -1.4160e-01],
+         [ 5....1635e-04, -3.6621e-02,  ...,  3.4637e-03,
+          -8.0566e-03,  4.6387e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[ 0.0532,  0.0190,  0.0197,  ...,  0.0586, -0.0317, -0.0032],
+        [ 0.0664, -0.0283, -0.0040,  ...,  0.054...],
+        [-0.0723,  0.0153,  0.0165,  ...,  0.0078,  0.1064, -0.0562]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2700, 0.1491, 0.1236, 0.1049, 0.1009, 0.0986, 0.0768, 0.0762],
+        [0.1642, 0.1484, 0.1330, 0.1299, 0.1...50, 0.0526, 0.0522],
+        [0.1412, 0.1401, 0.1368, 0.1285, 0.1217, 0.1152, 0.1117, 0.1049]],
+       device='cuda:0')
+topk_ids = tensor([[29,  2,  9, 27, 59, 51, 23, 45],
+        [27, 31, 44, 21, 56, 11, 60, 26],
+        [49, 52, 29,  7, 47, 24, 32, 60],
+        [12, 20, 47, 28, 59,  3, 35, 41]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_agrees_with_cutedsl[8]" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13dd4c0&gt;, m = 8
+
+    @pytest.mark.parametrize("m", [1, 4, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_agrees_with_cutedsl(monkeypatch, m):
+        """Frost and CuTe-DSL read the same converted weights."""
+        e, topk, k, n = 64, 8, 2048, 1024
+        set_random_seed(13)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        outputs = {}
+        for max_tokens in ("8", "0"):
+            monkeypatch.setenv(_MAX_TOKENS_ENV, max_tokens)
+            kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+&gt;           outputs[max_tokens] = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13dfbc0&gt;
+w13 = tensor([[[-4.6143e-02,  5.0781e-02, -2.4536e-02,  ..., -2.9419e-02,
+          -2.5391e-02, -4.2236e-02],
+         [ 6....1719e-02,  4.4678e-02,  ...,  4.2236e-02,
+           2.2705e-02,  6.7139e-04]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-3.8574e-02,  8.0109e-04,  7.2754e-02,  ...,  9.0332e-02,
+          -1.7822e-02, -1.4160e-01],
+         [ 5....1635e-04, -3.6621e-02,  ...,  3.4637e-03,
+          -8.0566e-03,  4.6387e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[ 0.0532,  0.0190,  0.0197,  ...,  0.0586, -0.0317, -0.0032],
+        [ 0.0664, -0.0283, -0.0040,  ...,  0.054...],
+        [-0.0002,  0.0157,  0.0903,  ..., -0.0791, -0.0374,  0.0096]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2700, 0.1491, 0.1236, 0.1049, 0.1009, 0.0986, 0.0768, 0.0762],
+        [0.1642, 0.1484, 0.1330, 0.1299, 0.1...34, 0.0787, 0.0703],
+        [0.2096, 0.1765, 0.1452, 0.1242, 0.0982, 0.0908, 0.0808, 0.0747]],
+       device='cuda:0')
+topk_ids = tensor([[29,  2,  9, 27, 59, 51, 23, 45],
+        [27, 31, 44, 21, 56, 11, 60, 26],
+        [49, 52, 29,  7, 47, 24, 3...       [57, 18,  2, 31, 40, 29, 34, 25],
+        [63, 44, 19, 43, 37, 45, 15, 32]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_shares_weights_and_output" time="0.173" /><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_cutoff[4-4-frost]" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13de360&gt;
+max_tokens = 4, m = 4, expected = 'frost'
+
+    @pytest.mark.parametrize("max_tokens,m,expected", [(4, 4, "frost"), (4, 5, "cutedsl")])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_cutoff(monkeypatch, max_tokens, m, expected):
+        """`VLLM_FLASHINFER_FROST_MAX_TOKENS` moves the Frost/CuTe-DSL boundary;
+        outside autotuning no other batch size runs."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, str(max_tokens))
+        e, topk, k, n = 64, 8, 2048, 1024
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        assert kernel.fused_experts.frost.max_tokens == max_tokens
+        calls = _record_paths(monkeypatch)
+&gt;       _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13dda30&gt;
+w13 = tensor([[[-3.5400e-02,  2.4780e-02,  7.1289e-02,  ..., -5.9204e-03,
+           7.8735e-03, -2.4536e-02],
+         [-4....4768e-03,  4.0894e-03,  ..., -5.6152e-02,
+           1.0803e-02, -9.6191e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0216,  0.0099, -0.0240,  ..., -0.0525, -0.0623,  0.0135],
+         [-0.0635,  0.0182,  0.0530,  ..., -0.0...
+         [ 0.0309, -0.0237, -0.0425,  ...,  0.0850,  0.0145, -0.0669]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[ 0.1143,  0.0352, -0.0176,  ...,  0.0208, -0.0150,  0.0079],
+        [ 0.0400, -0.0571,  0.0066,  ..., -0.007...],
+        [ 0.1514,  0.0128,  0.0256,  ..., -0.0620, -0.0742,  0.0854]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2147, 0.1646, 0.1596, 0.1282, 0.0895, 0.0841, 0.0821, 0.0772],
+        [0.1910, 0.1387, 0.1365, 0.1132, 0.1...13, 0.0613, 0.0594],
+        [0.2487, 0.2264, 0.1462, 0.0833, 0.0776, 0.0770, 0.0753, 0.0654]],
+       device='cuda:0')
+topk_ids = tensor([[50, 37, 46,  5, 52, 39, 12, 17],
+        [50, 25,  3, 43, 40, 59, 20, 45],
+        [ 1, 60,  5, 53, 62,  2, 38, 12],
+        [50, 23, 20, 38,  2, 10, 11, 45]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_cutoff[4-5-cutedsl]" time="0.005"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13de4e0&gt;
+max_tokens = 4, m = 5, expected = 'cutedsl'
+
+    @pytest.mark.parametrize("max_tokens,m,expected", [(4, 4, "frost"), (4, 5, "cutedsl")])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_cutoff(monkeypatch, max_tokens, m, expected):
+        """`VLLM_FLASHINFER_FROST_MAX_TOKENS` moves the Frost/CuTe-DSL boundary;
+        outside autotuning no other batch size runs."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, str(max_tokens))
+        e, topk, k, n = 64, 8, 2048, 1024
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        assert kernel.fused_experts.frost.max_tokens == max_tokens
+        calls = _record_paths(monkeypatch)
+&gt;       _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13dcad0&gt;
+w13 = tensor([[[ 0.0415,  0.0723,  0.0991,  ..., -0.0378, -0.0304,  0.0151],
+         [-0.0747, -0.0198, -0.0327,  ..., -0.0...
+         [-0.0142,  0.0347, -0.0386,  ..., -0.0337,  0.0461,  0.0447]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-7.0312e-02, -2.2095e-02, -7.8125e-02,  ...,  1.5137e-01,
+           4.1748e-02,  2.3193e-02],
+         [-2....4424e-02,  3.1738e-02,  ..., -2.1973e-02,
+          -1.2354e-01,  2.1240e-02]]], device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0130,  0.0121,  0.0337,  ...,  0.0542,  0.0233, -0.1045],
+        [-0.0005,  0.0256, -0.0498,  ...,  0.007...],
+        [-0.0356,  0.0732, -0.0052,  ..., -0.0332,  0.0347, -0.0908]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2071, 0.2039, 0.1412, 0.1286, 0.0963, 0.0805, 0.0721, 0.0704],
+        [0.3620, 0.1820, 0.0937, 0.0880, 0.0...00, 0.0879, 0.0832],
+        [0.1765, 0.1751, 0.1607, 0.1223, 0.1167, 0.0916, 0.0847, 0.0724]],
+       device='cuda:0')
+topk_ids = tensor([[47, 18, 11, 37, 58, 46, 39, 35],
+        [15, 48, 19, 14, 29, 43,  2, 45],
+        [55, 54, 56,  5, 35, 25, 3...       [ 6, 29, 34, 31, 35, 38, 22, 21],
+        [ 9, 52, 55, 46, 39, 23, 10,  4]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_autotune_tunes_every_frost_size" time="0.006"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13df350&gt;
+
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_autotune_tunes_every_frost_size(monkeypatch):
+        """The autotuning forward runs at the largest batch, which CuTe-DSL
+        handles; it must also run Frost at every size up to the cutoff, since
+        Frost tunes per exact token count."""
+        from flashinfer.autotuner import autotune
+    
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "4")
+        m, e, topk, k, n = 64, 64, 8, 2048, 1024
+        set_random_seed(17)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        calls = _record_paths(monkeypatch)
+        with autotune(True):
+&gt;           output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13df620&gt;
+w13 = tensor([[[ 1.2305e-01, -8.8379e-02, -2.6611e-02,  ...,  9.3262e-02,
+          -6.4941e-02,  1.6699e-01],
+         [ 2....7891e-02, -1.9653e-02,  ...,  1.3794e-02,
+           1.2305e-01, -8.7891e-02]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0532,  0.1216, -0.0031,  ...,  0.0825, -0.0006, -0.0525],
+         [-0.0425,  0.0240,  0.0311,  ..., -0.0...
+         [ 0.0505, -0.0398, -0.0674,  ..., -0.0339, -0.0135, -0.0708]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0618,  0.0471,  0.0593,  ..., -0.0693,  0.0266,  0.0173],
+        [-0.0066,  0.0349, -0.0273,  ...,  0.026...],
+        [ 0.0718, -0.0486,  0.0476,  ...,  0.0430,  0.1426,  0.0040]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.1849, 0.1764, 0.1710, 0.1281, 0.0974, 0.0880, 0.0771, 0.0771],
+        [0.2435, 0.1609, 0.1366, 0.1303, 0.0...69, 0.0751, 0.0739],
+        [0.2234, 0.1687, 0.1465, 0.1089, 0.0991, 0.0896, 0.0822, 0.0816]],
+       device='cuda:0')
+topk_ids = tensor([[55, 56,  0,  5, 24, 23,  8, 40],
+        [34, 12, 24, 57,  9,  3, 29, 40],
+        [12, 33, 54, 24,  6, 55, 2...       [56, 16, 52, 31, 21, 42, 29,  0],
+        [51, 15, 52, 34, 22,  1, 49, 29]], device='cuda:0', dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_cuda_graph[1]" time="0.009"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb139b470&gt;, m = 1
+
+    @pytest.mark.parametrize("m", [1, 3, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_cuda_graph(monkeypatch, m):
+        """Loading compiles Frost, so a graph captured before any other Frost call
+        replays Frost on refilled inputs."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        e, topk, k, n = 128, 8, 2048, 768
+        set_random_seed(19)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        # A CuTe-DSL batch sizes the modular kernel's workspace outside capture.
+        large = _random_moe_inputs(16, n, k, e, topk)
+&gt;       _apply(kernel, w13_k, w2_k, large[0], large[3], large[4])
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1399a90&gt;
+w13 = tensor([[[ 1.2756e-02, -6.5430e-02,  8.7402e-02,  ..., -2.4170e-02,
+          -7.9102e-02, -6.9824e-02],
+         [ 9....8931e-02,  5.9814e-03,  ...,  4.9805e-02,
+           9.8633e-02,  1.0742e-01]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0981,  0.0801,  0.0082,  ...,  0.0115, -0.0070, -0.0322],
+         [-0.0220, -0.0114, -0.0579,  ...,  0.0...
+         [-0.0200, -0.0603, -0.0874,  ...,  0.0259, -0.0669,  0.0684]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0393, -0.0344,  0.0591,  ...,  0.0369, -0.0042,  0.0155],
+        [-0.0913, -0.0767, -0.0420,  ...,  0.111...],
+        [ 0.0115,  0.0732,  0.0271,  ..., -0.0586,  0.0190,  0.0293]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2357, 0.1954, 0.1385, 0.1185, 0.0998, 0.0821, 0.0686, 0.0615],
+        [0.2423, 0.1773, 0.1181, 0.0987, 0.0...60, 0.1035, 0.0928],
+        [0.1836, 0.1487, 0.1292, 0.1281, 0.1071, 0.1046, 0.0998, 0.0990]],
+       device='cuda:0')
+topk_ids = tensor([[ 43,  33,  38,  22,  42,  58,  87,  66],
+        [ 82,  46, 126,  53,  96,   9,  28,  52],
+        [ 38,  41,... 69,  65,  35,  46,  57],
+        [126,  12,  35,  83, 121,  71,  21,  72]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_cuda_graph[3]" time="0.009"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb1430200&gt;, m = 3
+
+    @pytest.mark.parametrize("m", [1, 3, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_cuda_graph(monkeypatch, m):
+        """Loading compiles Frost, so a graph captured before any other Frost call
+        replays Frost on refilled inputs."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        e, topk, k, n = 128, 8, 2048, 768
+        set_random_seed(19)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        # A CuTe-DSL batch sizes the modular kernel's workspace outside capture.
+        large = _random_moe_inputs(16, n, k, e, topk)
+&gt;       _apply(kernel, w13_k, w2_k, large[0], large[3], large[4])
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb1430620&gt;
+w13 = tensor([[[ 1.2756e-02, -6.5430e-02,  8.7402e-02,  ..., -2.4170e-02,
+          -7.9102e-02, -6.9824e-02],
+         [ 9....8931e-02,  5.9814e-03,  ...,  4.9805e-02,
+           9.8633e-02,  1.0742e-01]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0981,  0.0801,  0.0082,  ...,  0.0115, -0.0070, -0.0322],
+         [-0.0220, -0.0114, -0.0579,  ...,  0.0...
+         [-0.0200, -0.0603, -0.0874,  ...,  0.0259, -0.0669,  0.0684]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0393, -0.0344,  0.0591,  ...,  0.0369, -0.0042,  0.0155],
+        [-0.0913, -0.0767, -0.0420,  ...,  0.111...],
+        [ 0.0115,  0.0732,  0.0271,  ..., -0.0586,  0.0190,  0.0293]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2357, 0.1954, 0.1385, 0.1185, 0.0998, 0.0821, 0.0686, 0.0615],
+        [0.2423, 0.1773, 0.1181, 0.0987, 0.0...60, 0.1035, 0.0928],
+        [0.1836, 0.1487, 0.1292, 0.1281, 0.1071, 0.1046, 0.0998, 0.0990]],
+       device='cuda:0')
+topk_ids = tensor([[ 43,  33,  38,  22,  42,  58,  87,  66],
+        [ 82,  46, 126,  53,  96,   9,  28,  52],
+        [ 38,  41,... 69,  65,  35,  46,  57],
+        [126,  12,  35,  83, 121,  71,  21,  72]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_cuda_graph[8]" time="0.009"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13dd8b0&gt;, m = 8
+
+    @pytest.mark.parametrize("m", [1, 3, 8])
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_cuda_graph(monkeypatch, m):
+        """Loading compiles Frost, so a graph captured before any other Frost call
+        replays Frost on refilled inputs."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        e, topk, k, n = 128, 8, 2048, 768
+        set_random_seed(19)
+        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+        # A CuTe-DSL batch sizes the modular kernel's workspace outside capture.
+        large = _random_moe_inputs(16, n, k, e, topk)
+&gt;       _apply(kernel, w13_k, w2_k, large[0], large[3], large[4])
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13dee70&gt;
+w13 = tensor([[[ 1.2756e-02, -6.5430e-02,  8.7402e-02,  ..., -2.4170e-02,
+          -7.9102e-02, -6.9824e-02],
+         [ 9....8931e-02,  5.9814e-03,  ...,  4.9805e-02,
+           9.8633e-02,  1.0742e-01]]], device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[ 0.0981,  0.0801,  0.0082,  ...,  0.0115, -0.0070, -0.0322],
+         [-0.0220, -0.0114, -0.0579,  ...,  0.0...
+         [-0.0200, -0.0603, -0.0874,  ...,  0.0259, -0.0669,  0.0684]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[-0.0393, -0.0344,  0.0591,  ...,  0.0369, -0.0042,  0.0155],
+        [-0.0913, -0.0767, -0.0420,  ...,  0.111...],
+        [ 0.0115,  0.0732,  0.0271,  ..., -0.0586,  0.0190,  0.0293]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2357, 0.1954, 0.1385, 0.1185, 0.0998, 0.0821, 0.0686, 0.0615],
+        [0.2423, 0.1773, 0.1181, 0.0987, 0.0...60, 0.1035, 0.0928],
+        [0.1836, 0.1487, 0.1292, 0.1281, 0.1071, 0.1046, 0.0998, 0.0990]],
+       device='cuda:0')
+topk_ids = tensor([[ 43,  33,  38,  22,  42,  58,  87,  66],
+        [ 82,  46, 126,  53,  96,   9,  28,  52],
+        [ 38,  41,... 69,  65,  35,  46,  57],
+        [126,  12,  35,  83, 121,  71,  21,  72]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_unwarmed_capture_runs_cutedsl" time="0.004" /><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_is_deterministic" time="0.007"><failure message="TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x2b2fb13dc470&gt;
+
+    @torch.inference_mode()
+    def test_flashinfer_frost_moe_is_deterministic(monkeypatch):
+        """Frost combines the top-k routes in a fixed order, so repeated runs are
+        bitwise identical."""
+        monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
+        e, topk, k, n = 128, 8, 2048, 768
+        set_random_seed(23)
+        for m in range(1, 9):
+            a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
+            kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
+            outputs = [
+&gt;               _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids).clone()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                for _ in range(5)
+            ]
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:364: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kernel = &lt;vllm.model_executor.layers.fused_moe.modular_kernel.FusedMoEKernel object at 0x2b2fb13987d0&gt;
+w13 = tensor([[[ 0.0679,  0.0938, -0.0223,  ...,  0.1426, -0.0190, -0.0369],
+         [ 0.0522,  0.0056, -0.0275,  ...,  0.0...
+         [ 0.0237,  0.0115, -0.0732,  ...,  0.1040, -0.0021, -0.0923]]],
+       device='cuda:0', dtype=torch.bfloat16)
+w2 = tensor([[[-0.0017,  0.0032, -0.0223,  ..., -0.0938,  0.0513,  0.0508],
+         [-0.0432, -0.0762, -0.0273,  ...,  0.0...
+         [-0.0515, -0.0894,  0.0781,  ..., -0.0064,  0.0024,  0.0339]]],
+       device='cuda:0', dtype=torch.bfloat16)
+a = tensor([[ 0.0420,  0.0356,  0.0864,  ..., -0.0050,  0.0211,  0.0801]],
+       device='cuda:0', dtype=torch.bfloat16)
+topk_weights = tensor([[0.2287, 0.1454, 0.1431, 0.1031, 0.0999, 0.0984, 0.0917, 0.0896]],
+       device='cuda:0')
+topk_ids = tensor([[ 36,  41,  29,  80,  92, 121,  43,  25]], device='cuda:0',
+       dtype=torch.int32)
+kwargs = {}
+
+    def _apply(kernel, w13, w2, a, topk_weights, topk_ids, **kwargs) -&gt; torch.Tensor:
+&gt;       output = kernel.apply(
+            hidden_states=a,
+            w1=w13,
+            w2=w2,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            activation=MoEActivation.SILU,
+            global_num_experts=w13.shape[0],
+            expert_map=None,
+            **kwargs,
+        )
+E       TypeError: FusedMoEKernel.apply() missing 1 required positional argument: 'apply_router_weight_on_input'
+
+tests/kernels/moe/test_flashinfer_frost_moe.py:126: TypeError</failure></testcase><testcase classname="tests.kernels.moe.test_flashinfer_frost_moe" name="test_flashinfer_frost_moe_router_weight_on_input" time="3.261" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_x86_cpu_unquantized_kernel_selection[True-in_dtype0-True]" time="0.808" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_x86_cpu_unquantized_kernel_selection[False-in_dtype1-False]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_x86_cpu_unquantized_kernel_selection[True-in_dtype2-False]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_arm_cpu_unquantized_kernel_selection[linux-in_dtype0-True]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_arm_cpu_unquantized_kernel_selection[linux-in_dtype1-False]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_arm_cpu_unquantized_kernel_selection[darwin-in_dtype2-False]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_cuda-UnquantizedMoeBackend.TRITON]" time="0.518" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_rocm-UnquantizedMoeBackend.TRITON]" time="0.004" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_cpu-UnquantizedMoeBackend.CPU]" time="0.004" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_xpu-UnquantizedMoeBackend.XPU]" time="0.004" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_tpu-UnquantizedMoeBackend.TPU]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_default_backend_by_platform[is_out_of_tree-UnquantizedMoeBackend.OOT]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_rocm_aiter_backend" time="0.001"><skipped type="pytest.skip" message="ROCm-specific backend selection test">/src/tests/kernels/moe/test_unquantized_backend_selection.py:219: ROCm-specific backend selection test</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_rocm_aiter_backend_non_gated_activation_falls_back" time="0.001"><skipped type="pytest.skip" message="ROCm-specific backend selection test">/src/tests/kernels/moe/test_unquantized_backend_selection.py:251: ROCm-specific backend selection test</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_explicit_aiter_backend_non_gated_activation_still_raises" time="0.001"><skipped type="pytest.skip" message="ROCm-specific backend selection test">/src/tests/kernels/moe/test_unquantized_backend_selection.py:296: ROCm-specific backend selection test</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_backend" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_backend" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_for_standard_all2all[mori_high_throughput]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_for_standard_all2all[mori_low_latency]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_for_standard_all2all[mori]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_for_standard_all2all[flashinfer_nvlink_two_sided]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_modular_for_standard_all2all[flashinfer_nvlink_one_sided]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_require_decomposed_backend_rejects_monolithic_kernels[False]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_require_decomposed_backend_rejects_monolithic_kernels[True]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_deepep_ht_falls_back_from_trtllm" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_ag_rs_uses_monolithic[auto-1]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_ag_rs_uses_monolithic[auto-7]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_ag_rs_uses_monolithic[flashinfer_trtllm-1]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_trtllm_ag_rs_uses_monolithic[flashinfer_trtllm-7]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_cuda_flashinfer_cutlass_backend" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_lora_backend_prefers_triton" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_lora_explicit_non_triton_backend" time="0.005" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_xpu_lora_backend[auto-False-UnquantizedMoeBackend.XPU]" time="0.001"><skipped type="pytest.skip" message="XPU only.">/src/tests/kernels/moe/test_unquantized_backend_selection.py:625: XPU only.</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_xpu_lora_backend[triton-False-UnquantizedMoeBackend.TRITON]" time="0.001"><skipped type="pytest.skip" message="XPU only.">/src/tests/kernels/moe/test_unquantized_backend_selection.py:625: XPU only.</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_xpu_lora_backend[auto-True-UnquantizedMoeBackend.TRITON]" time="0.001"><skipped type="pytest.skip" message="XPU only.">/src/tests/kernels/moe/test_unquantized_backend_selection.py:625: XPU only.</skipped></testcase><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_lora_rejects_non_standard_activation_layout[deepep_low_latency-auto-batched_experts]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_lora_rejects_non_standard_activation_layout[nixl_ep-auto-batched_experts]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_lora_rejects_non_standard_activation_layout[deepep_v2-auto-padded_standard]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_lora_rejects_non_standard_activation_layout[allgather_reducescatter-batched_triton-batched_experts]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_batched_experts_do_not_support_lora" time="0.001" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_explicit_triton_backend[False]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_explicit_triton_backend[True]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_quantization_only_backend_falls_back_to_auto[humming]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_quantization_only_backend_falls_back_to_auto[marlin]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_quantization_only_backend_falls_back_to_auto[rdna3]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_quantization_only_backend_falls_back_to_auto[rdna3_int4_int8]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[auto-in_dtype0-False-UnquantizedMoeBackend.FLASHINFER_CUTEDSL-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[auto-in_dtype1-False-UnquantizedMoeBackend.FLASHINFER_CUTEDSL-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[auto-in_dtype2-False-UnquantizedMoeBackend.TRITON-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[auto-in_dtype3-True-UnquantizedMoeBackend.TRITON-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[flashinfer_cutedsl-in_dtype4-False-UnquantizedMoeBackend.FLASHINFER_CUTEDSL-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[flashinfer_cutedsl-in_dtype5-False-None-torch.float32]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_cutedsl_sm90_backend[flashinfer_cutedsl-in_dtype6-True-None-expert biases]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_cutedsl_sm90_backend_parallel_fallback[auto-True-True-linear-UnquantizedMoeBackend.FLASHINFER_CUTEDSL]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_cutedsl_sm90_backend_parallel_fallback[auto-True-False-round_robin-UnquantizedMoeBackend.FLASHINFER_CUTEDSL]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_cutedsl_sm90_backend_parallel_fallback[auto-True-True-round_robin-UnquantizedMoeBackend.TRITON]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_cutedsl_sm90_backend_parallel_fallback[auto-False-False-linear-UnquantizedMoeBackend.TRITON]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_cutedsl_sm90_backend_parallel_fallback[flashinfer_cutedsl-True-True-round_robin-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[flashinfer_frost-in_dtype0-1024-1-True-UnquantizedMoeBackend.FLASHINFER_FROST-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[auto-in_dtype1-1024-1-True-UnquantizedMoeBackend.FLASHINFER_CUTEDSL-None]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[flashinfer_frost-in_dtype2-1024-1-True-None-torch.float16]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[flashinfer_frost-in_dtype3-96-1-True-None-divisible by 128]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[flashinfer_frost-in_dtype4-1024-2-True-None-parallel config]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_select_flashinfer_frost_backend[flashinfer_frost-in_dtype5-1024-1-False-None-current device]" time="0.003" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[64-1024-None-1]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[128-768-None-2]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[256-512-None-4]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[8-1024-None-0]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[256-2048-None-0]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[8-14336-None-0]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[64-1024-8-8]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[64-1024-12-8]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[8-14336-2-2]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[64-1024-0-0]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_max_tokens[64-1024--1-0]" time="0.002" /><testcase classname="tests.kernels.moe.test_unquantized_backend_selection" name="test_flashinfer_frost_shares_cutedsl_weight_layout" time="0.003" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-16-128-512-8-2]" time="3.101" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-3-96-2048-16-8]" time="1.777" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-64-96-2048-16-8]" time="0.018" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-16-1792-4096-8-2]" time="0.062" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-clamp-16-128-512-8-2]" time="0.864" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-clamp-3-96-2048-16-8]" time="0.891" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-clamp-64-96-2048-16-8]" time="0.012" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[silu-clamp-16-1792-4096-8-2]" time="0.009" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[gelu_tanh-16-128-512-8-2]" time="0.894" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[gelu_tanh-3-96-2048-16-8]" time="0.914" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[gelu_tanh-64-96-2048-16-8]" time="0.013" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[gelu_tanh-16-1792-4096-8-2]" time="0.010" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[relu2_no_mul-16-128-512-8-2]" time="0.903" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[relu2_no_mul-3-96-2048-16-8]" time="0.889" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[relu2_no_mul-64-96-2048-16-8]" time="0.012" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[relu2_no_mul-16-1792-4096-8-2]" time="0.013" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[situ-16-128-512-8-2]" time="0.992" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[situ-3-96-2048-16-8]" time="1.177" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[situ-64-96-2048-16-8]" time="0.012" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[situ-16-1792-4096-8-2]" time="0.009" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai-16-128-512-8-2]" time="0.906" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai-3-96-2048-16-8]" time="0.938" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai-64-96-2048-16-8]" time="0.012" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai-16-1792-4096-8-2]" time="0.010" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai_uninterleave-16-128-512-8-2]" time="0.899" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai_uninterleave-3-96-2048-16-8]" time="0.909" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai_uninterleave-64-96-2048-16-8]" time="0.017" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe[swigluoai_uninterleave-16-1792-4096-8-2]" time="0.033" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe_expert_parallel[dtype0]" time="0.017" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe_expert_parallel[dtype1]" time="1.979" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe_padded_intermediate" time="0.010" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe_router_weight_on_input" time="1.819" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_moe_is_deterministic" time="1.931" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_requires_linear_expert_placement[linear]" time="0.004" /><testcase classname="tests.kernels.moe.test_flashinfer_cutedsl_sm90_moe" name="test_flashinfer_cutedsl_sm90_requires_linear_expert_placement[round_robin]" time="0.003" /></testsuite></testsuites>

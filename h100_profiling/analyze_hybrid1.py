@@ -21,23 +21,30 @@ from .analyze import table
 from .analyze_feas1 import ARMS, complete, parity, reduce, tests
 
 BACKEND_TESTS = "test_flashinfer_frost_moe"
+# The job's own test run, then any rerun (the `gpu_tests` plan); a rerun's modules
+# replace the earlier counts.
+TEST_RUNS = ("vllm-tests", "gpu-tests")
 
 
-def backend_cases(root):
-    """(ran, skipped) test cases of the backend's own module."""
-    junit = root / "vllm-tests" / "junit.xml"
-    if not junit.exists():
-        return 0, []
-    ran, skipped = 0, []
-    for case in ET.parse(junit).getroot().iter("testcase"):
-        name = f"{case.get('classname', '')}.{case.get('name', '')}"
-        if BACKEND_TESTS not in name:
+def module_counts(root):
+    """Per test module: passed, failed and skipped cases, from the latest run with it."""
+    latest = {}
+    for sub in TEST_RUNS:
+        junit = root / sub / "junit.xml"
+        if not junit.exists():
             continue
-        if case.find("skipped") is not None:
-            skipped.append(name)
-        else:
-            ran += 1
-    return ran, skipped
+        counts = {}
+        for case in ET.parse(junit).getroot().iter("testcase"):
+            module = case.get("classname", "").rsplit(".", 1)[-1] or case.get("name", "")
+            c = counts.setdefault(module, dict(run=sub, passed=0, failed=0, skipped=0))
+            if case.find("failure") is not None or case.find("error") is not None:
+                c["failed"] += 1
+            elif case.find("skipped") is not None:
+                c["skipped"] += 1
+            else:
+                c["passed"] += 1
+        latest.update(counts)
+    return latest
 
 
 def pinned(root):
@@ -58,20 +65,22 @@ def pinned(root):
 def main():
     root = Path(sys.argv[1])
     r = reduce(root)
-    t = r["tests"] = tests(root, "vllm-tests")
-    ran, skipped = backend_cases(root)
-    if t:
-        t.update(backend_ran=ran, backend_skipped=skipped)
+    r["test_runs"] = {sub: tests(root, sub) for sub in TEST_RUNS if (root / sub).exists()}
+    modules = r["tests"] = module_counts(root)
+    backend = modules.get(BACKEND_TESTS, dict(passed=0, skipped=0))
     r["pinned"] = pinned(root)
     r["verdict"] = dict(
-        tests_pass=bool(t) and ran > 0 and not (t["failures"] or t["errors"] or skipped),
+        tests_pass=backend["passed"] > 0 and not backend["skipped"]
+        and not any(m["failed"] for m in modules.values()),
         same_tactic_parity=bool(r["pinned"]) and all(p["within"] for p in r["pinned"]),
     )
     (root / "summary.json").write_text(json.dumps(r, indent=1, default=str))
     print("# flashinfer_frost backend: vLLM tests and same-tactic parity (one H100)\n")
     print(table([dict(criterion=k, result=v) for k, v in r["verdict"].items()], ["criterion", "result"]))
-    print("\n## vLLM tests (backend, backend selection, CuTeDSL SM90 experts)\n")
-    print(json.dumps(t))
+    print("\n## vLLM tests (latest run per module)\n")
+    print(table([dict(module=k, **v) for k, v in sorted(modules.items())],
+                ["module", "run", "passed", "failed", "skipped"]))
+    print("\nEvery run:", json.dumps(r["test_runs"]))
     if r["errors"]:
         print("\n## Errors\n")
         print(table(r["errors"], ["shape", "tokens", "arm", "error"]))
