@@ -18,3 +18,53 @@ jobs:
       - run: python -m ruff check src tests scripts
       - run: python -m pytest -q
       - run: python -m phasemoe.benchmark --tokens 1 8 --warmup 1 --repetitions 3 --output runs/ci-smoke.json
+      - name: Lint historical approach 1
+        working-directory: approach_1_individual_kernel_fusion
+        run: python -m ruff check src tests verify_snapshot.py
+      - name: Verify historical approach 1 provenance
+        run: python approach_1_individual_kernel_fusion/verify_snapshot.py
+      - name: Test historical approach 1 separately
+        run: bash approach_1_individual_kernel_fusion/run.sh test
+      - name: Smoke-test historical approach 1 on CPU
+        run: bash approach_1_individual_kernel_fusion/run.sh cpu-smoke
+      - name: Lint independent investigation scripts
+        run: python -m ruff check investigation
+      - name: Test independent investigation infrastructure on CPU
+        run: python -m pytest -q -c investigation/pyproject.toml investigation/tests
+      - name: Lint occupancy-specialized down experiment
+        run: python -m ruff check occupancy_specialized_down
+      - name: Test down-projection experiment infrastructure on CPU
+        run: python -m pytest -q -c occupancy_specialized_down/pyproject.toml occupancy_specialized_down/tests
+      - name: Check mixed-batch routes, packing and assignment-order reference
+        run: |
+          python -m ruff check mixed_batch_bucketing
+          python -m pytest -q -c mixed_batch_bucketing/pyproject.toml mixed_batch_bucketing/tests
+      - name: Check token-count dispatch and benchmark sources
+        run: |
+          python -m unittest adaptive_execution.test_policy
+          python -m ruff check adaptive_execution block_study direct_indexed metadata_fusion production_baseline
+      - name: Check matched occupancy-cliff workloads
+        run: |
+          python -m ruff check occupancy_cliff
+          python -m pytest -q occupancy_cliff/test_routes.py
+      - name: Check router-generated expert schedule contracts
+        run: |
+          python router_generated_schedule/schedule_oracle.py
+          python -m pytest -q router_generated_schedule/test_analysis.py
+          python -m ruff check router_generated_schedule
+      - name: Check paired retest controls and summaries
+        run: |
+          python -m ruff check retest_vllm
+          python -m pytest -q retest_vllm
+      - name: Check PhaseMoE production integration analysis
+        run: |
+          python -m ruff check vllm_main_integration
+          python -m pytest -q vllm_main_integration/results/test_reduce.py
+      - name: Check datacenter experiment policies and analysis on CPU
+        run: |
+          python -m ruff check cross_hardware_validation
+          python -m pytest -q cross_hardware_validation
+      - name: Check Qwen routing, replay, serving and budget policies on CPU
+        run: |
+          python -m ruff check qwen35_validation
+          python -m pytest -q qwen35_validation

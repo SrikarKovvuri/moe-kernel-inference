@@ -1,9 +1,87 @@
-# PhaseMoE midpoint checkpoint
+# PhaseMoE: midpoint baseline and experiments
 
-This checkpoint establishes and characterizes an OLMoE-shaped MoE baseline.
+The root project preserves the conservative midpoint checkpoint, which establishes
+and characterizes an OLMoE-shaped MoE baseline.
 The team's second-half research is to independently design, implement and evaluate
 GPU execution strategies for uneven expert workloads. No proposed optimization or
-optimization speedup is part of this checkpoint.
+optimization speedup is part of that baseline checkpoint.
+
+The original brute-force fusion experiment is separately available in
+[approach_1_individual_kernel_fusion](approach_1_individual_kernel_fusion/README.md),
+with its original source, tests, raw measurements, and an isolated runner. It is a
+historical attempt with negative results, not a finished research contribution.
+The commands below run the root baseline; approach-specific commands are in that
+folder's README. Neither package imports the other.
+
+The separate [implementation and performance investigation](investigation/README.md)
+audits that attempt with independent correctness checks, controlled experiments,
+and profiling. It preserves the original kernels and labels diagnostic code separately.
+
+The [occupancy-specialized down-projection experiment](occupancy_specialized_down/README.md)
+tests M=1..64 tokens per expert against tuned grouped baselines on the local RTX 4060.
+No tested specialization passed the three-trial repeatability threshold; its
+[report](occupancy_specialized_down/reports/report.md) includes the complete table,
+plot, raw measurements and reproduction commands. It is isolated from the midpoint.
+
+The [mixed-batch bucketing report](mixed_batch_bucketing/results/report.md) compares
+one grouped down GEMM with precomputed exact-count buckets on two synthetic mixes
+and six first-layer prefill routes. One launch finished sooner in every mixed
+trial, including when each bucket used its own tuned tile.
+
+The [complete expert-block study](block_study/REPORT.md) measures routing preparation,
+direct assignment indexing, and token-count dispatch on the local RTX 4060 Laptop.
+Each approach has its own implementation, frozen configurations and measurements:
+
+- [Fused metadata preparation](metadata_fusion/README.md)
+- [Direct-indexed expert execution](direct_indexed/README.md)
+- [Token-count dispatch](adaptive_execution/README.md)
+
+The study also includes [controlled grouped-GEMM scaling](block_study/SCALING.md),
+a [matched and tuned vLLM comparison](production_baseline/README.md), and
+[commands for reproducing the measurements](block_study/REPRODUCE.md).
+
+The [16-to-17 assignment cliff study](occupancy_cliff/README.md) tests how much
+of a row-tile boundary survives production tuning. On the RTX 4060 Laptop,
+the best full-block configuration selected for each shape from 57 candidates
+took 41–43% longer across five trials for 6.25% more useful work. A separate
+control holds the batch at 512 assignments and varies the number of experts
+that cross the boundary.
+
+The [router-generated schedule experiment](router_generated_schedule/README.md)
+compares the complete routed layer against vLLM. On remixed decode requests
+its tuned packed candidate measured 1.052× by graph events and 1.043× by
+synchronized graph wall time. The [matched vLLM retests](retest_vllm/README.md)
+add the missing standalone schedule builder and evaluate six expert-execution
+ideas. On the original high-overlap T8 decode batches, specializing the
+builder saved 47.1 µs and placing that same builder inside the router saved
+a further 6.7 µs per layer. On the remixed batches the respective savings
+were 38.0 and 0.2 µs. [Builder measurements](retest_vllm/baseline/README.md).
+
+The [Phase 1 vLLM integration study](vllm_main_integration/README.md) replays trained
+OLMoE layers 0, 8 and 15 on a pinned vLLM main build. It separates the effect of
+grouping two tokens from faster metadata construction and router fusion, tests a
+guarded 62-line production patch, and measures a competing upstream CUDA change.
+The [reproduction guide](vllm_main_integration/REPRODUCE.md) includes the local
+benchmarks and the planned Columbia GPU and full-model serving runs.
+
+The [Phase 1.5 implicit grouping study](implicit_grouping/README.md) tests whether
+expert kernels can find shared rows directly from top-8 IDs. On 60 trained
+two-token OLMoE cases the owner averaged 1.079× over tuned vLLM and 1.078× on
+repeat. The existing standalone builder performed similarly. The study also
+tests synthetic 128- and 256-expert shapes and a small native dispatch change
+that regressed on disjoint routes.
+
+[Phase 2](cross_hardware_validation/) compares the same workloads on L40S
+and H100, including complete OLMoE serving. The strongest grouping gains were
+on synthetic 256-expert batches. The verified L40S serving gain was 0.29%
+at concurrency two.
+
+[Phase 3](qwen35_validation/) tests the original BF16 Qwen3.5-35B-A3B
+checkpoint on H100. At eight decode rows, implicit grouping sped up the
+complete MoE block by 8.84% and 9.63% over unchanged Triton on two GPUs.
+Its advantage over a separate schedule builder was 0.43% and 0.60%.
+Automatic vLLM already grouped experts with FlashInfer. Full-model
+generation differed across backends, limiting the production claim.
 
 ## What is implemented
 
@@ -18,7 +96,8 @@ All active experts use the same grouped projection path. The retained baseline
 is extracted from the existing grouped implementation, not a new optimization.
 Its gate/up stage computes both projections and SiLU multiplication in one launch;
 its down projection materializes every routed row before output reduction.
-There is no selectable strategy, threshold policy, alternative dispatcher or tuning tool.
+The root baseline has no selectable strategy, threshold policy, alternative
+dispatcher or tuning tool.
 See [baseline design](docs/baseline-design.md) for the exact scope and limitations.
 
 The PyTorch reference loops over experts; it is **not** a grouped-GEMM implementation.

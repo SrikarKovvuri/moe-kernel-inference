@@ -1,0 +1,128 @@
+{
+  "kind": "local_backend_probe",
+  "status": "complete",
+  "started_at_utc": "2026-12-11T20:08:32.980591+00:00",
+  "argv": [
+    "occupancy_specialized_down/probe_backends.py",
+    "--output",
+    "occupancy_specialized_down/environment/backends.json"
+  ],
+  "arguments": {},
+  "git_head": {
+    "returncode": 0,
+    "stdout": "e25128bb9c7c303957203254af6ad551b512eb02",
+    "stderr": ""
+  },
+  "git_status": {
+    "returncode": 0,
+    "stdout": "?? occupancy_specialized_down/",
+    "stderr": ""
+  },
+  "source_sha256_lf": {
+    "approach_1_individual_kernel_fusion/src/phasemoe/__init__.py": "304a62df8a158c4c90157804982b5335942a256226c3da0d299bb3cf8fbb826d",
+    "approach_1_individual_kernel_fusion/src/phasemoe/benchmark.py": "8916f1596ede11ecb28ce814a624731505cf2a31c1accb5f895cba7e2e0a6cde",
+    "approach_1_individual_kernel_fusion/src/phasemoe/config.py": "106fc75218c9f5098582ef6230e30892053d4e85ff01a70166c80fbc76dfdb45",
+    "approach_1_individual_kernel_fusion/src/phasemoe/reference.py": "c9c046404b521619692f645a705afa21d64ec00a5f2603b1eddf38aa1e5cc651",
+    "approach_1_individual_kernel_fusion/src/phasemoe/routing.py": "4616689aa14a2733605c267418a3bfbe1efa0f313e466d992eb3c76ecba5237e",
+    "approach_1_individual_kernel_fusion/src/phasemoe/triton_backend.py": "7591c64a80893c9d06fcedf8bb7132e6fada1e3d5b585934e1b3d068b2fbeff9",
+    "investigation/analytical.py": "e24669c1d7a114d787fc957c39683921da911eaae6d51c1fbba2bd6cedbae96e",
+    "investigation/benchmarks.py": "ac5c5a792dc504b9a803ba2c59c5d67c7fbaf30f3d05bec0cdbb006311dd9dfa",
+    "investigation/bootstrap.py": "0196d2d911e6c676af7f44b2093fbf6496ad4c3fe177180cc93e5dde695e101c",
+    "investigation/calibrate.py": "25a49810433288864c923b577e685d8325ec1d9ef8034c684ea61ad8a0d4976e",
+    "investigation/cold_start.py": "8f212e83f7056930f8fa2caa4d43d62f8f8a65edbc85eca2cd5e042443fdb2be",
+    "investigation/common.py": "54dfc4b6f33ff0b5c5d6f5c3f84d4078fafed80d7e05f82b197185a0172398cd",
+    "investigation/correctness.py": "b3d8a1f82deca85cbceff2dbb6422ad2031de39382f44d5d9d00fd01fcf4908c",
+    "investigation/diagnostic_kernels.py": "f10151fb601a1cdfaa96778b08bf677cec0fb630da0383427ed29f0901f89b4c",
+    "investigation/environment/collect.py": "c10d77ce2f2bb0776d4d632cdcd60ba19ad1f32f587cd4c2ea66a6468a0517ce",
+    "investigation/gpu_profile.py": "772f7a9c0426379525e8365fbd9d349fbdfd4895a3dc19c0bd4a4a7f00337db2",
+    "investigation/graph_controls.py": "db7fcc7d6a693b72cd9fd03ed39c90a4ecece2a8e9150af6a9b0579cf7a5db91",
+    "investigation/numerical_diagnostic.py": "c754b2651aed96bb7043c8821c4da05db70636eb9bcc7f3b1ecd99ba5f660e39",
+    "investigation/report_facts.py": "2ca1854cc56486f8c94770d219d267b4cb8e63603666c59a285c825265c60023",
+    "investigation/reproduce.py": "67ac1e46ef4a7495aeecead51e8dc9444444f79a4781e1290f540a47d21c9135",
+    "investigation/resource_limits.py": "0cd6545b898c7e131f728317e5d5347311f3b3e82bc559ba87c0333721ad755b",
+    "investigation/run_remaining.py": "8d75cd95e8e6bb39bb0faf349a79f8732f4d98034070ff5786c52771c5c84edc",
+    "investigation/summarize.py": "d23f8c7bb73140ede5c26b7d111846467ef625193cc05c7a3fb4f61668b739ab",
+    "investigation/tests/test_diagnostics.py": "5f8ff34e7e3c2a425185125ed517ec262734078873eced95a193a4ee2a8b5992",
+    "investigation/verify_evidence.py": "05a62759e1d5e3c1892c7045e1e7621195ff96cc5c937525804f41f78cf475d2",
+    "investigation/workloads.py": "70c964ba9bc86c74f1947f44ad4adf9a893b4c023a7a89ab8fdded2fe05925a2",
+    "occupancy_specialized_down/context.py": "0c30a77528570603180e38508f069232793f3dc3b30398c2cb28f7061af8ae83",
+    "occupancy_specialized_down/probe_backends.py": "7e2b2640a4f223003d1d98ec8a38d350bbb737f27bc7c5e434d4582413ef4d48"
+  },
+  "environment_file": "occupancy_specialized_down/environment/local.json",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.9.0+cu128",
+  "cuda_runtime": "12.8",
+  "gpu_before": {
+    "utc": "2026-12-11T20:08:33.813998+00:00",
+    "query": "name,pstate,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,utilization.gpu,utilization.memory",
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, P3, 40.60, 9.36, [N/A], 1890, 7001, 0, 0",
+    "stderr": ""
+  },
+  "rows": [
+    {
+      "probe": "3d_batched",
+      "supported": true,
+      "shape": [
+        8,
+        2,
+        2048
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "probe": "2d_packed",
+      "supported": true,
+      "shape": [
+        16,
+        2048
+      ],
+      "dtype": "torch.bfloat16"
+    },
+    {
+      "probe": "preallocated",
+      "supported": false,
+      "error": "TypeError: _grouped_mm() got an unexpected keyword argument 'out'"
+    }
+  ],
+  "packages": {
+    "grouped_gemm": false,
+    "megablocks": false,
+    "flashinfer": false,
+    "cutlass": false,
+    "transformer_engine": false
+  },
+  "grouped_mm_overloads": [
+    "default"
+  ],
+  "bmm": {
+    "available": true,
+    "preallocated_output": true,
+    "check": {
+      "passed": true,
+      "finite": true,
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "atol": 0.005,
+      "rtol": 0.005,
+      "relative_l2_limit": 0.01,
+      "max_abs": 0.009951591491699219,
+      "mean_abs": 0.0011292414463923706,
+      "rmse": 0.001659141244581585,
+      "relative_l2": 0.0016503755767232444,
+      "cosine_similarity": 0.9999986381407749,
+      "max_relative_denominator_floor_1e-4": 0.00804289544235925,
+      "fraction_outside_element_tolerance": 0.0
+    },
+    "scope": "mature strided batched GEMM for equal-size groups, not jagged grouped GEMM",
+    "bf16_reduced_precision_reduction": false
+  },
+  "ended_at_utc": "2026-12-11T20:08:34.915894+00:00",
+  "gpu_after": {
+    "utc": "2026-12-11T20:08:34.915920+00:00",
+    "query": "name,pstate,temperature.gpu,power.draw,power.limit,clocks.sm,clocks.mem,utilization.gpu,utilization.memory",
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, P3, 40.80, 9.61, [N/A], 1890, 7001, 1, 0",
+    "stderr": ""
+  }
+}
