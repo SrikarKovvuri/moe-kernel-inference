@@ -1,6 +1,8 @@
 """Modal launcher for the FlashInfer Frost vLLM backend (vllm-flashinfer-frost.patch).
 
-The patch is applied over the pinned vLLM wheel (it is Python-only) and over a
+The backend runs small batches on Frost and the rest on vLLM's SM90 CuTeDSL experts,
+sharing their weights, so its image also carries flashinfer-frost-gated-weight-group.patch.
+The vLLM patch is applied over the pinned vLLM wheel (it is Python-only) and over a
 sparse checkout of vLLM's tests at the same commit. From the repository root:
 
 modal run -m frost_integration.modal_app --plan cpu   # oracle and cutoff tests, no GPU
@@ -31,6 +33,9 @@ SITE = (
     "python -c \"import importlib.util, pathlib; "
     "print(pathlib.Path(importlib.util.find_spec('vllm').origin).parents[1])\""
 )
+FI_TAG = "f0f9df2bc4f0f8115cc128a6ea15891b2cd152bd"  # v0.7.6.post1, the wheel in base
+FI_PATCH = "/patch/flashinfer-frost-gated-weight-group.patch"
+FI_SITE = SITE.replace("'vllm'", "'flashinfer'")
 
 image = (
     base.uv_pip_install("pytest", "tblib", "pytest-asyncio")
@@ -42,17 +47,16 @@ image = (
         " && git checkout -q FETCH_HEAD"
     )
     .add_local_file("frost_integration/vllm-flashinfer-frost.patch", PATCH, copy=True)
+    .add_local_file(f"frost_integration/{FI_PATCH.rpartition('/')[2]}", FI_PATCH, copy=True)
     .run_commands(
-        # The wheel was built from PIN, so its sources take the patch as is.
+        # The wheels were built from PIN and FI_TAG, so their sources take the patches as is.
         f"cd $({SITE}) && git apply --include='vllm/*' {PATCH}",
         f"cd /src && git apply --include='tests/*' {PATCH}",
+        f"cd $({FI_SITE}) && git apply --include='flashinfer/*' {FI_PATCH}",
     )
     .add_local_python_source("frost_integration", "h100_profiling")
 )
 
-FI_TAG = "f0f9df2bc4f0f8115cc128a6ea15891b2cd152bd"  # v0.7.6.post1, the wheel in base
-FI_PATCH = "/patch/flashinfer-frost-gated-weight-group.patch"
-FI_SITE = SITE.replace("'vllm'", "'flashinfer'")
 FI_TESTS = "tests/moe/test_frost_low_latency_gated_weight_group.py"
 BF16_TESTS = "tests/moe/test_frost_low_latency_bf16.py"
 FI_REGRESSION = [
