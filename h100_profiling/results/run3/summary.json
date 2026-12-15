@@ -1,0 +1,4388 @@
+{
+ "absolute": [
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "frost": 43.84,
+   "cutlass": 54.93,
+   "cutedsl": 49.6,
+   "triton_shipped": 49.49
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "frost": 73.39,
+   "cutlass": 84.5,
+   "cutedsl": 79.97,
+   "triton_shipped": 80.64
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "frost": 105.63,
+   "cutlass": 114.48,
+   "cutedsl": 106.94,
+   "triton_shipped": 114.06
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "frost": 131.36,
+   "cutlass": 137.84,
+   "cutedsl": 136.69,
+   "triton_shipped": 142.69
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "frost": 162.13,
+   "cutlass": 145.52,
+   "cutedsl": 147.3,
+   "triton_shipped": 149.78
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "frost": 190.14,
+   "cutlass": 156.46,
+   "cutedsl": 159.3,
+   "triton_shipped": 161.55
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "frost": 247.36,
+   "cutlass": 195.18,
+   "cutedsl": 199.5,
+   "triton_shipped": 199.2
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "cutlass": 248.72,
+   "cutedsl": 253.23,
+   "triton_shipped": 250.98
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "cutlass": 279.49,
+   "cutedsl": 286.66,
+   "triton_shipped": 284.22
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "cutlass": 285.14,
+   "cutedsl": 292.64,
+   "triton_shipped": 294.26
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "cutlass": 296.48,
+   "cutedsl": 295.65,
+   "triton_shipped": 294.58
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "cutlass": 312.99,
+   "cutedsl": 301.41,
+   "triton_shipped": 305.68
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "cutlass": 403.3,
+   "cutedsl": 359.01,
+   "triton_shipped": 397.1
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "cutlass": 971.15,
+   "cutedsl": 807.3,
+   "triton_shipped": 1079.44
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "cutlass": 1866.5,
+   "cutedsl": 1444.43,
+   "triton_shipped": 2065.17
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "frost": 35.62,
+   "cutlass": 48.78,
+   "cutedsl": 42.13,
+   "triton_shipped": 42.38
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "frost": 59.42,
+   "cutlass": 74.91,
+   "cutedsl": 67.12,
+   "triton_shipped": 67.65
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "frost": 81.52,
+   "cutlass": 92.8,
+   "cutedsl": 87.12,
+   "triton_shipped": 90.94
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "frost": 108.86,
+   "cutlass": 117.65,
+   "cutedsl": 113.31,
+   "triton_shipped": 115.5
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "frost": 126.27,
+   "cutlass": 135.62,
+   "cutedsl": 134.51,
+   "triton_shipped": 134.11
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "frost": 154.03,
+   "cutlass": 150.18,
+   "cutedsl": 151.06,
+   "triton_shipped": 148.48
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "frost": 196.08,
+   "cutlass": 181.63,
+   "cutedsl": 184.98,
+   "triton_shipped": 177.34
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "cutlass": 264.19,
+   "cutedsl": 270.24,
+   "triton_shipped": 261.23
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "cutlass": 374.61,
+   "cutedsl": 384.51,
+   "triton_shipped": 366.02
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "cutlass": 409.57,
+   "cutedsl": 421.23,
+   "triton_shipped": 407.44
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "cutlass": 421.74,
+   "cutedsl": 431.62,
+   "triton_shipped": 423.9
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "cutlass": 437.62,
+   "cutedsl": 438.21,
+   "triton_shipped": 435.65
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "cutlass": 515.94,
+   "cutedsl": 474.66,
+   "triton_shipped": 494.72
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "cutlass": 886.13,
+   "cutedsl": 750.06,
+   "triton_shipped": 923.74
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "cutlass": 1600.11,
+   "cutedsl": 1295.34,
+   "triton_shipped": 1687.65
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "frost": 28.0,
+   "cutlass": 49.76,
+   "cutedsl": 33.28,
+   "triton_shipped": 34.24
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "frost": 43.01,
+   "cutlass": 60.3,
+   "cutedsl": 49.7,
+   "triton_shipped": 48.98
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "frost": 57.65,
+   "cutlass": 75.36,
+   "cutedsl": 66.22,
+   "triton_shipped": 64.58
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "frost": 72.99,
+   "cutlass": 89.58,
+   "cutedsl": 83.17,
+   "triton_shipped": 83.3
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "frost": 87.33,
+   "cutlass": 110.45,
+   "cutedsl": 99.63,
+   "triton_shipped": 94.26
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "frost": 98.99,
+   "cutlass": 117.15,
+   "cutedsl": 112.9,
+   "triton_shipped": 104.94
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "frost": 132.58,
+   "cutlass": 147.09,
+   "cutedsl": 148.43,
+   "triton_shipped": 144.77
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "cutlass": 239.41,
+   "cutedsl": 240.98,
+   "triton_shipped": 230.66
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "cutlass": 357.09,
+   "cutedsl": 365.17,
+   "triton_shipped": 346.93
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "cutlass": 477.78,
+   "cutedsl": 489.62,
+   "triton_shipped": 474.34
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "cutlass": 544.14,
+   "cutedsl": 555.22,
+   "triton_shipped": 539.95
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "cutlass": 564.1,
+   "cutedsl": 573.63,
+   "triton_shipped": 560.38
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "cutlass": 633.46,
+   "cutedsl": 600.85,
+   "triton_shipped": 600.72
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "cutlass": 888.86,
+   "cutedsl": 777.31,
+   "triton_shipped": 843.79
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "cutlass": 1353.78,
+   "cutedsl": 1123.65,
+   "triton_shipped": 1297.89
+  }
+ ],
+ "pairs": [
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "pair": "frost/cutlass",
+   "event": 1.2548,
+   "wall": 1.2047,
+   "min_event": 1.2506,
+   "min_wall": 1.194,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "pair": "frost/cutedsl",
+   "event": 1.1369,
+   "wall": 1.1037,
+   "min_event": 1.1134,
+   "min_wall": 1.0908,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9018,
+   "wall": 0.9208,
+   "min_event": 0.8873,
+   "min_wall": 0.91,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.901,
+   "wall": 0.9172,
+   "min_event": 0.8868,
+   "min_wall": 0.9068,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "pair": "frost/cutlass",
+   "event": 1.1438,
+   "wall": 1.1271,
+   "min_event": 1.104,
+   "min_wall": 1.0886,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "pair": "frost/cutedsl",
+   "event": 1.0843,
+   "wall": 1.0728,
+   "min_event": 1.0402,
+   "min_wall": 1.0322,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9428,
+   "wall": 0.9518,
+   "min_event": 0.9414,
+   "min_wall": 0.9482,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9544,
+   "wall": 0.9572,
+   "min_event": 0.9344,
+   "min_wall": 0.9392,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "pair": "frost/cutlass",
+   "event": 1.0914,
+   "wall": 1.0814,
+   "min_event": 1.0546,
+   "min_wall": 1.0568,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "pair": "frost/cutedsl",
+   "event": 1.0195,
+   "wall": 1.0164,
+   "min_event": 0.9565,
+   "min_wall": 0.9619,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9342,
+   "wall": 0.9399,
+   "min_event": 0.9069,
+   "min_wall": 0.9102,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9964,
+   "wall": 0.9949,
+   "min_event": 0.9618,
+   "min_wall": 0.9605,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "pair": "frost/cutlass",
+   "event": 1.0512,
+   "wall": 1.0464,
+   "min_event": 1.0107,
+   "min_wall": 1.0099,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "pair": "frost/cutedsl",
+   "event": 1.0406,
+   "wall": 1.036,
+   "min_event": 1.0075,
+   "min_wall": 1.0061,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9935,
+   "wall": 0.996,
+   "min_event": 0.9797,
+   "min_wall": 0.9814,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0346,
+   "wall": 1.0309,
+   "min_event": 1.0266,
+   "min_wall": 1.0253,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "pair": "frost/cutlass",
+   "event": 0.8983,
+   "wall": 0.9041,
+   "min_event": 0.8567,
+   "min_wall": 0.8678,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "pair": "frost/cutedsl",
+   "event": 0.9103,
+   "wall": 0.918,
+   "min_event": 0.8661,
+   "min_wall": 0.8756,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0128,
+   "wall": 1.0133,
+   "min_event": 1.011,
+   "min_wall": 1.0086,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0298,
+   "wall": 1.0267,
+   "min_event": 1.0242,
+   "min_wall": 1.022,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "pair": "frost/cutlass",
+   "event": 0.8169,
+   "wall": 0.829,
+   "min_event": 0.8041,
+   "min_wall": 0.8174,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "pair": "frost/cutedsl",
+   "event": 0.8304,
+   "wall": 0.8411,
+   "min_event": 0.8186,
+   "min_wall": 0.8301,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0164,
+   "wall": 1.0146,
+   "min_event": 0.9689,
+   "min_wall": 0.9704,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0243,
+   "wall": 1.0196,
+   "min_event": 0.9683,
+   "min_wall": 0.9697,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "pair": "frost/cutlass",
+   "event": 0.7891,
+   "wall": 0.8005,
+   "min_event": 0.7816,
+   "min_wall": 0.7923,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "pair": "frost/cutedsl",
+   "event": 0.8072,
+   "wall": 0.8158,
+   "min_event": 0.7964,
+   "min_wall": 0.8059,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0208,
+   "wall": 1.0185,
+   "min_event": 1.0185,
+   "min_wall": 1.0172,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0083,
+   "wall": 1.0083,
+   "min_event": 1.0071,
+   "min_wall": 1.0062,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0181,
+   "wall": 1.0176,
+   "min_event": 1.005,
+   "min_wall": 1.0047,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0091,
+   "wall": 1.0077,
+   "min_event": 0.9912,
+   "min_wall": 0.9919,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0261,
+   "wall": 1.0253,
+   "min_event": 1.0238,
+   "min_wall": 1.0228,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0164,
+   "wall": 1.0155,
+   "min_event": 1.0155,
+   "min_wall": 1.0137,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0263,
+   "wall": 1.0258,
+   "min_event": 1.0248,
+   "min_wall": 1.0233,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0313,
+   "wall": 1.0299,
+   "min_event": 1.0303,
+   "min_wall": 1.0296,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9983,
+   "wall": 0.998,
+   "min_event": 0.9969,
+   "min_wall": 0.9974,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9933,
+   "wall": 0.9941,
+   "min_event": 0.9922,
+   "min_wall": 0.9912,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9636,
+   "wall": 0.9652,
+   "min_event": 0.9599,
+   "min_wall": 0.9611,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.977,
+   "wall": 0.9778,
+   "min_event": 0.9746,
+   "min_wall": 0.9749,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8841,
+   "wall": 0.8872,
+   "min_event": 0.879,
+   "min_wall": 0.882,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9863,
+   "wall": 0.9873,
+   "min_event": 0.9803,
+   "min_wall": 0.9808,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8264,
+   "wall": 0.8299,
+   "min_event": 0.8213,
+   "min_wall": 0.8236,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.1046,
+   "wall": 1.1035,
+   "min_event": 1.0973,
+   "min_wall": 1.0965,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "pair": "cutlass/cutedsl",
+   "event": 0.7739,
+   "wall": 0.7758,
+   "min_event": 0.7593,
+   "min_wall": 0.7606,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.1102,
+   "wall": 1.1094,
+   "min_event": 1.1054,
+   "min_wall": 1.1049,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "pair": "frost/cutlass",
+   "event": 1.3815,
+   "wall": 1.2769,
+   "min_event": 1.3614,
+   "min_wall": 1.2648,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "pair": "frost/cutedsl",
+   "event": 1.18,
+   "wall": 1.1332,
+   "min_event": 1.1779,
+   "min_wall": 1.131,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8636,
+   "wall": 0.8892,
+   "min_event": 0.8408,
+   "min_wall": 0.8682,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.8648,
+   "wall": 0.8961,
+   "min_event": 0.8482,
+   "min_wall": 0.8694,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "pair": "frost/cutlass",
+   "event": 1.2598,
+   "wall": 1.2071,
+   "min_event": 1.2561,
+   "min_wall": 1.2001,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "pair": "frost/cutedsl",
+   "event": 1.1295,
+   "wall": 1.0984,
+   "min_event": 1.1264,
+   "min_wall": 1.0958,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8945,
+   "wall": 0.909,
+   "min_event": 0.8941,
+   "min_wall": 0.9023,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.903,
+   "wall": 0.9198,
+   "min_event": 0.9007,
+   "min_wall": 0.9154,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "pair": "frost/cutlass",
+   "event": 1.1562,
+   "wall": 1.1345,
+   "min_event": 1.1234,
+   "min_wall": 1.1115,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "pair": "frost/cutedsl",
+   "event": 1.0852,
+   "wall": 1.074,
+   "min_event": 1.054,
+   "min_wall": 1.0466,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9386,
+   "wall": 0.9467,
+   "min_event": 0.9372,
+   "min_wall": 0.9385,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.98,
+   "wall": 0.9803,
+   "min_event": 0.9005,
+   "min_wall": 0.9152,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "pair": "frost/cutlass",
+   "event": 1.0743,
+   "wall": 1.0702,
+   "min_event": 1.0633,
+   "min_wall": 1.0526,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "pair": "frost/cutedsl",
+   "event": 1.0409,
+   "wall": 1.0348,
+   "min_event": 1.0255,
+   "min_wall": 1.0165,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9644,
+   "wall": 0.9669,
+   "min_event": 0.9618,
+   "min_wall": 0.9627,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9655,
+   "wall": 0.9693,
+   "min_event": 0.9509,
+   "min_wall": 0.9539,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "pair": "frost/cutlass",
+   "event": 1.0671,
+   "wall": 1.0611,
+   "min_event": 1.0578,
+   "min_wall": 1.0478,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "pair": "frost/cutedsl",
+   "event": 1.0607,
+   "wall": 1.0533,
+   "min_event": 1.0492,
+   "min_wall": 1.0391,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9905,
+   "wall": 0.9914,
+   "min_event": 0.9845,
+   "min_wall": 0.9854,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9864,
+   "wall": 0.9856,
+   "min_event": 0.9835,
+   "min_wall": 0.9845,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "pair": "frost/cutlass",
+   "event": 0.9718,
+   "wall": 0.975,
+   "min_event": 0.9501,
+   "min_wall": 0.9567,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "pair": "frost/cutedsl",
+   "event": 0.9751,
+   "wall": 0.9782,
+   "min_event": 0.9596,
+   "min_wall": 0.9645,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0084,
+   "wall": 1.0074,
+   "min_event": 1.0034,
+   "min_wall": 1.0,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9893,
+   "wall": 0.9876,
+   "min_event": 0.9823,
+   "min_wall": 0.9846,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "pair": "frost/cutlass",
+   "event": 0.9263,
+   "wall": 0.9292,
+   "min_event": 0.8785,
+   "min_wall": 0.8872,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "pair": "frost/cutedsl",
+   "event": 0.9434,
+   "wall": 0.9467,
+   "min_event": 0.8746,
+   "min_wall": 0.8849,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0122,
+   "wall": 1.0107,
+   "min_event": 0.9892,
+   "min_wall": 0.9905,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9764,
+   "wall": 0.978,
+   "min_event": 0.9661,
+   "min_wall": 0.9683,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0229,
+   "wall": 1.0223,
+   "min_event": 1.0167,
+   "min_wall": 1.0133,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9836,
+   "wall": 0.9854,
+   "min_event": 0.9788,
+   "min_wall": 0.9782,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0264,
+   "wall": 1.0257,
+   "min_event": 1.0249,
+   "min_wall": 1.0252,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9797,
+   "wall": 0.9809,
+   "min_event": 0.9699,
+   "min_wall": 0.9703,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0286,
+   "wall": 1.027,
+   "min_event": 1.0268,
+   "min_wall": 1.025,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.996,
+   "wall": 0.996,
+   "min_event": 0.9931,
+   "min_wall": 0.9926,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0238,
+   "wall": 1.0229,
+   "min_event": 1.0217,
+   "min_wall": 1.02,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0045,
+   "wall": 1.0044,
+   "min_event": 1.0034,
+   "min_wall": 1.0025,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0014,
+   "wall": 1.0014,
+   "min_event": 0.9973,
+   "min_wall": 0.9978,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.996,
+   "wall": 0.9959,
+   "min_event": 0.9901,
+   "min_wall": 0.99,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9197,
+   "wall": 0.9213,
+   "min_event": 0.9174,
+   "min_wall": 0.9198,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9584,
+   "wall": 0.9592,
+   "min_event": 0.9557,
+   "min_wall": 0.957,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8436,
+   "wall": 0.8462,
+   "min_event": 0.8186,
+   "min_wall": 0.8219,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0436,
+   "wall": 1.0431,
+   "min_event": 1.0375,
+   "min_wall": 1.037,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8111,
+   "wall": 0.8127,
+   "min_event": 0.7866,
+   "min_wall": 0.7885,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "pair": "cutlass/triton_shipped",
+   "event": 1.0603,
+   "wall": 1.0595,
+   "min_event": 1.0547,
+   "min_wall": 1.054,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "pair": "frost/cutlass",
+   "event": 1.7737,
+   "wall": 1.5279,
+   "min_event": 1.7432,
+   "min_wall": 1.5009,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "pair": "frost/cutedsl",
+   "event": 1.194,
+   "wall": 1.1299,
+   "min_event": 1.1764,
+   "min_wall": 1.1087,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "pair": "cutlass/cutedsl",
+   "event": 0.6682,
+   "wall": 0.7396,
+   "min_event": 0.658,
+   "min_wall": 0.7267,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.6886,
+   "wall": 0.7527,
+   "min_event": 0.681,
+   "min_wall": 0.7502,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "pair": "frost/cutlass",
+   "event": 1.4144,
+   "wall": 1.3155,
+   "min_event": 1.3964,
+   "min_wall": 1.3101,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "pair": "frost/cutedsl",
+   "event": 1.1608,
+   "wall": 1.1212,
+   "min_event": 1.1551,
+   "min_wall": 1.1161,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8204,
+   "wall": 0.8498,
+   "min_event": 0.8116,
+   "min_wall": 0.8452,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.8122,
+   "wall": 0.8475,
+   "min_event": 0.8093,
+   "min_wall": 0.8377,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "pair": "frost/cutlass",
+   "event": 1.3058,
+   "wall": 1.2516,
+   "min_event": 1.2928,
+   "min_wall": 1.2298,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "pair": "frost/cutedsl",
+   "event": 1.1465,
+   "wall": 1.1119,
+   "min_event": 1.1413,
+   "min_wall": 1.1106,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8787,
+   "wall": 0.898,
+   "min_event": 0.8664,
+   "min_wall": 0.8834,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.8567,
+   "wall": 0.8812,
+   "min_event": 0.8529,
+   "min_wall": 0.8717,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "pair": "frost/cutlass",
+   "event": 1.2317,
+   "wall": 1.1958,
+   "min_event": 1.2217,
+   "min_wall": 1.1788,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "pair": "frost/cutedsl",
+   "event": 1.1466,
+   "wall": 1.1181,
+   "min_event": 1.1342,
+   "min_wall": 1.1095,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9236,
+   "wall": 0.9345,
+   "min_event": 0.9106,
+   "min_wall": 0.9218,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9314,
+   "wall": 0.9376,
+   "min_event": 0.9239,
+   "min_wall": 0.9301,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "pair": "frost/cutlass",
+   "event": 1.2385,
+   "wall": 1.2104,
+   "min_event": 1.1202,
+   "min_wall": 1.1089,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "pair": "frost/cutedsl",
+   "event": 1.1081,
+   "wall": 1.097,
+   "min_event": 1.0458,
+   "min_wall": 1.0404,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9019,
+   "wall": 0.9113,
+   "min_event": 0.8918,
+   "min_wall": 0.9044,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.8593,
+   "wall": 0.8747,
+   "min_event": 0.8314,
+   "min_wall": 0.8538,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "pair": "frost/cutlass",
+   "event": 1.1799,
+   "wall": 1.1538,
+   "min_event": 1.1448,
+   "min_wall": 1.1248,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "pair": "frost/cutedsl",
+   "event": 1.1388,
+   "wall": 1.12,
+   "min_event": 1.0555,
+   "min_wall": 1.0469,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "pair": "cutlass/cutedsl",
+   "event": 0.9615,
+   "wall": 0.9614,
+   "min_event": 0.9202,
+   "min_wall": 0.9256,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.8985,
+   "wall": 0.9102,
+   "min_event": 0.887,
+   "min_wall": 0.8979,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "pair": "frost/cutlass",
+   "event": 1.0955,
+   "wall": 1.0856,
+   "min_event": 1.0706,
+   "min_wall": 1.0638,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "pair": "frost/cutedsl",
+   "event": 1.0959,
+   "wall": 1.0871,
+   "min_event": 1.0639,
+   "min_wall": 1.0548,
+   "groups": 5,
+   "accept": true,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0026,
+   "wall": 1.0045,
+   "min_event": 0.98,
+   "min_wall": 0.9802,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9816,
+   "wall": 0.985,
+   "min_event": 0.9735,
+   "min_wall": 0.9754,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "pair": "cutlass/cutedsl",
+   "event": 1.008,
+   "wall": 1.0086,
+   "min_event": 1.0064,
+   "min_wall": 1.0065,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9643,
+   "wall": 0.9664,
+   "min_event": 0.9631,
+   "min_wall": 0.9649,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0237,
+   "wall": 1.0233,
+   "min_event": 1.0223,
+   "min_wall": 1.0218,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9747,
+   "wall": 0.9751,
+   "min_event": 0.96,
+   "min_wall": 0.9617,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0255,
+   "wall": 1.0254,
+   "min_event": 1.0232,
+   "min_wall": 1.023,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9928,
+   "wall": 0.992,
+   "min_event": 0.9838,
+   "min_wall": 0.9843,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0208,
+   "wall": 1.0203,
+   "min_event": 1.0192,
+   "min_wall": 1.0186,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9923,
+   "wall": 0.9924,
+   "min_event": 0.9898,
+   "min_wall": 0.9894,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "pair": "cutlass/cutedsl",
+   "event": 1.0171,
+   "wall": 1.0162,
+   "min_event": 1.0147,
+   "min_wall": 1.0143,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9934,
+   "wall": 0.9931,
+   "min_event": 0.9905,
+   "min_wall": 0.9908,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "pair": "cutlass/cutedsl",
+   "event": 0.949,
+   "wall": 0.9495,
+   "min_event": 0.9476,
+   "min_wall": 0.9489,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9483,
+   "wall": 0.9491,
+   "min_event": 0.9473,
+   "min_wall": 0.9483,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8753,
+   "wall": 0.8769,
+   "min_event": 0.8672,
+   "min_wall": 0.8686,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9493,
+   "wall": 0.9494,
+   "min_event": 0.9385,
+   "min_wall": 0.9392,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "pair": "cutlass/cutedsl",
+   "event": 0.8267,
+   "wall": 0.8281,
+   "min_event": 0.8098,
+   "min_wall": 0.8143,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "pair": "cutlass/triton_shipped",
+   "event": 0.9601,
+   "wall": 0.9601,
+   "min_event": 0.9524,
+   "min_wall": 0.9525,
+   "groups": 5,
+   "accept": false,
+   "reverse_accept": false
+  }
+ ],
+ "determinism": [
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "cutlass",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0048828125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "cutlass",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.01171875
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0029296875
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00244140625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "frost",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0048828125
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "identical": "0/50",
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "identical": "50/50",
+   "max_abs_diff": 0.0
+  }
+ ],
+ "numerics": [
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "rel_l2": 0.0027610645694948967,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "cutlass",
+   "rel_l2": 0.0027610645694948967,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004299069641106445,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "arm": "frost",
+   "rel_l2": 0.0037718780578799966,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "rel_l2": 0.002892940409049238,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "cutlass",
+   "rel_l2": 0.0036125658731254204,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004189846288336541,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "arm": "frost",
+   "rel_l2": 0.003066335736919007,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "rel_l2": 0.002817083977813584,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "cutlass",
+   "rel_l2": 0.003898862105343434,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0043702287277519875,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "arm": "frost",
+   "rel_l2": 0.002986645631841594,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028646095455449458,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "cutlass",
+   "rel_l2": 0.00396045039822976,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004242116052840889,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "arm": "frost",
+   "rel_l2": 0.0033656739228140565,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "rel_l2": 0.002910073449753402,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "cutlass",
+   "rel_l2": 0.004262263077906068,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004212912884321519,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "arm": "frost",
+   "rel_l2": 0.0034848645790860108,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028099538318212764,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "cutlass",
+   "rel_l2": 0.0041830669802715124,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004087512764556044,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "arm": "frost",
+   "rel_l2": 0.00311566954277131,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028585762741073,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "cutlass",
+   "rel_l2": 0.0041494968444075455,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004295699802808686,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "arm": "frost",
+   "rel_l2": 0.003411231892425714,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028605350723194265,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "cutlass",
+   "rel_l2": 0.0042436051491264734,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004247717533750976,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028946934232624007,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "cutlass",
+   "rel_l2": 0.00417537084407521,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004230738642010916,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "rel_l2": 0.002879611470419384,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "cutlass",
+   "rel_l2": 0.004190155404503445,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042469490503700335,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "rel_l2": 0.002876926096824409,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "cutlass",
+   "rel_l2": 0.004190010694153856,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "rel_l2": 0.00422405934268044,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028706090684085866,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "cutlass",
+   "rel_l2": 0.004273924674762412,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "rel_l2": 0.00423857654208802,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "rel_l2": 0.002878099743137185,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "rel_l2": 0.0050247426233882295,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004266038766743122,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028751097453770524,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "rel_l2": 0.005011268839012662,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004257727698872837,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028738794679537944,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "rel_l2": 0.005011884256184757,
+   "passed": true
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004264713475842417,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "rel_l2": 0.002852700295305112,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "cutlass",
+   "rel_l2": 0.002852700295305112,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0040927527398359875,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "arm": "frost",
+   "rel_l2": 0.003034711434612714,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "rel_l2": 0.002910154303093648,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "cutlass",
+   "rel_l2": 0.0038209718370147117,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "rel_l2": 0.00422555546841559,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "arm": "frost",
+   "rel_l2": 0.003558023810344019,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "rel_l2": 0.002873026407569846,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "cutlass",
+   "rel_l2": 0.004367886504199394,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004151886409150055,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "arm": "frost",
+   "rel_l2": 0.0033695431533689447,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "rel_l2": 0.002873168807652137,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "cutlass",
+   "rel_l2": 0.004436418684621974,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004360280302936813,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "arm": "frost",
+   "rel_l2": 0.003404413844289408,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "rel_l2": 0.002863719961446255,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "cutlass",
+   "rel_l2": 0.004456205621588493,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004256108809064558,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "arm": "frost",
+   "rel_l2": 0.003167861832343842,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "rel_l2": 0.0029235790344446515,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "cutlass",
+   "rel_l2": 0.0043599190319455845,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004628580561105889,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "arm": "frost",
+   "rel_l2": 0.003214873616503364,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "rel_l2": 0.002907346402985222,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "cutlass",
+   "rel_l2": 0.0044852695420667275,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004232936122918124,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "arm": "frost",
+   "rel_l2": 0.00332801829548702,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "rel_l2": 0.0029047083421436916,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "cutlass",
+   "rel_l2": 0.004326870804139156,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004308956315806252,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028713639693806812,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "cutlass",
+   "rel_l2": 0.004159924397558489,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042622818768942895,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "rel_l2": 0.002864096881494805,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "cutlass",
+   "rel_l2": 0.004370511484515072,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "rel_l2": 0.00425388510715125,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "rel_l2": 0.00286667593664974,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "cutlass",
+   "rel_l2": 0.004290559393247978,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004260944226237591,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "rel_l2": 0.002878009883562474,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "cutlass",
+   "rel_l2": 0.0043384368290729815,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004286543171103012,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028791498524440473,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "rel_l2": 0.004271236369824544,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042527617305610195,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028769281256264,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "rel_l2": 0.005007722359127447,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004267205791975794,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "rel_l2": 0.002876147070788149,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "rel_l2": 0.005013418504366362,
+   "passed": true
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004259480677022747,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "cutedsl",
+   "rel_l2": 0.002992225979776554,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "cutlass",
+   "rel_l2": 0.004047508317963235,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004128221672093127,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "arm": "frost",
+   "rel_l2": 0.0036841740556562623,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "cutedsl",
+   "rel_l2": 0.002838056538629581,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "cutlass",
+   "rel_l2": 0.003901919657970133,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004254630957659659,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "arm": "frost",
+   "rel_l2": 0.0032769760047367705,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028551019131245387,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "cutlass",
+   "rel_l2": 0.003928516550464684,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "triton_shipped",
+   "rel_l2": 0.00438945971158462,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "arm": "frost",
+   "rel_l2": 0.0034315454742552473,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028565015077689996,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "cutlass",
+   "rel_l2": 0.0044136325017270816,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004099376900566298,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "arm": "frost",
+   "rel_l2": 0.0030022873570979933,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028799335192009807,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "cutlass",
+   "rel_l2": 0.004225595473759905,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004055084877375683,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "arm": "frost",
+   "rel_l2": 0.0033785151026820303,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "cutedsl",
+   "rel_l2": 0.002841810407164697,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "cutlass",
+   "rel_l2": 0.004476768869274418,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004245579496177914,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "arm": "frost",
+   "rel_l2": 0.0032172133037141094,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "cutedsl",
+   "rel_l2": 0.002875440560377482,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "cutlass",
+   "rel_l2": 0.003940351055043162,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004415920578601861,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "arm": "frost",
+   "rel_l2": 0.0032838613897772538,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028919396255392728,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "cutlass",
+   "rel_l2": 0.004299666840587031,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042344417116988425,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028635687119050453,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "cutlass",
+   "rel_l2": 0.004329008869180055,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042563218659030285,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028567073908277525,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "cutlass",
+   "rel_l2": 0.004185987113505093,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004246432546898285,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028693654685420828,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "cutlass",
+   "rel_l2": 0.00429644093723332,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042393943525684576,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028635926492369197,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "cutlass",
+   "rel_l2": 0.004256261835229967,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "arm": "triton_shipped",
+   "rel_l2": 0.0042407561909233865,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028656189499036452,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "cutlass",
+   "rel_l2": 0.004276619488637169,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004240763738225852,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "cutedsl",
+   "rel_l2": 0.002875039213872113,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "cutlass",
+   "rel_l2": 0.005002598747699763,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004254079103576351,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "cutedsl",
+   "rel_l2": 0.0028735972296587233,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "cutlass",
+   "rel_l2": 0.005006421522844991,
+   "passed": true
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "arm": "triton_shipped",
+   "rel_l2": 0.004262096866502512,
+   "passed": true
+  }
+ ],
+ "tactics": [
+  {
+   "shape": "olmoe",
+   "tokens": 1,
+   "winners": [
+    "('ffma', 2, 2)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 2,
+   "winners": [
+    "('ffma', 1, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 3,
+   "winners": [
+    "('ffma', 1, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4,
+   "winners": [
+    "('ffma', 4, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 5,
+   "winners": [
+    "('ffma', 4, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 6,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8,
+   "winners": [
+    "('ffma', 4, 1)"
+   ]
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 16,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 32,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 64,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 128,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 256,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 1024,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 4096,
+   "winners": []
+  },
+  {
+   "shape": "olmoe",
+   "tokens": 8192,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1,
+   "winners": [
+    "('ffma', 1, 2)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 2,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 3,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4,
+   "winners": [
+    "('ffma', 8, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 5,
+   "winners": [
+    "('ffma', 1, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 6,
+   "winners": [
+    "('ffma', 1, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 16,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 32,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 64,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 128,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 256,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 1024,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 4096,
+   "winners": []
+  },
+  {
+   "shape": "qwen3",
+   "tokens": 8192,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1,
+   "winners": [
+    "('ffma', 1, 2)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 2,
+   "winners": [
+    "('ffma', 1, 2)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 3,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4,
+   "winners": [
+    "('ffma', 4, 1)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 5,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 6,
+   "winners": [
+    "('ffma', 2, 1)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8,
+   "winners": [
+    "('ffma', 4, 2)"
+   ]
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 16,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 32,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 64,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 128,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 256,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 1024,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 4096,
+   "winners": []
+  },
+  {
+   "shape": "qwen35",
+   "tokens": 8192,
+   "winners": []
+  }
+ ],
+ "cutoffs": {
+  "olmoe": 3,
+  "qwen3": 4,
+  "qwen35": 8
+ }
+}

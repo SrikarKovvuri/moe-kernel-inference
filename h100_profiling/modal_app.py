@@ -9,6 +9,12 @@ Run 2 (FlashInfer 0.7.8rc3: Frost, Colonels variants, real routing, overlap swee
 H100_RUN=run2 modal run -m h100_profiling.modal_app --plan smoke2   # every arm and scenario once
 H100_RUN=run2 modal run -m h100_profiling.modal_app --plan run2     # independent H100 replicas
 H100_RUN=run2 modal run -m h100_profiling.modal_app --plan trace2   # Nsight for the new arms
+
+Run 3 (pinned vLLM image, FlashInfer 0.7.6.post1: Frost against vLLM's backends from decode
+through prefill, for the Frost cutoff and the CUTLASS fallback at large batches):
+
+modal deploy -m h100_profiling.modal_app
+H100_RUN=run3 python -m h100_profiling.modal_app run3                 # one H100 (Modal's Python)
 """
 
 import os
@@ -162,8 +168,14 @@ def trace_fi(argv, outdir, key="fi2|fi", save=False, budget_s=1800):
     return _work(argv, outdir, budget_s, key, save)
 
 
+@app.function(image=vllm_image, gpu="H100!", timeout=2400, memory=32768, **KW2)
+def sweep_vllm3(argv, outdir, key="vllm3|vllm", save=False, budget_s=1800):
+    return _work(argv, outdir, budget_s, key, save)
+
+
 RUN2 = ["--scenarios", "uniform", "determinism", "tactics", "real", "overlap"]
 RUN2_TOKENS = ["--tokens", "1", "2", "4", "8", "16", "32"]
+RUN3_TOKENS = ["--tokens", *map(str, (1, 2, 3, 4, 5, 6, 8, 16, 32, 64, 128, 256, 1024, 4096, 8192))]
 
 
 PROBE = r"""
@@ -223,6 +235,12 @@ def jobs_for(name):
     if name == "trace2":
         return [(trace_fi, ["h100_profiling.trace", "--set", "fi", "--shapes", "olmoe", "qwen35", "mixtral"],
                  "trace-fi", 1500)]
+    # Run 3, launched with H100_RUN=run3. Frost declines T > 8 and is recorded as a warm error.
+    if name == "run3":
+        return [(sweep_vllm3, [*run, "--image", "vllm", "--shapes", "qwen3", "olmoe", "qwen35",
+                               "--arms", "cutedsl", "cutlass", "triton_shipped", "frost", *RUN3_TOKENS,
+                               "--scenarios", "uniform", "determinism", "tactics", "--repeats", "50"],
+                 "vllm-prefill", 1900)]
     raise ValueError(name)
 
 
@@ -231,7 +249,7 @@ def main(plan: str = "smoke", only: str = ""):
     jobs = jobs_for(plan)
     if only:
         jobs = [j for j in jobs if j[2] in only.split(",")]
-    save = plan in ("smoke", "h100smoke", "tracesmoke", "smoke2")
+    save = plan in ("smoke", "h100smoke", "tracesmoke", "smoke2", "run3")
     calls = []
     for fn, argv, outdir, *budget in jobs:
         if budget:
@@ -252,14 +270,15 @@ def _wait(calls):
 
 
 def spawn_deployed(plan, only=""):
-    """Spawns a run-2 plan on the deployed app, so jobs outlive the local client:
+    """Spawns a run-2 or run-3 plan on the deployed app, so jobs outlive the local client:
     modal deploy -m h100_profiling.modal_app
     H100_RUN=run2 python -m h100_profiling.modal_app run2   (Modal's Python)"""
-    names = {sweep_fi2: "sweep_fi2", sweep_fi2_large: "sweep_fi2_large", trace_fi: "trace_fi"}
+    names = {sweep_fi2: "sweep_fi2", sweep_fi2_large: "sweep_fi2_large", trace_fi: "trace_fi",
+             sweep_vllm3: "sweep_vllm3"}
     jobs = [j for j in jobs_for(plan) if not only or j[2] in only.split(",")]
     for fn, argv, outdir, budget in jobs:
         f = modal.Function.from_name(app.name, names[fn])
-        call = f.spawn(argv, f"{RUN}/{outdir}", save=plan == "smoke2", budget_s=budget)
+        call = f.spawn(argv, f"{RUN}/{outdir}", save=plan in ("smoke2", "run3"), budget_s=budget)
         print("spawned", outdir, call.object_id, flush=True)
 
 

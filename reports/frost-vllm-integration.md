@@ -8,7 +8,7 @@ This document is written to be self-contained. A person or another model should 
 
 Every claim is labeled by how we know it:
 
-- **Measured**: from our H100 runs (run1, run2). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
+- **Measured**: from our H100 runs (run1, run2, run3). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
 - **Read in source**: read directly in vLLM `349acd674cd14ca3e41774ebf9e6b134bb35bd07` or FlashInfer `0.7.6.post1` (also cross-checked against `0.7.8rc3`).
 - **Estimated**: derived by arithmetic from measured or published numbers. The method is stated.
 - **Unverified**: plausible but not yet checked. Each one is listed in [section 12](#12-what-is-verified-and-what-is-not).
@@ -30,7 +30,13 @@ Every claim is labeled by how we know it:
 - That kernel must read the weights in the same memory layout, or vLLM would need two copies. For Qwen3-30B-A3B that means 58 GB becoming 116 GB, which doesn't fit on an 80 GB H100.
 - FlashInfer CUTLASS uses exactly Frost's layout (`[up; gate]`, row-major) whenever the intermediate size is a multiple of 128, which covers every model we target. vLLM already has the conversion code for it. (read in source)
 
-**Biggest risk:** CUTLASS speed at prefill sizes (hundreds to thousands of tokens) has never been measured on our setup. At 8 tokens it was within ±2% of CuTeDSL, and 3–7% slower at 4 tokens on the small-expert shapes (measured, run1). If it is much slower at prefill, switching backends would trade first-token latency for decode latency. Measuring this is the first GPU task.
+**Biggest risk, now measured (run3, [section 2.9](#29-run3-one-card-decode-through-prefill)):** the CUTLASS expert block is **5–29% slower than CuTeDSL at prefill sizes** (1,024–8,192 tokens), worst on OLMoE at 8,192. From 16 to 256 tokens it is within 3% (about 2% faster). So design A trades first-token latency for decode latency. For Qwen3-30B-A3B at batch 1, the decode saving repays a 1,024-token prompt's extra expert time after about 6 output tokens, and an 8,192-token prompt's after about 47 (estimate from layer times). The end-to-end run (§9.3) has to confirm this.
+
+**Second finding from run3:** vLLM's CUTLASS BF16 path is **not bitwise deterministic** (0 of 50 identical replays at almost every T ≥ 2; differences up to 0.012). CuTeDSL, Triton and Frost were identical in every replay. So design A is deterministic only at T ≤ cutoff, whereas today's default is deterministic everywhere.
+
+**Measured Frost cutoffs over CUTLASS** (largest T passing the 5% test): OLMoE 3, Qwen3-30B-A3B 4, Qwen3.5-35B-A3B 8. The backend's default policy now uses these ([section 7.4](#74-threshold-policy)).
+
+**Status:** the backend is implemented on vLLM branch `phasemoe/frost-349acd6` and exported as [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch). Its CPU-runnable tests pass on Modal; the GPU tests have not run yet.
 
 **Second risk:** Frost needs autotuning at every token count it will serve, because its best kernel variant changes with batch size (measured). vLLM's FlashInfer warmup tunes only once, at `max_num_batched_tokens`, so Frost would never be tuned (read in source). The fix is small: inside that same warmup pass, tune Frost on the first 1…N rows of the dummy batch ([section 7.6](#76-autotuning-hook)).
 
@@ -133,7 +139,7 @@ The timed region is the **routed expert block** with precomputed routing; the ro
 | Colonels (any variant) | 0 / 9,600 | 0.0084–0.0197 |
 | Triton (shipped) | 8,400 / 8,400 | 0.0044–0.0046 |
 
-Frost combines expert outputs in a fixed order in FP32, which is why it is deterministic. vLLM chose CuTeDSL partly for determinism, so Frost keeps that property; Colonels would not.
+Frost combines expert outputs in a fixed order in FP32, which is why it is deterministic. vLLM chose CuTeDSL partly for determinism, so Frost keeps that property; Colonels would not. Run3 adds vLLM's CUTLASS path, design A's fallback: it is **not** deterministic (§2.9).
 
 ### 2.5 CUTLASS vs CuTeDSL in vLLM (run1, same card, FlashInfer 0.7.6.post1, µs)
 
@@ -145,11 +151,13 @@ Frost combines expert outputs in a fixed order in FP32, which is why it is deter
 | mixtral | 247.4 / 253.7 (1.03×) | 371.9 / 393.9 (1.06×) | 712.0 / 720.4 (1.01×) | 935.6 / 931.8 (1.00×) |
 | dsv3 | 262.5 / 261.7 (1.00×) | 498.3 / 491.7 (0.99×) | 951.8 / 929.5 (0.98×) | 1769.5 / 1767.6 (1.00×) |
 
-CUTLASS is the slowest BF16 backend at 1–2 tokens, which is exactly where Frost takes over. By 8 tokens it ties CuTeDSL. **No run measured CUTLASS above 8 tokens.**
+CUTLASS is the slowest BF16 backend at 1–2 tokens, which is exactly where Frost takes over. By 8 tokens it ties CuTeDSL. Run3 extends this to prefill sizes ([section 2.9](#29-run3-one-card-decode-through-prefill)).
 
-### 2.6 Where Frost should hand off to CUTLASS (estimated)
+### 2.6 Where Frost should hand off to CUTLASS (estimated before run3)
 
-There is no same-card Frost-vs-CUTLASS measurement yet. The estimate multiplies the same-card ratio Frost/CuTeDSL (run2) by the same-card ratio CuTeDSL/CUTLASS (run1). It mixes two cards and two FlashInfer versions for CuTeDSL; in one cell, run1 showed CuTeDSL 14% slower under 0.7.8rc3 than under 0.7.6.post1. **Treat these numbers as a starting point and confirm them on one card** ([section 9.2](#92-same-card-layer-benchmark-first-gpu-task-about-25-minutes)).
+**Superseded by the same-card measurement in [section 2.9](#29-run3-one-card-decode-through-prefill).** The estimates below landed within about 0.1× of the measured ratios. The two misses that changed the policy: OLMoE's cutoff is 3 rather than 4, and Qwen3.5's is 8.
+
+Before run3 there was no same-card Frost-vs-CUTLASS measurement. The estimate multiplies the same-card ratio Frost/CuTeDSL (run2) by the same-card ratio CuTeDSL/CUTLASS (run1). It mixes two cards and two FlashInfer versions for CuTeDSL; in one cell, run1 showed CuTeDSL 14% slower under 0.7.8rc3 than under 0.7.6.post1. **Treat these numbers as a starting point and confirm them on one card** ([section 9.2](#92-same-card-layer-benchmark-first-gpu-task-about-25-minutes)).
 
 | Shape | Est. Frost speedup over CUTLASS, T1 / T2 / T4 / T8 | Suggested max Frost T |
 |---|---|---|
@@ -173,6 +181,53 @@ This is also the starting point for the research direction in [section 13](#13-a
 ### 2.8 Cost of copying the output
 
 vLLM's modular interface hands the kernel an `output` buffer, but Frost allocates its own output tensor, so the backend must copy. Run2 measured the same copy on Colonels (about 1.5 µs): **3.5–5.2% at T1** on the small shapes, 2.0–3.9% at T2, 1.2–1.8% at T4, and about 1% at T8. (measured) [Section 6](#6-design-options) covers how to remove it later.
+
+### 2.9 Run3: one card, decode through prefill
+
+**Setup (measured):** one H100, the pinned vLLM image (FlashInfer 0.7.6.post1), arms CuTeDSL, CUTLASS and Triton as vLLM builds them, plus Frost through `MoELayer`. T ∈ {1–6, 8, 16, 32, 64, 128, 256, 1024, 4096, 8192}, with Frost only up to 8. Srikar's protocol as in §2.1, uniform routing, FP32 checks at every T. Frost was autotuned per T. Data: [run3 summary](../h100_profiling/results/run3/summary.md), [summary.json](../h100_profiling/results/run3/summary.json), raw `*.json.gz` in [`results/run3/vllm-prefill/`](../h100_profiling/results/run3/vllm-prefill/).
+
+**Frost over CUTLASS** (median event-clock ratio; bold passes the 5% test on both clocks in all five groups):
+
+| Shape | T1 | T2 | T3 | T4 | T5 | T6 | T8 | Cutoff |
+|---|---|---|---|---|---|---|---|---|
+| olmoe | **1.25** | **1.14** | **1.09** | 1.05 | 0.90 | 0.82 | 0.79 | 3 |
+| qwen3 | **1.38** | **1.26** | **1.16** | **1.07** | 1.07 | 0.97 | 0.93 | 4 |
+| qwen35 | **1.77** | **1.41** | **1.31** | **1.23** | **1.24** | **1.18** | **1.10** | 8 |
+
+Qwen3 at T5 misses the test only on the worst group's wall clock (1.048). OLMoE at T4 is faster in every group but by only 1.01× in the worst. Qwen3.5 still leads at T8, Frost's largest admitted batch.
+
+**Frost over CuTeDSL (today's default)**, same run: OLMoE 1.14 / 1.08 / 1.02 / 1.04 at T1–4; Qwen3 1.18 / 1.13 / 1.09 / 1.04; Qwen3.5 1.19 / 1.16 / 1.15 / 1.15 (accepted at T1 for OLMoE, T1–2 for Qwen3, T1–4 for Qwen3.5). These agree with run2 (§2.3) within about 0.04.
+
+**Large batches: time relative to CuTeDSL** (above 1 means slower than today's default):
+
+| Shape | Arm | T16–128 | T256 | T1024 | T4096 | T8192 |
+|---|---|---|---|---|---|---|
+| olmoe | CUTLASS | 0.97–1.00 | 1.04 | 1.12 | 1.20 | **1.29** |
+| olmoe | Triton | 0.99–1.01 | 1.01 | 1.11 | 1.34 | **1.43** |
+| qwen3 | CUTLASS | 0.97–0.98 | 1.00 | 1.09 | 1.18 | **1.24** |
+| qwen3 | Triton | 0.95–0.98 | 0.99 | 1.04 | 1.23 | **1.30** |
+| qwen35 | CUTLASS | 0.97–0.99 | 0.98 | 1.05 | 1.14 | **1.20** |
+| qwen35 | Triton | 0.95–0.97 | 0.98 | 1.00 | 1.09 | **1.16** |
+
+In absolute terms, CUTLASS adds about 305 µs per layer for Qwen3 at 8,192 tokens. Over 48 layers that is about 15 ms per 8,192-token prefill chunk, and about 2 ms per 1,024-token chunk (estimate, assuming layer times add up end to end). On OLMoE the cost is about 7 ms and 0.7 ms. **Triton is no better a prefill fallback:** it is slower than CUTLASS at 4,096+ tokens on OLMoE and Qwen3.
+
+**Determinism (measured):** CuTeDSL, Triton and Frost replayed bitwise identically at every shape and T (50 of 50). CUTLASS was 0 of 50 at every T ≥ 2 on every shape, and also at T1 on Qwen3.5, with maximum differences of 0.002–0.012. The cause, presumably a tactic-dependent reduction order in the finalize step, is unverified.
+
+**Accuracy (measured):** every arm passed the FP32 check at every T. Worst relative L2: CuTeDSL 0.0030, Frost 0.0038, Triton 0.0046, CUTLASS 0.0050.
+
+**Tactics (measured):** Frost's chosen tactic changes with T on every shape. For example, OLMoE picks `('ffma', 2, 2)` at T1, `('ffma', 1, 1)` at T2–3 and `('ffma', 4, 1)` at T4. This confirms that the autotuning hook (§7.6) must tune every T.
+
+![Run3: speedup over CuTeDSL from 1 to 8,192 tokens](../h100_profiling/results/run3/figures/speedup_vs_cutedsl.png)
+
+**What this means for design A versus today's default:**
+
+| Batch | Design A runs | Compared with CuTeDSL |
+|---|---|---|
+| T ≤ cutoff | Frost | 2–19% faster; deterministic |
+| cutoff < T ≤ 256 | CUTLASS | within ±4% (about 2% faster from 16 to 128); not deterministic |
+| T ≥ 1,024 | CUTLASS | 5–29% slower; not deterministic |
+
+**Break-even for total request latency** (estimate): at batch 1, Frost saves about 6.5 µs × 48 ≈ 0.31 ms per Qwen3-30B-A3B decode step and about 5.8 µs × 16 ≈ 0.09 ms per OLMoE step. Design A therefore comes out ahead on total latency after about 6 output tokens for a 1,024-token Qwen3 prompt, about 47 for an 8,192-token prompt, and about 8 and 73 for OLMoE. Time to first token is worse in every case. This holds at batch 1–2 only. With more concurrent requests, decode runs on CUTLASS and the saving disappears, while chunked prefill still pays the penalty.
 
 ---
 
@@ -320,7 +375,7 @@ OLMoE has room for two copies (about 26 GB), but a design that works only for sm
 | Graph-capture risk | Low: the Frost-only `MoELayer` never cross-times | **High**: the first call at each T cross-times with CUDA graphs, so every T must be warmed before capture | Low | Medium |
 | Prefill limit | None | `tune_max_num_tokens` must be ≥ `max_num_batched_tokens` | None | — |
 | Threshold | Set by hand from data (env override) | Picked automatically per card, but subject to timing noise (we saw Colonels' tuner flip tactics between cards) | By hand | Colonels' tuner |
-| Determinism | Frost is deterministic; CUTLASS BF16 unverified | Same | Both deterministic | **No** |
+| Determinism | Frost yes; CUTLASS **no** (run3) | Same | Both deterministic | **No** |
 | Dependency change | None | None | None | Yes (pre-release) |
 | Verdict | **Build this by Friday** | A good follow-up experiment | Rejected: does not fit Qwen3-30B | After a stable 0.7.8 ships |
 
@@ -456,21 +511,30 @@ def frost_max_tokens(moe) -> int:
     if envs.VLLM_FLASHINFER_FROST_MAX_TOKENS is not None:
         return max(0, min(8, envs.VLLM_FLASHINFER_FROST_MAX_TOKENS))
     i, e = moe.intermediate_size_per_partition, moe.num_experts
-    if i <= 1024 and e >= 64:
-        return 4
+    if i <= 1024:
+        if e >= 256:
+            return 8   # Qwen3.5-35B-A3B (measured)
+        if e >= 128:
+            return 4   # Qwen3-30B-A3B (measured)
+        if e >= 64:
+            return 3   # OLMoE-1B-7B (measured)
     if i <= 2048:
-        return 2
-    return 1
+        return 2       # DeepSeek-V3-like (estimated, §2.6)
+    return 1           # Mixtral-like (estimated, §2.6)
 ```
 
-This reproduces the "suggested max Frost T" column in §2.6. Replace it with measured crossovers after GPU task 9.2. Log the chosen value once per model (`logger.info_once`) so benchmark logs show it.
+The I ≤ 1024 rows are the run3 cutoffs (§2.9). The rest are still the §2.6 estimates; those shapes don't fit on one H100, and TP/EP isn't supported. The backend logs the chosen value once per model (`logger.info_once`).
+
+**Why the cutoff depends on E (interpretation):** Frost reads weights once per route, so it loses ground once tokens start sharing experts. With uniform top-8 routing, OLMoE at T4 already has about 17% shared routes (32 routes over 64 experts), while Qwen3.5 at T8 has about 10% (64 routes over 256). Sharing is not the whole story: Qwen3 loses at T6 with about 14% shared. Real routing is more concentrated than uniform, so the true cutoff may be lower. The end-to-end run should check that.
+
+**Interaction with CUDA-graph padding:** decode graphs are captured at 1, 2, 4, 8, 16, … (§7.5), so in graph mode a cutoff of 3 behaves like 2 (a batch of 3 runs as 4, on CUTLASS). For OLMoE, setting `VLLM_FLASHINFER_FROST_MAX_TOKENS=4` would keep batches of 3–4 on Frost, where it led in every group but by under 5%.
 
 ### 7.5 What happens at each batch size
 
 - **Decode at T ≤ N**: Frost, plus the output copy.
 - **Decode at T > N**: CUTLASS, writing directly into `output`.
-- **Prefill**: CUTLASS. **This is a behavior change from today's default (CuTeDSL)**, and it must be measured (§9.2, §9.3).
-- **Padded graph sizes**: vLLM pads decode batches up to a capture size (expected to include 1, 2, 4, 8, … — unverified at the pin; read the capture sizes from the startup log). The threshold compares against the padded T. Padded rows run real routes, which is harmless.
+- **Prefill**: CUTLASS. **This is a behavior change from today's default (CuTeDSL)**: 5–29% slower expert time at 1,024–8,192 tokens (measured, §2.9). Its end-to-end size must still be measured (§9.3).
+- **Padded graph sizes**: vLLM pads decode batches up to a capture size. At the pin the default sizes are `[1, 2, 4] + range(8, 256, 8) + range(256, max + 1, 16)` (read in source, `vllm/config/vllm.py`). The threshold compares against the padded T. Padded rows run real routes, which is harmless.
 
 ### 7.6 Autotuning hook
 
@@ -539,12 +603,13 @@ This uses the existing harness in [`h100_profiling/`](../h100_profiling/) with S
 - **Decode sizes:** T ∈ {1, 2, 3, 4, 5, 6, 8, 16, 32}.
 - **Prefill sizes:** T ∈ {256, 1024, 4096, 8192}, CuTeDSL vs CUTLASS vs Triton only. The harness may need a small change for large T, since it was built for decode sizes.
 
+**Done as run3 (§2.9)**, about 31 minutes on one H100. It measured the raw arms. The `flashinfer_frost` backend itself is timed end to end in §9.3 instead.
+
 **Decision gate after 9.2:**
-- Replace the §7.4 policy with the measured Frost/CUTLASS crossover for each shape.
-- If CUTLASS is no more than about 2% slower than CuTeDSL at prefill sizes, keep design A as is.
-- If it is clearly slower, pick one of these and document the trade-off:
+- ~~Replace the §7.4 policy with the measured Frost/CUTLASS crossover for each shape.~~ Done.
+- If CUTLASS is no more than about 2% slower than CuTeDSL at prefill sizes, keep design A as is. **It is clearly slower (5–29%)**, so one of these must be picked and the trade-off documented:
   1. Keep design A and report decode gains next to the time-to-first-token cost.
-  2. Use Triton as the fallback, with a swapped-halves activation (Triton computes `[up | gate]` with these weights, so call `silu(second half) * first half`). This costs one extra small copy per call and touches vLLM's Triton experts.
+  2. Use Triton as the fallback, with a swapped-halves activation (Triton computes `[up | gate]` with these weights, so call `silu(second half) * first half`). This costs one extra small copy per call and touches vLLM's Triton experts. **Run3 shows it is deterministic but no faster at prefill than CUTLASS** (slower at 4,096+ tokens on OLMoE and Qwen3), so it only buys determinism.
   3. Use CuTeDSL for prefill with a second weight copy, for OLMoE only.
 
 ### 9.3 End-to-end latency (about 25 minutes for OLMoE, 50 for Qwen3-30B-A3B including accuracy)
@@ -619,14 +684,16 @@ Confirm each job's configuration and estimated cost before launching (project ru
 | `MoELayer` cross-times candidates with CUDA graphs when more than one is eligible; Frost pools key on exact T; `tune_max_num_tokens` defaults to 8192 | Read in source (0.7.6.post1 `layer.py`, `api.py`) |
 | Frost ignores `MoEActivationPack.output` and allocates its output | Read in source (only Prims-TS honors it) |
 | Frost speed, determinism and error; CUTLASS vs CuTeDSL at T ≤ 8; tactics vary by T; Frost captures in CUDA graphs | Measured (run1, run2) |
-| Frost-vs-CUTLASS crossovers (§2.6) | **Estimated** across cards and versions |
-| End-to-end gain size (§9.3) | **Estimated** |
+| Frost-vs-CUTLASS crossovers for olmoe, qwen3, qwen35 (§2.9) | Measured (run3, one card, uniform routing) |
+| Crossovers for dsv3 and mixtral (§2.6) | **Estimated** across cards and versions |
+| CUTLASS and Triton vs CuTeDSL at T = 16–8,192 | Measured (run3) |
+| CUTLASS BF16 is not bitwise deterministic | Measured (run3); cause unverified |
+| End-to-end gain and break-even (§2.9, §9.3) | **Estimated** from layer times |
 | Model memory figures (§1) | **Estimated** from configs |
-| CUTLASS speed at prefill sizes (T ≥ 16) | **Unverified** |
-| Frost tuning inside vLLM's autotune context keys correctly | **Unverified** |
-| vLLM capture sizes at the pin | **Unverified** (read from the startup log) |
+| Backend selection and policy tests | Passed on Modal CPU |
+| Frost tuning inside vLLM's autotune context keys correctly | **Unverified** (GPU test written, not run) |
+| vLLM default capture sizes at the pin | Read in source (`vllm/config/vllm.py`) |
 | `vllm bench` flag names at the pin; `lm_eval` pass-through of `moe_backend` | **Unverified** |
-| CUTLASS BF16 determinism | **Unverified** |
 | Whether `MoELayer` construction JIT-compiles (startup time) | **Unverified** |
 | Behavior under TP > 1 or EP | Not supported, deliberately |
 

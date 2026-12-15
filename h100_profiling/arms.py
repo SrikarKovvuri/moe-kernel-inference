@@ -409,14 +409,18 @@ def frost_arm(shape, w13, w2, inp):
 
 
 def reference(shape, w13, w2, x, w, ids):
-    """FP32 routed SwiGLU experts, for a sanity bound on every arm's output."""
+    """FP32 routed SwiGLU experts, for a sanity bound on every arm's output.
+    Grouped by expert so prefill-sized batches stay cheap."""
     i = shape.inter
     out = torch.zeros(x.shape[0], shape.hidden, device="cuda", dtype=torch.float32)
-    xf = x.float()
-    for t in range(x.shape[0]):
-        for j in range(shape.top_k):
-            e = int(ids[t, j])
-            h = w13[e].to("cuda", torch.float32) @ xf[t]
-            act = torch.nn.functional.silu(h[:i]) * h[i:]
-            out[t] += w[t, j] * (w2[e].to("cuda", torch.float32) @ act)
+    xf = x.to("cuda", torch.float32)
+    flat = ids.to("cuda").flatten().long()
+    tokens = torch.arange(x.shape[0], device="cuda").repeat_interleave(shape.top_k)
+    scale = w.to("cuda", torch.float32).flatten()
+    for e in flat.unique().tolist():
+        sel = (flat == e).nonzero().squeeze(1)
+        t = tokens[sel]
+        h = xf[t] @ w13[e].to("cuda", torch.float32).T
+        act = torch.nn.functional.silu(h[:, :i]) * h[:, i:]
+        out.index_add_(0, t, scale[sel, None] * (act @ w2[e].to("cuda", torch.float32).T))
     return out
