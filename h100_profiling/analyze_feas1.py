@@ -34,8 +34,8 @@ def parity(samples, arm, base):
                 within=bool(BAND[0] <= lo and hi <= BAND[1]))
 
 
-def tests(root):
-    junit = root / "flashinfer-tests" / "junit.xml"
+def tests(root, sub="flashinfer-tests"):
+    junit = root / sub / "junit.xml"
     if not junit.exists():
         return None
     suite = ET.parse(junit).getroot()

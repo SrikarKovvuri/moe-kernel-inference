@@ -241,6 +241,32 @@ def bitwise(built, inp, cases):
     return res
 
 
+def pinned(built, inp, groups, seed, rounds):
+    """Stock Frost and Frost on the CuTeDSL layer's own tensors, both forced to each
+    tactic either arm's autotuner picked at this token count, timed paired."""
+    from flashinfer.fused_moe import MoEActivationPack
+
+    base, il = built.get("frost"), built.get("frost_il")
+    if base is None or il is None:
+        return None
+    prefix = f"({inp.x.shape[0]},"
+    picked = {str(tac): tac for arm in (base, il)
+              for key, (_, tac) in arm.layer._winners.items() if str(key).startswith(prefix)}
+    act = MoEActivationPack(inp.x, None, inp.ids, inp.w)
+    graphs = {}
+    for label, tac in sorted(picked.items()):
+        for name, arm in (("frost", base), ("frost_il", il)):
+            runner = arm.layer.runners[0]
+            graphs[f"{name}@{label}"], _ = graph(
+                lambda r=runner, w=arm.weights, tac=tac: r.forward(r.pack_inputs(act, w), tac))
+    res = dict(tactics=sorted(picked), samples={})
+    for gi, grp in enumerate(groups):
+        inp.load(*grp)
+        for name, v in paired(graphs, seed=seed + 100 * gi, rounds=rounds).items():
+            res["samples"].setdefault(name, []).append(v)
+    return res
+
+
 def checks(shape, w13, w2, case, graphs, outputs, inp):
     inp.load(*case)
     ref = A.reference(shape, w13, w2, *case)
@@ -367,6 +393,10 @@ def run_shape(shape, wanted, a, out):
                             row["samples"].setdefault(keys[name], []).append(v)
                     active = [len(set(ids.flatten().tolist())) for _, _, ids in groups]
                     row["active_experts"] = active
+                if "pinned" in a.scenarios:
+                    pin = pinned(built, inp, groups, seed=9700 + t + b, rounds=a.rounds)
+                    row.setdefault("pinned", {})[f"b{b}"] = pin
+                    print("PINNED", shape.name, f"T={t}", (pin or {}).get("tactics"), flush=True)
                 if "real" in a.scenarios and shape.name == "qwen35" and t <= 8:
                     row.setdefault("real", {})[f"b{b}"] = run_real(shape, t, graphs, outputs, inp, w13, w2, a)
                 if "overlap" in a.scenarios and t in a.overlap_tokens:
@@ -398,7 +428,7 @@ def main():
     p.add_argument("--reps", type=int, default=15)
     p.add_argument("--no-ceiling", action="store_true")
     p.add_argument("--scenarios", nargs="+", default=["uniform"],
-                   choices=("uniform", "determinism", "tactics", "real", "overlap", "bitwise"))
+                   choices=("uniform", "determinism", "tactics", "real", "overlap", "bitwise", "pinned"))
     p.add_argument("--real-rounds", type=int, default=50)
     p.add_argument("--overlap-tokens", nargs="+", type=int, default=[2, 8, 16])
     p.add_argument("--overlap-rounds", type=int, default=30)

@@ -14,6 +14,11 @@ layer's interleaved weights, and CuTeDSL timed on one card:
 
 modal deploy -m frost_integration.modal_app
 FROST_RUN=feas1 python -m frost_integration.modal_app feas1          # Modal's Python
+
+The backend's GPU job: vLLM's tests for it and for the CuTeDSL experts, then the same
+timing with Frost's tactic also pinned, so layout cost is separated from tuner choices:
+
+FROST_RUN=hybrid1 python -m frost_integration.modal_app hybrid1
 """
 
 import os
@@ -29,6 +34,7 @@ from h100_profiling.modal_app import PIN, base
 PATCH = "/patch/vllm-flashinfer-frost.patch"
 KERNEL_TESTS = "tests/kernels/moe/test_flashinfer_frost_moe.py"
 SELECTION_TESTS = "tests/kernels/moe/test_unquantized_backend_selection.py"
+CUTEDSL_TESTS = "tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py"
 SITE = (
     "python -c \"import importlib.util, pathlib; "
     "print(pathlib.Path(importlib.util.find_spec('vllm').origin).parents[1])\""
@@ -171,17 +177,38 @@ def feasibility(outdir, tests_s=420, sweep_s=1080):
     return dict(tests=tests, sweep=sweep)
 
 
+@app.function(image=image, gpu="H100!", cpu=8.0, memory=32768, timeout=2400, volumes=VOLUMES)
+def hybrid(outdir, tests_s=900, sweep_s=900):
+    """vLLM's tests for the backend and for the CuTeDSL experts it falls back to, then
+    stock Frost against Frost on the CuTeDSL layer's weights, autotuned and with both
+    forced to the same tactic, in one container."""
+    env = _restore(dict(os.environ), ("vllm3", "vllm"))
+    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+    tests = _pytest([KERNEL_TESTS, SELECTION_TESTS, CUTEDSL_TESTS], outdir + "/vllm-tests", tests_s,
+                    env=env)
+    sweep_dir = f"/out/{outdir}/sweep"
+    cmd = [sys.executable, "-u", "-m", "h100_profiling.run", "--image", "vllm",
+           "--shapes", "olmoe", "qwen3", "qwen35",
+           "--arms", "cutedsl", "frost", "frost_il", "--tokens", *FEAS_TOKENS,
+           "--scenarios", "uniform", "determinism", "tactics", "pinned", "--repeats", "50",
+           "--no-ceiling", "--out", sweep_dir]
+    sweep = _stream(cmd, "/root", env, sweep_dir, sweep_s, outdir + "/sweep")
+    return dict(tests=tests, sweep=sweep)
+
+
 @app.local_entrypoint()
 def main(plan: str = "cpu"):
     fn = {"cpu": cpu_tests, "gpu": gpu_tests}[plan]
     print("finished", fn.remote(f"{RUN}/{plan}-tests"), flush=True)
 
 
+DEPLOYED = {"feas1": "feasibility", "hybrid1": "hybrid"}
+
+
 def spawn_deployed(plan):
-    """Spawns the feasibility job on the deployed app, so it outlives the local client."""
-    if plan != "feas1":
-        raise ValueError(plan)
-    call = modal.Function.from_name(app.name, "feasibility").spawn(f"{RUN}/feasibility")
+    """Spawns a GPU job on the deployed app, so it outlives the local client."""
+    fn = DEPLOYED[plan]
+    call = modal.Function.from_name(app.name, fn).spawn(f"{RUN}/{fn}")
     print("spawned", call.object_id, flush=True)
 
 
