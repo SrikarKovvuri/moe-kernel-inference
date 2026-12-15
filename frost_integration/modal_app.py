@@ -23,6 +23,15 @@ FROST_RUN=hybrid1 python -m frost_integration.modal_app hybrid1
 The backend's dispatch cutoffs, timed through vLLM against CuTeDSL:
 
 FROST_RUN=cutoffs1 python -m frost_integration.modal_app cutoffs1
+
+End to end (frost_integration/e2e): stage the checkpoints and GSM8K without a GPU, check
+imports and engine arguments without a GPU, then a short smoke run and the full run of
+OLMoE and Qwen3-30B-A3B, each on one H100:
+
+FROST_RUN=e2e python -m frost_integration.modal_app e2e_prepare
+FROST_RUN=e2e python -m frost_integration.modal_app e2e_check
+FROST_RUN=e2e0 python -m frost_integration.modal_app e2e_smoke
+FROST_RUN=e2e1 python -m frost_integration.modal_app e2e
 """
 
 import os
@@ -104,6 +113,8 @@ RUN = os.environ.get("FROST_RUN", "frost1")
 
 def _restore(env, cache_keys):
     cache = "/tmp/cache"
+    # A warm container still holds the last restore, and copytree cannot overwrite symlinks.
+    shutil.rmtree(cache, ignore_errors=True)
     for key in cache_keys:
         if os.path.isdir(f"/cache/{key}"):
             t0 = time.time()
@@ -229,19 +240,94 @@ def cutoffs(outdir, decode_s=1080, large_s=720):
     return runs
 
 
+weights = modal.Volume.from_name("frost-e2e-weights", create_if_missing=True, version=2)
+# Srikar's request bank, streaming metrics and pinned OLMoE revision, used unchanged.
+# Its package has no __init__.py, so the files are copied rather than found by import.
+SERVING = ("cross_hardware_validation/workloads/serving.py",
+           "cross_hardware_validation/benchmarks/serving/common.py",
+           "cross_hardware_validation/environment/prepare.py")
+
+
+def _with_serving(img):
+    for path in SERVING:
+        img = img.add_local_file(path, f"/root/{path}")
+    return img
+
+
+prep_image = _with_serving(
+    modal.Image.debian_slim(python_version="3.12")
+    .uv_pip_install("huggingface_hub", "pyarrow")
+    .add_local_python_source("frost_integration", "h100_profiling")
+)
+e2e_image = _with_serving(image)
+E2E_VOLUMES = {**VOLUMES, "/weights": weights.read_only()}
+E2E_PLANS = {
+    "smoke": dict(reps=1, seconds={"olmoe": 900, "qwen3": 1200}),
+    "full": dict(reps=5, seconds={"olmoe": 1500, "qwen3": 2700}),
+}
+
+
+@app.function(image=prep_image, cpu=4.0, memory=8192, timeout=3600,
+              volumes={"/out": out, "/weights": weights})
+def e2e_prepare(outdir):
+    from frost_integration.e2e.prepare import main
+
+    main(f"/out/{outdir}/manifest.json")
+    weights.commit()
+    out.commit()
+
+
+@app.function(image=e2e_image, cpu=4.0, memory=16384, timeout=900, volumes=E2E_VOLUMES)
+def e2e_check(outdir):
+    """Imports, engine arguments and request plans, without a GPU."""
+    env = dict(os.environ, PYTHONPATH="/root")
+    cmd = [sys.executable, "-u", "-m", "frost_integration.e2e.check"]
+    return _stream(cmd, "/root", env, f"/out/{outdir}", 600, outdir)
+
+
+@app.function(image=e2e_image, gpu="H100!", cpu=8.0, memory=49152, timeout=4800,
+              volumes=E2E_VOLUMES, scaledown_window=2)
+def e2e(outdir, plan="full"):
+    """OLMoE, then Qwen3-30B-A3B if OLMoE completed, each in alternating deployments of
+    the default backend and flashinfer_frost."""
+    cfg = E2E_PLANS[plan]
+    env = _restore(dict(os.environ), ("vllm3", "vllm"))
+    env.pop("VLLM_FLASHINFER_FROST_MAX_TOKENS", None)
+    env["PYTHONPATH"] = "/root"
+    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+    runs = {}
+    for model, seconds in cfg["seconds"].items():
+        dest = f"{outdir}/{model}"
+        cmd = [sys.executable, "-u", "-m", "frost_integration.e2e.run", "--model", model,
+               "--out", f"/out/{dest}", "--seconds", str(seconds), "--reps", str(cfg["reps"])]
+        cmd += ["--smoke"] if plan == "smoke" else []
+        runs[model] = _stream(cmd, "/root", env, f"/out/{dest}", seconds + 120, dest)
+        if runs[model]["exit"]:
+            break
+    return runs
+
+
 @app.local_entrypoint()
 def main(plan: str = "cpu"):
     fn = {"cpu": cpu_tests, "gpu": gpu_tests}[plan]
     print("finished", fn.remote(f"{RUN}/{plan}-tests"), flush=True)
 
 
-DEPLOYED = {"feas1": "feasibility", "hybrid1": "hybrid", "cutoffs1": "cutoffs"}
+DEPLOYED = {
+    "feas1": ("feasibility", {}),
+    "hybrid1": ("hybrid", {}),
+    "cutoffs1": ("cutoffs", {}),
+    "e2e_prepare": ("e2e_prepare", {}),
+    "e2e_check": ("e2e_check", {}),
+    "e2e_smoke": ("e2e", dict(plan="smoke")),
+    "e2e": ("e2e", dict(plan="full")),
+}
 
 
 def spawn_deployed(plan):
-    """Spawns a GPU job on the deployed app, so it outlives the local client."""
-    fn = DEPLOYED[plan]
-    call = modal.Function.from_name(app.name, fn).spawn(f"{RUN}/{fn}")
+    """Spawns a job on the deployed app, so it outlives the local client."""
+    fn, kwargs = DEPLOYED[plan]
+    call = modal.Function.from_name(app.name, fn).spawn(f"{RUN}/{fn}", **kwargs)
     print("spawned", call.object_id, flush=True)
 
 

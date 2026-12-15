@@ -1,0 +1,804 @@
+{
+  "args": {
+    "model": "/weights/qwen3",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.9,
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "seed": 73,
+    "disable_log_stats": true,
+    "worker_extension_cls": "frost_integration.e2e.extension.FrostProbe",
+    "moe_backend": "flashinfer_frost"
+  },
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "flashinfer": "0.7.6.post1",
+  "architecture": [
+    "Qwen3MoeForCausalLM"
+  ],
+  "dtype": "torch.bfloat16",
+  "graph_mode": "FULL_AND_PIECEWISE",
+  "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "compile_mode": "3",
+  "num_gpu_blocks": 2336,
+  "block_size": 64,
+  "kv_cache_tokens": 149504,
+  "kernel": "KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, serving_transient_gib=None, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='flashinfer_frost', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+  "autotune_cache": "/tmp/fi-autotune-prdoey61",
+  "memory": {
+    "used_mib": 73207,
+    "total_mib": 81559
+  },
+  "startup_s": 136.88207285,
+  "arm": "frost",
+  "model": "qwen3",
+  "reps": [
+    0,
+    1
+  ],
+  "first": true,
+  "startup_status": {
+    "kv": {
+      "num_gpu_blocks": 2336,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferFrostExperts": 48
+    },
+    "frost_max_tokens": {
+      "2": 48
+    },
+    "frost_warm": {
+      "True": 48
+    },
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 48
+      },
+      {
+        "path": "frost",
+        "tokens": 1,
+        "calls": 96
+      },
+      {
+        "path": "frost",
+        "tokens": 2,
+        "calls": 96
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 192
+      },
+      {
+        "path": "frost",
+        "tokens": 1,
+        "calls": 240
+      },
+      {
+        "path": "frost",
+        "tokens": 2,
+        "calls": 288
+      }
+    ],
+    "torch_memory": {
+      "allocated": 61163057664,
+      "reserved": 61209575424,
+      "max_allocated": 61306389504,
+      "max_reserved": 61396221952
+    }
+  },
+  "timed_s": 106.40836234699987,
+  "accuracy_s": 220.7658682409999,
+  "status": {
+    "kv": {
+      "num_gpu_blocks": 2336,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferFrostExperts": 48
+    },
+    "frost_max_tokens": {
+      "2": 48
+    },
+    "frost_warm": {
+      "True": 48
+    },
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 48
+      },
+      {
+        "path": "frost",
+        "tokens": 1,
+        "calls": 96
+      },
+      {
+        "path": "frost",
+        "tokens": 2,
+        "calls": 96
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 34,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 52,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 55,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 56,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 57,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 58,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 59,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 60,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 61,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 62,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 63,
+        "calls": 384
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 64,
+        "calls": 336
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 65,
+        "calls": 1008
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 66,
+        "calls": 480
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 67,
+        "calls": 816
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 68,
+        "calls": 624
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 69,
+        "calls": 816
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 70,
+        "calls": 816
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 71,
+        "calls": 528
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 72,
+        "calls": 384
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 73,
+        "calls": 528
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 74,
+        "calls": 576
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 75,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 76,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 77,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 78,
+        "calls": 576
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 79,
+        "calls": 432
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 80,
+        "calls": 384
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 81,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 82,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 83,
+        "calls": 288
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 84,
+        "calls": 288
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 85,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 86,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 87,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 88,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 89,
+        "calls": 384
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 90,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 91,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 92,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 93,
+        "calls": 288
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 94,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 95,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 96,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 97,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 98,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 99,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 100,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 101,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 102,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 103,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 104,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 105,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 106,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 107,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 108,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 109,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 110,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 111,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 112,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 113,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 114,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 115,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 116,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 119,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 121,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 122,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 123,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 124,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 127,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 128,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 129,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 131,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 132,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 139,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 143,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 144,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 145,
+        "calls": 144
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 149,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 153,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 154,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 156,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 161,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 162,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 166,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 199,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 205,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 206,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 208,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 210,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 215,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 216,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 416,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 476,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 478,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 486,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 496,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 499,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 616,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 620,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 624,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 626,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 627,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 639,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 644,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 645,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 646,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 647,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 660,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 669,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 682,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 683,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1024,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1041,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1049,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2000,
+        "calls": 768
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 528
+      }
+    ],
+    "torch_memory": {
+      "allocated": 61163057664,
+      "reserved": 61457039360,
+      "max_allocated": 61340076544,
+      "max_reserved": 61457039360
+    }
+  },
+  "memory_end": {
+    "used_mib": 73445,
+    "total_mib": 81559
+  },
+  "lifetime_s": 468.7045154489999,
+  "complete": true
+}

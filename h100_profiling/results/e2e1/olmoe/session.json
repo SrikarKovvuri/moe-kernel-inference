@@ -1,0 +1,73 @@
+{
+  "model": "olmoe",
+  "reps": 5,
+  "smoke": false,
+  "deadline_s": 1500,
+  "launches": [
+    {
+      "arm": "stock",
+      "name": "0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797374282.0984998,
+      "exit": 0,
+      "seconds": 295.55990500999997
+    },
+    {
+      "arm": "frost",
+      "name": "1_frost",
+      "reps": [
+        0,
+        1
+      ],
+      "start": 1797374577.6637397,
+      "exit": 0,
+      "seconds": 172.17887307400002
+    },
+    {
+      "arm": "stock",
+      "name": "2_stock",
+      "reps": [
+        1,
+        2
+      ],
+      "start": 1797374749.8497477,
+      "exit": 0,
+      "seconds": 150.32602193399998
+    },
+    {
+      "arm": "frost",
+      "name": "3_frost",
+      "reps": [
+        2,
+        3
+      ],
+      "start": 1797374900.179104,
+      "exit": 0,
+      "seconds": 163.64101004600002
+    },
+    {
+      "arm": "stock",
+      "name": "4_stock",
+      "reps": [
+        3,
+        4
+      ],
+      "start": 1797375063.8241248,
+      "exit": 0,
+      "seconds": 153.17199339699994
+    },
+    {
+      "arm": "frost",
+      "name": "5_frost",
+      "reps": [
+        4
+      ],
+      "start": 1797375217.0006502,
+      "exit": 0,
+      "seconds": 137.29135339599998
+    }
+  ],
+  "status": "complete"
+}

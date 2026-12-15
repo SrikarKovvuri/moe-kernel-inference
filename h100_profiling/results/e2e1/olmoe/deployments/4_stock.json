@@ -1,0 +1,446 @@
+{
+  "args": {
+    "model": "/weights/olmoe",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "seed": 73,
+    "disable_log_stats": true,
+    "worker_extension_cls": "frost_integration.e2e.extension.FrostProbe",
+    "moe_backend": "auto"
+  },
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "flashinfer": "0.7.6.post1",
+  "architecture": [
+    "OlmoeForCausalLM"
+  ],
+  "dtype": "torch.bfloat16",
+  "graph_mode": "FULL_AND_PIECEWISE",
+  "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "compile_mode": "3",
+  "num_gpu_blocks": 6404,
+  "block_size": 64,
+  "kv_cache_tokens": 409856,
+  "kernel": "KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, serving_transient_gib=None, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+  "autotune_cache": "/tmp/fi-autotune-78d787ia",
+  "memory": {
+    "used_mib": 65357,
+    "total_mib": 81559
+  },
+  "startup_s": 102.74346494600002,
+  "arm": "stock",
+  "model": "olmoe",
+  "reps": [
+    3,
+    4
+  ],
+  "first": false,
+  "startup_status": {
+    "kv": {
+      "num_gpu_blocks": 6404,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferCuteDSLSm90Experts": 16
+    },
+    "frost_max_tokens": {},
+    "frost_warm": {},
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 16
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 64
+      }
+    ],
+    "torch_memory": {
+      "allocated": 13922898432,
+      "reserved": 13992198144,
+      "max_allocated": 14058595328,
+      "max_reserved": 14120124416
+    }
+  },
+  "timed_s": 42.60052088500004,
+  "accuracy_s": 1.8323788270000705,
+  "status": {
+    "kv": {
+      "num_gpu_blocks": 6404,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferCuteDSLSm90Experts": 16
+    },
+    "frost_max_tokens": {},
+    "frost_warm": {},
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 16
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 62,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 64,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 65,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 66,
+        "calls": 192
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 67,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 68,
+        "calls": 80
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 70,
+        "calls": 160
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 71,
+        "calls": 240
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 72,
+        "calls": 128
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 73,
+        "calls": 176
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 74,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 135,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 136,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 137,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 138,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 141,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 142,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 144,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 151,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 203,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 204,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 208,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 210,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 475,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 483,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 486,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 490,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 518,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 519,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 524,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 527,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 538,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 539,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 540,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 541,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 542,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 563,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 564,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 586,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 587,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1024,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1029,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1040,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1765,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1794,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2000,
+        "calls": 256
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 128
+      }
+    ],
+    "torch_memory": {
+      "allocated": 13922898432,
+      "reserved": 14231273472,
+      "max_allocated": 14092282368,
+      "max_reserved": 14231273472
+    }
+  },
+  "memory_end": {
+    "used_mib": 65585,
+    "total_mib": 81559
+  },
+  "lifetime_s": 147.40654958000005,
+  "complete": true
+}
