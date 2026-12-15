@@ -38,7 +38,7 @@ Every claim is labeled by how we know it:
 
 **Status:** the backend is implemented on vLLM branch `phasemoe/frost-349acd6` and exported as [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch). Its CPU-runnable tests pass on Modal; the GPU tests have not run yet.
 
-**Direction change after run3: Frost + CuTeDSL with one shared copy** ([section 2.10](#210-shared-weights-frost-reading-cutedsls-layout-feasibility-run)). A small FlashInfer patch lets Frost read CuTeDSL's interleaved weights in place. On one H100 it was bitwise identical to stock Frost across every tactic and allocated no extra memory. It also matched stock Frost's latency and kept its wins over CuTeDSL at small T (measured). This avoids design A's prefill slowdown and nondeterminism. The backend has been reworked accordingly: `FlashInferFrostExperts` now subclasses vLLM's SM90 CuTeDSL experts, reuses their weight conversion, and writes Frost's output in place. It is on vLLM branch `phasemoe/frost-cutedsl-349acd6`, and the exported patch above is updated (design A stays on `phasemoe/frost-349acd6`). Its vLLM tests pass on one H100, and the vLLM CuTeDSL tests still pass. With the tactic pinned, the shared layout costs nothing measurable ([section 2.11](#211-the-reworked-backend-on-one-h100-tests-and-same-tactic-parity-hybrid1)). Sections 5–9 below still describe design A.
+**Direction change after run3: Frost + CuTeDSL with one shared copy** ([section 2.10](#210-shared-weights-frost-reading-cutedsls-layout-feasibility-run)). A small FlashInfer patch lets Frost read CuTeDSL's interleaved weights in place. On one H100 it was bitwise identical to stock Frost across every tactic and allocated no extra memory. It also matched stock Frost's latency and kept its wins over CuTeDSL at small T (measured). This avoids design A's prefill slowdown and nondeterminism. The backend has been reworked accordingly: `FlashInferFrostExperts` now subclasses vLLM's SM90 CuTeDSL experts, reuses their weight conversion, and writes Frost's output in place. It is on vLLM branch `phasemoe/frost-cutedsl-349acd6`, and the exported patch above is updated (design A stays on `phasemoe/frost-349acd6`). Its vLLM tests pass on one H100, and the vLLM CuTeDSL tests still pass. With the tactic pinned, the shared layout costs nothing measurable ([section 2.11](#211-the-reworked-backend-on-one-h100-tests-and-same-tactic-parity-hybrid1)). Timed through vLLM, the backend adds no overhead over the raw kernel, and it matches CuTeDSL from 16 to 8,192 tokens. Its default cutoffs are OLMoE 1, Qwen3 2 and Qwen3.5 3 tokens; recorded decode routing lowered Qwen3.5's ([section 2.12](#212-cutoffs-from-the-backend-itself-cutoffs1)). Sections 5–9 below still describe design A.
 
 **Second risk:** Frost needs autotuning at every token count it will serve, because its best kernel variant changes with batch size (measured). vLLM's FlashInfer warmup tunes only once, at `max_num_batched_tokens`, so Frost would never be tuned (read in source). The fix is small: inside that same warmup pass, tune Frost on the first 1…N rows of the dummy batch ([section 7.6](#76-autotuning-hook)).
 
@@ -301,6 +301,41 @@ Qwen3.5 T8 passed in two of the three runs. T5 never passed, though, so T8 can't
 **Determinism and accuracy (measured):** every replay was bitwise identical, and all 63 FP32 checks passed. The worst relative L2 was CuTeDSL 0.0030 and 0.0038 for both Frost arms.
 
 Cost: about 12 minutes of one H100 across the job and the test rerun.
+
+### 2.12 Cutoffs from the backend itself (cutoffs1)
+
+**Setup (measured):** one H100 with both patches. The `flashinfer_frost` backend is built by vLLM's oracle exactly like the CuTeDSL arm, with `VLLM_FLASHINFER_FROST_MAX_TOKENS=8` so Frost serves every batch of up to 8 tokens. It is timed in CUDA-graph replay against CuTeDSL, as decode runs in vLLM.
+
+The raw Frost kernel on the same weights serves as the overhead baseline. Qwen3.5 is also timed on recorded decode routing: five held-out groups at decode steps 16, 64 and 128, plus their step-1 batches as a high-overlap group.
+
+A second sweep covers batches past every cutoff: 16, 128, 1,024 and 8,192 tokens. Data: [cutoffs1 summary](../h100_profiling/results/cutoffs1/summary.md), raw files in [`results/cutoffs1/`](../h100_profiling/results/cutoffs1/).
+
+**Integration overhead (measured):** the backend's median time is within 0.995–1.009 of the raw kernel's at every shape and T. So the vLLM wrapper costs nothing measurable in graph replay.
+
+**Large batches (measured):** the backend matches CuTeDSL, with medians of 0.999–1.003 from 16 to 8,192 tokens. One group at OLMoE 8,192 was 2.4% faster, which is noise, since both run the same kernels.
+
+**Real routing changes Qwen3.5's cutoff (measured):** on the ordinary decode groups, Frost leads CuTeDSL by at least 7% on both clocks through T6. The step-1 group behaves differently:
+- At T4 its tokens use about 20 distinct experts for 32 routes, against about 30 normally.
+- There Frost is 0.96× CuTeDSL at T4 and 0.76× at T8.
+- Under the every-group rule, this sets Qwen3.5's cutoff to 3, down from 4.
+
+At T1 routing cannot matter, because one token's top-k experts are distinct. OLMoE and Qwen3 have no recorded routing yet, so their cutoffs above T1 rest on uniform routing.
+
+**Cutoffs** (largest T at which every T up to it passes the 5% test in every group):
+
+| Shape | This run (backend) | All three kernel runs (§2.11) | Backend default (smaller) | Effective with CUDA graphs (sizes 1, 2, 4, 8) |
+|---|---|---|---|---|
+| olmoe | 2 | 1 | **1** | 1 |
+| qwen3 | 4 | 2 | **2** | 2 |
+| qwen35 | 3 | 4 | **3** | 2 |
+
+Boundary cells pass in some runs and fail in others, so the default takes the smaller of the two columns. The vLLM commit now uses 1, 2 and 3.
+
+In graph mode a batch of 3 is padded to 4, so Qwen3.5's 3 behaves like 2 there. Eager batches of exactly 3 still use Frost.
+
+**Determinism and accuracy (measured):** every replay was bitwise identical, and every FP32 check passed.
+
+Cost: about 10 minutes of one H100.
 
 ---
 
@@ -762,6 +797,8 @@ Confirm each job's configuration and estimated cost before launching (project ru
 | Its latency matches stock Frost within ±2% | Measured in 19 of 21 cells; both misses are in cells where the autotuned tactics differ (cause inferred) |
 | With the tactic pinned, the shared layout has no measurable cost | Measured (hybrid1): medians 0.994–1.011 over 27 cells; 3 single-group misses in both directions |
 | The Frost + CuTeDSL backend passes vLLM's kernel tests on H100 | Measured (hybrid1: backend 45/45, selection 70/70, CuTeDSL 35/35) |
+| The backend adds no measurable overhead over the raw Frost kernel, and matches CuTeDSL at 16–8,192 tokens | Measured (cutoffs1, CUDA-graph replay) |
+| Cutoffs OLMoE 1, Qwen3 2, Qwen3.5 3 | Measured (cutoffs1 plus three kernel runs); OLMoE and Qwen3 above T1 on uniform routing only |
 | Frost speed, determinism and error; CUTLASS vs CuTeDSL at T ≤ 8; tactics vary by T; Frost captures in CUDA graphs | Measured (run1, run2) |
 | Frost-vs-CUTLASS crossovers for olmoe, qwen3, qwen35 (§2.9) | Measured (run3, one card, uniform routing) |
 | Crossovers for dsv3 and mixtral (§2.6) | **Estimated** across cards and versions |

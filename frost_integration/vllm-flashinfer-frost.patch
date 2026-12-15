@@ -416,7 +416,7 @@ index 0000000000..b0bb1ac5f0
 +    reference = _reference(weighted_a, w13, w2, torch.ones_like(topk_weights), topk_ids)
 +    torch.testing.assert_close(output.float(), reference, atol=2e-2, rtol=2e-2)
 diff --git a/tests/kernels/moe/test_unquantized_backend_selection.py b/tests/kernels/moe/test_unquantized_backend_selection.py
-index 9a79366314..46afee15f7 100644
+index 9a79366314..691257ccfe 100644
 --- a/tests/kernels/moe/test_unquantized_backend_selection.py
 +++ b/tests/kernels/moe/test_unquantized_backend_selection.py
 @@ -819,3 +819,149 @@ def test_flashinfer_cutedsl_sm90_backend_parallel_fallback(
@@ -509,7 +509,7 @@ index 9a79366314..46afee15f7 100644
 +    [
 +        (64, 1024, None, 1),  # OLMoE-1B-7B
 +        (128, 768, None, 2),  # Qwen3-30B-A3B
-+        (256, 512, None, 4),  # Qwen3.5-35B-A3B
++        (256, 512, None, 3),  # Qwen3.5-35B-A3B
 +        (8, 1024, None, 0),
 +        (256, 2048, None, 0),  # DeepSeek-V3
 +        (8, 14336, None, 0),  # Mixtral-8x7B
@@ -619,10 +619,10 @@ index 0edb0dbd1b..6e4bd9e0c6 100644
      # the blockscale tensor of activations NVFP4 Quantization.
 diff --git a/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py b/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py
 new file mode 100644
-index 0000000000..29a0576140
+index 0000000000..e4e8dcde71
 --- /dev/null
 +++ b/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py
-@@ -0,0 +1,386 @@
+@@ -0,0 +1,388 @@
 +# SPDX-License-Identifier: Apache-2.0
 +# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 +"""FlashInfer SM90 CuTe-DSL MoE experts that run small unquantized batches on
@@ -682,17 +682,19 @@ index 0000000000..29a0576140
 +
 +    Frost reads an expert's weights once per token routed to it, so its lead
 +    shrinks as tokens start sharing experts: sooner with fewer or larger
-+    experts. Each cutoff is the largest batch up to which Frost beat CuTe-DSL
-+    by at least 5% at every size in H100 layer benchmarks (OLMoE-1B-7B,
-+    Qwen3-30B-A3B, Qwen3.5-35B-A3B); unmeasured expert shapes run CuTe-DSL
-+    throughout. `VLLM_FLASHINFER_FROST_MAX_TOKENS` overrides them.
++    experts, and sooner when decode tokens agree on their experts. Each cutoff
++    is the largest batch up to which Frost beat CuTe-DSL by at least 5% at
++    every size in repeated H100 layer benchmarks (OLMoE-1B-7B, Qwen3-30B-A3B,
++    Qwen3.5-35B-A3B, the last also on recorded decode routing); unmeasured
++    expert shapes run CuTe-DSL throughout.
++    `VLLM_FLASHINFER_FROST_MAX_TOKENS` overrides them.
 +    """
 +    override = envs.VLLM_FLASHINFER_FROST_MAX_TOKENS
 +    if override is not None:
 +        return max(0, min(override, FROST_TOKEN_LIMIT))
 +    if moe_config.intermediate_size_per_partition <= 1024:
 +        if moe_config.num_experts >= 256:
-+            return 4
++            return 3
 +        if moe_config.num_experts >= 128:
 +            return 2
 +        if moe_config.num_experts >= 64:
