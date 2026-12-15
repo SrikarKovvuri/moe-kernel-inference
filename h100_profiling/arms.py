@@ -23,6 +23,7 @@ CUTEDSL_VARIANTS = ("cutedsl", "cutedsl_fused_finalize")
 VLLM_ARMS = (*CUTEDSL_VARIANTS, "cutlass", *TRITON_VARIANTS, "fp8_triton")
 COLONELS_VARIANTS = ("colonels", "colonels_gemv", "colonels_tc", "colonels_copy")
 FI_ARMS = (*CUTEDSL_VARIANTS, *COLONELS_VARIANTS, "frost")
+FROST_IL_ARMS = ("frost_il", "frost_il_out")
 
 
 def init():
@@ -318,12 +319,14 @@ def canonical_w13(shape, w13):
 
 class FiArm:
     """One MoELayer restricted to one backend config, called with precomputed routing.
-    ``copy`` adds the output copy vLLM's modular experts interface would need."""
+    ``copy`` adds the output copy vLLM's modular experts interface would need;
+    ``inplace`` instead passes a persistent output buffer per token count."""
 
-    def __init__(self, shape, layer, weights, inp, kernel, copy=False):
+    def __init__(self, shape, layer, weights, inp, kernel, copy=False, inplace=False):
         self.shape, self.layer, self.weights, self.inp = shape, layer, weights, inp
-        self.kernel, self.copy = kernel, copy
+        self.kernel, self.copy, self.inplace = kernel, copy, inplace
         self.capture, self.autotune = nullcontext, True
+        self.buffers = {}
 
     @staticmethod
     def make_layer(shape, backend):
@@ -347,7 +350,12 @@ class FiArm:
         from flashinfer.fused_moe import MoEActivationPack
 
         i = self.inp
-        y = self.layer(MoEActivationPack(i.x, None, i.ids, i.w), self.weights)
+        out = None
+        if self.inplace:
+            out = self.buffers.get(i.x.shape[0])
+            if out is None:
+                out = self.buffers[i.x.shape[0]] = torch.empty_like(i.x)
+        y = self.layer(MoEActivationPack(i.x, None, i.ids, i.w, output=out), self.weights)
         if self.copy:
             out = torch.empty_like(i.x)
             out.copy_(y)
@@ -406,6 +414,22 @@ def frost_arm(shape, w13, w2, inp):
     torch.cuda.empty_cache()
     layer = FiArm.make_layer(shape, FrostLowLatencyConfig(max_num_tokens=8))
     return FiArm(shape, layer, pack, inp, "flashinfer.frost_low_latency[bf16]")
+
+
+def frost_il_arm(shape, ex, inp, inplace=False):
+    """Frost reading the vLLM CuTeDSL layer's own tensors: its [up 32 | gate 32] w13
+    and its w2, registered without a copy (needs the gated_weight_group_size patch)."""
+    from flashinfer.fused_moe import FrostLowLatencyConfig, MoEWeightPack
+
+    pack = MoEWeightPack()
+    pack.prepare_for("frost_low_latency", {
+        "w1_weight": ex.w13_weight.data,
+        "w2_weight": ex.w2_weight.data,
+        "gated_weight_group_size": 32,
+    })
+    layer = FiArm.make_layer(shape, FrostLowLatencyConfig(max_num_tokens=8))
+    kernel = "flashinfer.frost_low_latency[bf16,cutedsl-w13" + (",output]" if inplace else "]")
+    return FiArm(shape, layer, pack, inp, kernel, inplace=inplace)
 
 
 def reference(shape, w13, w2, x, w, ids):

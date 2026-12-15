@@ -97,6 +97,13 @@ def build(shape, names, w13, w2, inp):
                     out[name] = A.colonels_arm(shape, pack, inp, name.partition("_")[2] or "auto")
             elif name == "frost":
                 out[name] = A.frost_arm(shape, w13, w2, inp)
+            elif name in A.FROST_IL_ARMS:
+                if "cutedsl" not in out:
+                    raise ValueError("frost_il shares the cutedsl arm's weights; list it first")
+                before = torch.cuda.memory_allocated()
+                arm = A.frost_il_arm(shape, out["cutedsl"].ex, inp, inplace=name.endswith("_out"))
+                arm.alloc_delta = torch.cuda.memory_allocated() - before
+                out[name] = arm
             else:
                 raise ValueError(name)
         except Exception as exc:  # record unsupported backends and continue
@@ -192,6 +199,46 @@ def tactics(built):
     except Exception as exc:
         out["autotuner"] = f"{type(exc).__name__}: {exc}"[:300]
     return out
+
+
+FMA_TACTICS = [("ffma", a, b) for a in (1, 2, 4, 8) for b in (1, 2, 4, 8)]
+
+
+def bitwise(built, inp, cases):
+    """Every Frost FMA tactic on the canonical pack and on the CuTeDSL layer's own
+    interleaved tensors, compared bit for bit on each routing case."""
+    from flashinfer.fused_moe import MoEActivationPack
+
+    base, il, cute = built.get("frost"), built.get("frost_il"), built.get("cutedsl")
+    if base is None or il is None:
+        return None
+    rb, ri = base.layer.runners[0], il.layer.runners[0]
+    act = MoEActivationPack(inp.x, None, inp.ids, inp.w)
+    a, b = rb.pack_inputs(act, base.weights), ri.pack_inputs(act, il.weights)
+    res = dict(
+        valid_tactics=[str(t) for t in ri.get_valid_tactics(b, None)],
+        shared_w13=b[3].data_ptr() == cute.ex.w13_weight.data_ptr(),
+        shared_w2=b[4].data_ptr() == cute.ex.w2_weight.data_ptr(),
+        alloc_delta={n: built[n].alloc_delta for n in A.FROST_IL_ARMS if n in built},
+        compared=0, identical=0, mismatched=[],
+    )
+    for c, case in enumerate(cases):
+        inp.load(*case)
+        for tactic in FMA_TACTICS:
+            ref = rb.forward(a, tactic).clone()
+            got = ri.forward(b, tactic)
+            res["compared"] += 1
+            if torch.equal(got, ref):
+                res["identical"] += 1
+            else:
+                diff = (got.float() - ref.float()).abs().max().item()
+                res["mismatched"].append(dict(case=c, tactic=str(tactic), max_abs_diff=diff))
+    out_arm = built.get("frost_il_out")
+    if out_arm is not None:
+        y = out_arm()
+        res["output_in_place"] = y.data_ptr() == out_arm.buffers[inp.x.shape[0]].data_ptr()
+    torch.cuda.synchronize()
+    return res
 
 
 def checks(shape, w13, w2, case, graphs, outputs, inp):
@@ -307,6 +354,11 @@ def run_shape(shape, wanted, a, out):
                 if "determinism" in a.scenarios:
                     for name, g in graphs.items():
                         row.setdefault("determinism", {})[keys[name]] = repeat(g, outputs[name], a.repeats)
+                if "bitwise" in a.scenarios:
+                    bw = bitwise(built, inp, [dev, *groups])
+                    row.setdefault("bitwise", {})[f"b{b}"] = bw
+                    print("BITWISE", shape.name, f"T={t}",
+                          {k: v for k, v in (bw or {}).items() if k != "valid_tactics"}, flush=True)
                 if "uniform" in a.scenarios:
                     for gi, grp in enumerate(groups):
                         inp.load(*grp)
@@ -346,7 +398,7 @@ def main():
     p.add_argument("--reps", type=int, default=15)
     p.add_argument("--no-ceiling", action="store_true")
     p.add_argument("--scenarios", nargs="+", default=["uniform"],
-                   choices=("uniform", "determinism", "tactics", "real", "overlap"))
+                   choices=("uniform", "determinism", "tactics", "real", "overlap", "bitwise"))
     p.add_argument("--real-rounds", type=int, default=50)
     p.add_argument("--overlap-tokens", nargs="+", type=int, default=[2, 8, 16])
     p.add_argument("--overlap-rounds", type=int, default=30)

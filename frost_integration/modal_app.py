@@ -5,6 +5,13 @@ sparse checkout of vLLM's tests at the same commit. From the repository root:
 
 modal run -m frost_integration.modal_app --plan cpu   # oracle and cutoff tests, no GPU
 modal run -m frost_integration.modal_app --plan gpu   # kernel tests on one H100
+
+Shared-weight feasibility (flashinfer-frost-gated-weight-group.patch over the image's
+FlashInfer 0.7.6.post1): FlashInfer's tests, then stock Frost, Frost on the CuTeDSL
+layer's interleaved weights, and CuTeDSL timed on one card:
+
+modal deploy -m frost_integration.modal_app
+FROST_RUN=feas1 python -m frost_integration.modal_app feas1          # Modal's Python
 """
 
 import os
@@ -43,6 +50,37 @@ image = (
     .add_local_python_source("frost_integration", "h100_profiling")
 )
 
+FI_TAG = "f0f9df2bc4f0f8115cc128a6ea15891b2cd152bd"  # v0.7.6.post1, the wheel in base
+FI_PATCH = "/patch/flashinfer-frost-gated-weight-group.patch"
+FI_SITE = SITE.replace("'vllm'", "'flashinfer'")
+FI_TESTS = "tests/moe/test_frost_low_latency_gated_weight_group.py"
+BF16_TESTS = "tests/moe/test_frost_low_latency_bf16.py"
+FI_REGRESSION = [
+    f"{BF16_TESTS}::test_bf16_output_contract_and_independent_call_buffers",
+    f"{BF16_TESTS}::test_bf16_public_layer_and_metadata_rejections",
+    *(f"{BF16_TESTS}::test_bf16_activation_tactics_and_changing_graph_inputs[{i}-activation{i}]"
+      for i in (0, 3, 10)),
+]
+FI_SPARSE = ("/tests/__init__.py", "/tests/moe/__init__.py", "/tests/moe/utils.py",
+             "/tests/moe/test_frost_low_latency.py", f"/{BF16_TESTS}")
+
+fi_image = (
+    base.uv_pip_install("pytest")
+    .run_commands(
+        "git init -q /fisrc && cd /fisrc"
+        " && git remote add origin https://github.com/flashinfer-ai/flashinfer.git"
+        f" && git sparse-checkout set --no-cone {' '.join(FI_SPARSE)}"
+        f" && git fetch -q --depth 1 --filter=blob:none origin {FI_TAG}"
+        " && git checkout -q FETCH_HEAD"
+    )
+    .add_local_file(f"frost_integration/{FI_PATCH.rpartition('/')[2]}", FI_PATCH, copy=True)
+    .run_commands(
+        f"cd $({FI_SITE}) && git apply --include='flashinfer/*' {FI_PATCH}",
+        f"cd /fisrc && git apply --include='tests/*' {FI_PATCH}",
+    )
+    .add_local_python_source("frost_integration", "h100_profiling")
+)
+
 app = modal.App("frost-vllm-integration")
 out = modal.Volume.from_name("h100-moe-profiling-out", create_if_missing=True)
 cache_vol = modal.Volume.from_name("h100-moe-profiling-cache", create_if_missing=True)
@@ -50,9 +88,7 @@ VOLUMES = {"/out": out, "/cache": cache_vol}
 RUN = os.environ.get("FROST_RUN", "frost1")
 
 
-def _pytest(args, outdir, budget_s, cache_keys=()):
-    """Runs pytest from the tests checkout, so `vllm` imports the patched wheel."""
-    env = dict(os.environ)
+def _restore(env, cache_keys):
     cache = "/tmp/cache"
     for key in cache_keys:
         if os.path.isdir(f"/cache/{key}"):
@@ -62,14 +98,25 @@ def _pytest(args, outdir, budget_s, cache_keys=()):
             env.update(TRITON_CACHE_DIR=cache + "/triton", FLASHINFER_WORKSPACE_BASE=cache + "/fi",
                        XDG_CACHE_HOME=cache, VLLM_CACHE_ROOT=cache + "/vllm")
             break
+    return env
+
+
+def _pytest(args, outdir, budget_s, cache_keys=(), cwd="/src", env=None):
+    """Runs pytest from a tests checkout, so imports resolve to the patched wheels."""
+    env = env if env is not None else _restore(dict(os.environ), cache_keys)
     dest = f"/out/{outdir}"
     os.makedirs(dest, exist_ok=True)
     cmd = [sys.executable, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider",
            f"--junitxml={dest}/junit.xml", *args]
+    return _stream(cmd, cwd, env, dest, budget_s, outdir)
+
+
+def _stream(cmd, cwd, env, dest, budget_s, outdir):
+    os.makedirs(dest, exist_ok=True)
     print("RUN", " ".join(cmd), flush=True)
     start = time.time()
     with open(f"{dest}/log.txt", "w") as log:
-        proc = subprocess.Popen(cmd, cwd="/src", env=env, stdout=subprocess.PIPE,
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True)
         last = time.time()
         for line in proc.stdout:
@@ -100,7 +147,39 @@ def gpu_tests(outdir, budget_s=1500):
     return _pytest([KERNEL_TESTS, SELECTION_TESTS], outdir, budget_s, ("vllm3", "vllm"))
 
 
+FEAS_TOKENS = ["1", "2", "3", "4", "5", "6", "8"]
+
+
+@app.function(image=fi_image, gpu="H100!", cpu=8.0, memory=32768, timeout=1800, volumes=VOLUMES)
+def feasibility(outdir, tests_s=420, sweep_s=1080):
+    """FlashInfer's tests for the patch, then the same-card timing sweep, in one container."""
+    env = _restore(dict(os.environ), ("vllm3", "vllm"))
+    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+    tests = _pytest([FI_TESTS, *FI_REGRESSION], outdir + "/flashinfer-tests", tests_s,
+                    cwd="/fisrc", env=env)
+    sweep_dir = f"/out/{outdir}/sweep"
+    cmd = [sys.executable, "-u", "-m", "h100_profiling.run", "--image", "vllm",
+           "--shapes", "olmoe", "qwen3", "qwen35",
+           "--arms", "cutedsl", "frost", "frost_il", "frost_il_out", "--tokens", *FEAS_TOKENS,
+           "--scenarios", "uniform", "determinism", "tactics", "bitwise", "--repeats", "50",
+           "--no-ceiling", "--out", sweep_dir]
+    sweep = _stream(cmd, "/root", env, sweep_dir, sweep_s, outdir + "/sweep")
+    return dict(tests=tests, sweep=sweep)
+
+
 @app.local_entrypoint()
 def main(plan: str = "cpu"):
     fn = {"cpu": cpu_tests, "gpu": gpu_tests}[plan]
     print("finished", fn.remote(f"{RUN}/{plan}-tests"), flush=True)
+
+
+def spawn_deployed(plan):
+    """Spawns the feasibility job on the deployed app, so it outlives the local client."""
+    if plan != "feas1":
+        raise ValueError(plan)
+    call = modal.Function.from_name(app.name, "feasibility").spawn(f"{RUN}/feasibility")
+    print("spawned", call.object_id, flush=True)
+
+
+if __name__ == "__main__":
+    spawn_deployed(*sys.argv[1:])
