@@ -1,0 +1,432 @@
+device NVIDIA H100 80GB HBM3 {'torch': '2.14.0+cu132', 'vllm': '0.35.0rc1.dev914+g349acd674', 'triton': '3.8.0', 'flashinfer-python': '0.7.6.post1', 'nvidia-cutlass-dsl': '4.8.0'}
+2026-12-15 21:12:39,063 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:16<00:00, 16.09s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:16<00:00, 16.09s/profile]
+2026-12-15 21:12:55,230 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:12:55,231 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.98s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.98s/profile]
+2026-12-15 21:13:01,208 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:01,209 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.95s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.95s/profile]
+2026-12-15 21:13:07,160 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:07,160 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:07,161 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=1 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=1 {'cutedsl': 49.94, 'frost': 43.47, 'frost_il': 43.14, 'frost_il_out': 43.07} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:13:07,653 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.10profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.09profile/s]
+2026-12-15 21:13:07,797 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:07,798 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+2026-12-15 21:13:13,824 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:13,824 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.45s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.45s/profile]
+2026-12-15 21:13:20,279 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:20,279 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:20,280 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=2 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=2 {'cutedsl': 82.14, 'frost': 74.21, 'frost_il': 73.97, 'frost_il_out': 74.02} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:13:20,627 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  6.81profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  6.81profile/s]
+2026-12-15 21:13:20,780 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:20,780 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.98s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  5.98s/profile]
+2026-12-15 21:13:26,766 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:26,766 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.03s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.03s/profile]
+2026-12-15 21:13:32,795 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:32,796 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:32,796 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=3 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=3 {'cutedsl': 110.38, 'frost': 106.03, 'frost_il': 106.05, 'frost_il_out': 105.95} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:13:33,165 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:33,167 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:33,167 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  6.00s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:05<00:00,  6.00s/profile]
+2026-12-15 21:13:39,166 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:39,166 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:13:45,221 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:45,222 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:45,222 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=4 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=4 {'cutedsl': 141.46, 'frost': 133.71, 'frost_il': 133.62, 'frost_il_out': 133.9} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:13:45,662 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  5.46profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  5.45profile/s]
+2026-12-15 21:13:45,852 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:45,853 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.04s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:13:51,899 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:51,899 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+2026-12-15 21:13:57,965 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:57,965 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:57,966 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=5 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=5 {'cutedsl': 151.66, 'frost': 166.91, 'frost_il': 164.32, 'frost_il_out': 164.21} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:13:58,437 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:13:58,439 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:13:58,439 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+2026-12-15 21:14:04,511 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:04,512 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.12s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.12s/profile]
+2026-12-15 21:14:10,635 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:10,635 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:14:10,636 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=6 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=6 {'cutedsl': 161.7, 'frost': 188.98, 'frost_il': 189.22, 'frost_il_out': 189.17} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:14:11,146 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:14:11,148 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:11,149 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+2026-12-15 21:14:17,225 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:17,225 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.12s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.12s/profile]
+2026-12-15 21:14:23,343 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:23,344 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:14:23,344 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE olmoe T=8 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT olmoe T=8 {'cutedsl': 205.34, 'frost': 252.61, 'frost_il': 252.85, 'frost_il_out': 252.86} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+allocated after batch 0 1.11 GB
+shape done olmoe 109 s
+2026-12-15 21:14:24,430 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:00<00:00,  5.43profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:00<00:00,  5.43profile/s]
+2026-12-15 21:14:24,617 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:24,617 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+2026-12-15 21:14:30,693 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:30,693 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:14:36,741 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:36,742 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:14:36,742 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=1 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=1 {'cutedsl': 41.87, 'frost': 35.66, 'frost_il': 35.55, 'frost_il_out': 35.3} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:14:37,000 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.23profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.22profile/s]
+2026-12-15 21:14:37,141 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:37,142 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+2026-12-15 21:14:43,241 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:43,241 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.13s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.13s/profile]
+2026-12-15 21:14:49,375 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:49,375 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:14:49,376 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=2 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=2 {'cutedsl': 68.67, 'frost': 60.56, 'frost_il': 60.48, 'frost_il_out': 60.4} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:14:49,677 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  7.72profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  7.71profile/s]
+2026-12-15 21:14:49,809 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:49,810 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+2026-12-15 21:14:55,884 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:14:55,884 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.15s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.15s/profile]
+2026-12-15 21:15:02,032 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:02,032 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:02,033 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=3 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=3 {'cutedsl': 88.72, 'frost': 82.29, 'frost_il': 82.42, 'frost_il_out': 82.27} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:15:02,366 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:02,368 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:02,368 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+2026-12-15 21:15:08,480 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:08,480 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+2026-12-15 21:15:14,588 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:14,588 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:14,589 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=4 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=4 {'cutedsl': 116.53, 'frost': 112.18, 'frost_il': 112.34, 'frost_il_out': 112.62} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:15:14,978 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  6.32profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  6.31profile/s]
+2026-12-15 21:15:15,139 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:15,140 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.09s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.09s/profile]
+2026-12-15 21:15:21,233 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:21,233 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:15:27,289 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:27,289 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:27,290 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=5 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=5 {'cutedsl': 137.34, 'frost': 129.73, 'frost_il': 128.78, 'frost_il_out': 129.06} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:15:27,713 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:27,714 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:27,715 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.09s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.09s/profile]
+2026-12-15 21:15:33,803 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:33,804 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.04s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.04s/profile]
+2026-12-15 21:15:39,843 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:39,843 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:39,844 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=6 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=6 {'cutedsl': 153.78, 'frost': 156.11, 'frost_il': 155.55, 'frost_il_out': 155.52} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:15:40,320 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:40,322 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:40,322 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:15:46,374 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:46,374 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+2026-12-15 21:15:52,458 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:52,459 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:15:52,460 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen3 T=8 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen3 T=8 {'cutedsl': 188.9, 'frost': 199.82, 'frost_il': 199.18, 'frost_il_out': 199.44} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+allocated after batch 0 1.51 GB
+shape done qwen3 89 s
+2026-12-15 21:15:53,429 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:00<00:00, 11.07profile/s]
+2026-12-15 21:15:53,521 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:53,522 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:15:59,572 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:15:59,572 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+2026-12-15 21:16:05,636 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:05,637 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:05,637 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=1 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=1 {'cutedsl': 32.9, 'frost': 27.57, 'frost_il': 28.02, 'frost_il_out': 27.73} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:16:05,901 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.95profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  7.94profile/s]
+2026-12-15 21:16:06,030 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:06,030 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+2026-12-15 21:16:12,055 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:12,056 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+2026-12-15 21:16:18,153 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:18,153 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:18,154 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=2 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=2 {'cutedsl': 50.67, 'frost': 42.94, 'frost_il': 42.98, 'frost_il_out': 42.94} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:16:18,437 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  3.51profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  3.51profile/s]
+2026-12-15 21:16:18,724 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:18,725 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.07s/profile]
+2026-12-15 21:16:24,800 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:24,800 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+2026-12-15 21:16:30,881 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:30,881 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:30,882 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=3 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=3 {'cutedsl': 66.8, 'frost': 58.06, 'frost_il': 58.05, 'frost_il_out': 57.89} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:16:31,185 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:31,186 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:31,187 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.02s/profile]
+2026-12-15 21:16:37,208 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:37,208 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+2026-12-15 21:16:43,289 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:43,290 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:43,290 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=4 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=4 {'cutedsl': 84.61, 'frost': 73.26, 'frost_il': 73.58, 'frost_il_out': 73.54} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:16:43,633 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  6.83profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  6.83profile/s]
+2026-12-15 21:16:43,782 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:43,783 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.05s/profile]
+2026-12-15 21:16:49,834 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:49,834 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.06s/profile]
+2026-12-15 21:16:55,899 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:55,899 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:55,900 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=5 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=5 {'cutedsl': 101.54, 'frost': 90.66, 'frost_il': 90.53, 'frost_il_out': 90.5} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:16:56,260 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:16:56,261 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:16:56,262 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+2026-12-15 21:17:02,374 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:17:02,374 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.10s/profile]
+2026-12-15 21:17:08,476 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:17:08,476 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:17:08,477 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=6 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=6 {'cutedsl': 114.38, 'frost': 100.32, 'frost_il': 100.75, 'frost_il_out': 100.93} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+2026-12-15 21:17:08,864 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:17:08,866 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:17:08,866 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.08s/profile]
+2026-12-15 21:17:14,949 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:17:14,949 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+[AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.11s/profile]
+2026-12-15 21:17:21,059 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 21:17:21,059 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 21:17:21,060 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+BITWISE qwen35 T=8 {'shared_w13': True, 'shared_w2': True, 'alloc_delta': {'frost_il': 0, 'frost_il_out': 0}, 'compared': 96, 'identical': 96, 'mismatched': [], 'output_in_place': True}
+RESULT qwen35 T=8 {'cutedsl': 150.64, 'frost': 134.69, 'frost_il': 134.34, 'frost_il_out': 134.69} {'cutedsl': True, 'frost': True, 'frost_il': True, 'frost_il_out': True}
+allocated after batch 0 1.91 GB
+shape done qwen35 89 s
