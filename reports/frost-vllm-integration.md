@@ -603,7 +603,7 @@ This uses the existing harness in [`h100_profiling/`](../h100_profiling/) with S
 - **Decode sizes:** T ∈ {1, 2, 3, 4, 5, 6, 8, 16, 32}.
 - **Prefill sizes:** T ∈ {256, 1024, 4096, 8192}, CuTeDSL vs CUTLASS vs Triton only. The harness may need a small change for large T, since it was built for decode sizes.
 
-**Done as run3 (§2.9)**, about 31 minutes on one H100. It measured the raw arms. The `flashinfer_frost` backend itself is timed end to end in §9.3 instead.
+**Done as run3 (§2.9)** on one H100, finishing inside its 32-minute work budget. It measured the raw arms. The `flashinfer_frost` backend itself is timed end to end in §9.3 instead.
 
 **Decision gate after 9.2:**
 - ~~Replace the §7.4 policy with the measured Frost/CUTLASS crossover for each shape.~~ Done.
