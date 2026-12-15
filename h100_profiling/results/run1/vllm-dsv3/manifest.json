@@ -1,0 +1,46 @@
+{
+ "device": "NVIDIA H100 80GB HBM3",
+ "sms": 132,
+ "capability": [
+  9,
+  0
+ ],
+ "l2_bytes": 52428800,
+ "cuda": "13.2",
+ "smi": "name, uuid, driver_version, clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-50628c03-f87a-ad4a-522f-3870cb86d2dd, 620.70.06, 1980 MHz, 2619 MHz, 700.00 W\n",
+ "packages": {
+  "torch": "2.14.0+cu132",
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "triton": "3.8.0",
+  "flashinfer-python": "0.7.6.post1",
+  "nvidia-cutlass-dsl": "4.8.0"
+ },
+ "args": {
+  "image": "vllm",
+  "shapes": [
+   "dsv3"
+  ],
+  "tokens": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "arms": null,
+  "groups": 5,
+  "rounds": 50,
+  "reps": 15,
+  "no_ceiling": false,
+  "out": "/out/run1/vllm-dsv3"
+ },
+ "arms": [
+  "cutedsl",
+  "cutedsl_fused_finalize",
+  "cutlass",
+  "triton_shipped",
+  "triton_tuned",
+  "triton_fc2",
+  "triton_swapab",
+  "fp8_triton"
+ ]
+}

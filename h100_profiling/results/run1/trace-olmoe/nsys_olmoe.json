@@ -1,0 +1,665 @@
+[
+ {
+  "arm": "cutedsl",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 43.823499999999996,
+  "busy_us": 51.903000000000006,
+  "gap_us": -7.983999999999998,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)8, ",
+    "us": 2.144
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 26.031999999999996
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 14.208
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 9.28
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 44.1275,
+  "busy_us": 43.232,
+  "gap_us": 0.8319999999999972,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)8, ",
+    "us": 2.4
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 26.287999999999997
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 14.032
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 49.824,
+  "busy_us": 49.7755,
+  "gap_us": 0.031999999999996476,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)7>(const int *, int *, int *, long *, long, int, int",
+    "us": 2.208
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 2.304
+   },
+   {
+    "pos": 2,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)32, (int)128, (int)64, (int)4, (",
+    "us": 24.991
+   },
+   {
+    "pos": 3,
+    "name": "void cutlass::Kernel<cutlass::gemm::kernel::MoeFCGemm<cutlass::gemm::threadblock::MmaMultistage<cutlass::gemm::GemmShape<(int)32, (int)128, (int)64>, cutlass::t",
+    "us": 15.04
+   },
+   {
+    "pos": 4,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::finalizeMoeRoutingKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::Scal",
+    "us": 5.104
+   }
+  ]
+ },
+ {
+  "arm": "triton_shipped",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 44.623999999999995,
+  "busy_us": 44.656,
+  "gap_us": -0.03200000000000358,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.96
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 25.216
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 1.856
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 14.304
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.112
+   }
+  ]
+ },
+ {
+  "arm": "triton_swapab",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 43.696,
+  "busy_us": 43.679500000000004,
+  "gap_us": 0.031999999999996476,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.896
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 24.672
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 1.7915
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 14.223500000000001
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 1.92
+   }
+  ]
+ },
+ {
+  "arm": "fp8_triton",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 9,
+  "span_us": 38.736000000000004,
+  "busy_us": 32.896,
+  "gap_us": 5.824000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.632
+   },
+   {
+    "pos": 1,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.44
+   },
+   {
+    "pos": 2,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.96
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 13.984
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 1.952
+   },
+   {
+    "pos": 5,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.44
+   },
+   {
+    "pos": 6,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.408
+   },
+   {
+    "pos": 7,
+    "name": "fused_moe_kernel",
+    "us": 8.032
+   },
+   {
+    "pos": 8,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 1.952
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 70.75200000000001,
+  "busy_us": 84.33500000000001,
+  "gap_us": -13.552,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)8, ",
+    "us": 2.144
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 42.879999999999995
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 23.871499999999997
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 15.1035
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 67.42349999999999,
+  "busy_us": 69.3115,
+  "gap_us": -1.8560000000000016,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)8, ",
+    "us": 2.112
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 42.736000000000004
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 23.9675
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 76.2555,
+  "busy_us": 75.1675,
+  "gap_us": 1.024000000000001,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)7>(const int *, int *, int *, long *, long, int, int",
+    "us": 2.208
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 2.336
+   },
+   {
+    "pos": 2,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16>(const long *, te",
+    "us": 2.912
+   },
+   {
+    "pos": 3,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)128, (int)128, (int)64, (int)3, ",
+    "us": 41.36
+   },
+   {
+    "pos": 4,
+    "name": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cute::tuple<long, long, long>>, cutlass::gemm::collective::Col",
+    "us": 25.904000000000003
+   }
+  ]
+ },
+ {
+  "arm": "triton_shipped",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 76.656,
+  "busy_us": 76.832,
+  "gap_us": -0.22399999999999665,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.96
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 46.144
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.08
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 25.6
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.112
+   }
+  ]
+ },
+ {
+  "arm": "triton_swapab",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 76.54400000000001,
+  "busy_us": 76.7355,
+  "gap_us": -0.06399999999999295,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.96
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 46.608000000000004
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.0
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 24.896
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.016
+   }
+  ]
+ },
+ {
+  "arm": "fp8_triton",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 9,
+  "span_us": 51.616,
+  "busy_us": 45.968,
+  "gap_us": 5.759999999999998,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.632
+   },
+   {
+    "pos": 1,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.376
+   },
+   {
+    "pos": 2,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.896
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 22.24
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.112
+   },
+   {
+    "pos": 5,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.472
+   },
+   {
+    "pos": 6,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.472
+   },
+   {
+    "pos": 7,
+    "name": "fused_moe_kernel",
+    "us": 12.704
+   },
+   {
+    "pos": 8,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 1.92
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 190.99099999999999,
+  "busy_us": 210.0625,
+  "gap_us": -19.135999999999996,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)",
+    "us": 2.656
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 122.032
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 63.120000000000005
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 22.4
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 185.7115,
+  "busy_us": 188.25549999999998,
+  "gap_us": -2.5600000000000023,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)128, (int)",
+    "us": 2.784
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 122.4
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 63.248000000000005
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 191.1835,
+  "busy_us": 190.3995,
+  "gap_us": 0.8640000000000043,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)7>(const int *, int *, int *, long *, long, int, int",
+    "us": 2.208
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 2.464
+   },
+   {
+    "pos": 2,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16>(const long *, te",
+    "us": 2.976
+   },
+   {
+    "pos": 3,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)128, (int)128, (int)64, (int)3, ",
+    "us": 117.0875
+   },
+   {
+    "pos": 4,
+    "name": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cute::tuple<long, long, long>>, cutlass::gemm::collective::Col",
+    "us": 65.504
+   }
+  ]
+ },
+ {
+  "arm": "triton_shipped",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 193.5195,
+  "busy_us": 193.5025,
+  "gap_us": 0.0010000000000047748,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, (int)256>(const T1 *, int *, int *, int *, int *, int, int, unsigned long, int, int, bool, i",
+    "us": 9.088
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 117.37450000000001
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.112
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 62.382999999999996
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.592
+   }
+  ]
+ },
+ {
+  "arm": "triton_swapab",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 191.3435,
+  "busy_us": 191.567,
+  "gap_us": -0.17550000000001376,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, (int)256>(const T1 *, int *, int *, int *, int *, int, int, unsigned long, int, int, bool, i",
+    "us": 9.056
+   },
+   {
+    "pos": 1,
+    "name": "fused_moe_kernel",
+    "us": 114.751
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.208
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 62.72
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.688
+   }
+  ]
+ },
+ {
+  "arm": "fp8_triton",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 9,
+  "span_us": 117.9515,
+  "busy_us": 112.6555,
+  "gap_us": 5.4084999999999965,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.696
+   },
+   {
+    "pos": 1,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.456
+   },
+   {
+    "pos": 2,
+    "name": "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, (int)256>(const T1 *, int *, int *, int *, int *, int, int, unsigned long, int, int, bool, i",
+    "us": 9.104
+   },
+   {
+    "pos": 3,
+    "name": "fused_moe_kernel",
+    "us": 59.7595
+   },
+   {
+    "pos": 4,
+    "name": "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bo",
+    "us": 2.368
+   },
+   {
+    "pos": 5,
+    "name": "void vllm::absmax_reduction_flat<c10::BFloat16, c10::Float8_e4m3fn>(float *, const T1 *, long)",
+    "us": 1.44
+   },
+   {
+    "pos": 6,
+    "name": "void vllm::scaled_fp8_quant_kernel_strided_dynamic<c10::BFloat16, c10::Float8_e4m3fn>(T2 *, const T1 *, const float *, int, long, long)",
+    "us": 1.504
+   },
+   {
+    "pos": 7,
+    "name": "fused_moe_kernel",
+    "us": 32.72
+   },
+   {
+    "pos": 8,
+    "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+    "us": 2.528
+   }
+  ]
+ }
+]

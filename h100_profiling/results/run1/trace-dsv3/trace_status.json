@@ -1,0 +1,26 @@
+{
+ "nsys": "/usr/local/cuda/bin/nsys",
+ "ncu": "/usr/local/cuda/bin/ncu",
+ "runs": [
+  {
+   "shape": "dsv3",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 278.6364846229553
+  },
+  {
+   "shape": "dsv3",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 0,
+   "s": 80.98939061164856
+  },
+  {
+   "shape": "dsv3",
+   "tool": "ncu",
+   "arm": "triton_shipped",
+   "rc": 0,
+   "s": 50.56966733932495
+  }
+ ]
+}

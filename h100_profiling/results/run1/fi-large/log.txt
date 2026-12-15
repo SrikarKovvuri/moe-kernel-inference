@@ -1,0 +1,704 @@
+device NVIDIA H100 80GB HBM3 {'torch': '2.14.0+cu132', 'vllm': '0.35.0rc1.dev914+g349acd674', 'triton': '3.8.0', 'flashinfer-python': '0.7.8rc3', 'nvidia-cutlass-dsl': '4.8.0'}
+ceiling {'mb': 25, 'us': 14.112000353634357, 'gbs': 1771.5419057200904, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 1260.080632630895}
+ceiling {'mb': 50, 'us': 22.064000368118286, 'gbs': 2266.134842539627, 'programs': 2112, 'block': 8192, 'torch_sum_gbs': 1797.0098064680597}
+ceiling {'mb': 75, 'us': 30.09600006043911, 'gbs': 2492.0255133367955, 'programs': 2112, 'block': 8192, 'torch_sum_gbs': 2119.1228895250215}
+ceiling {'mb': 100, 'us': 38.15999999642372, 'gbs': 2620.5450736208545, 'programs': 2112, 'block': 2048, 'torch_sum_gbs': 2312.245573526114}
+ceiling {'mb': 200, 'us': 70.01599669456482, 'gbs': 2856.4900800094665, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 2518.130499416094}
+ceiling {'mb': 400, 'us': 134.14399325847626, 'gbs': 2981.870378864131, 'programs': 2112, 'block': 2048, 'torch_sum_gbs': 2807.72692332916}
+ceiling {'mb': 800, 'us': 262.35198974609375, 'gbs': 3049.3384127722684, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 2945.6817471906284}
+Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=8,N=14336,device_name=NVIDIA_H100_80GB_HBM3.json
+2026-12-15 00:49:20,655 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.95s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.95s/profile]
+2026-12-15 00:49:38,698 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:49:38,700 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:17<00:00, 17.61s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:17<00:00, 17.61s/profile]
+2026-12-15 00:49:56,349 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT mixtral T=1 {'triton_shipped': 260.13, 'cutedsl': 257.9, 'colonels': 245.15} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:49:57,541 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.94profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.94profile/s]
+2026-12-15 00:49:57,885 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:49:57,886 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:07<00:00,  7.42s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:07<00:00,  7.42s/profile]
+2026-12-15 00:50:05,314 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT mixtral T=2 {'triton_shipped': 378.54, 'cutedsl': 387.76, 'colonels': 358.45} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:50:05,828 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.82profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.82profile/s]
+2026-12-15 00:50:06,384 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:50:06,386 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:10<00:00, 10.04s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:10<00:00, 10.04s/profile]
+2026-12-15 00:50:16,425 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT mixtral T=4 {'triton_shipped': 713.52, 'cutedsl': 738.58, 'colonels': 713.86} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:50:17,823 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  1.78profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:00<00:00,  1.78profile/s]
+2026-12-15 00:50:18,392 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:50:18,393 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:12<00:00, 12.34s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:12<00:00, 12.34s/profile]
+2026-12-15 00:50:30,739 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT mixtral T=8 {'triton_shipped': 952.77, 'cutedsl': 979.39, 'colonels': 920.83} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+shape done mixtral 76 s
+Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=2048,device_name=NVIDIA_H100_80GB_HBM3.json
+2026-12-15 00:50:32,295 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.15s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.15s/profile]
+2026-12-15 00:50:49,453 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=1 {'triton_shipped': 258.1, 'cutedsl': 265.73} {'triton_shipped': True, 'cutedsl': True}
+2026-12-15 00:50:49,708 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  3.05profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  3.05profile/s]
+2026-12-15 00:50:50,039 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=2 {'triton_shipped': 481.41, 'cutedsl': 506.7} {'triton_shipped': True, 'cutedsl': True}
+2026-12-15 00:50:50,417 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.66profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.66profile/s]
+2026-12-15 00:50:51,023 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=4 {'triton_shipped': 931.46, 'cutedsl': 953.31} {'triton_shipped': True, 'cutedsl': True}
+2026-12-15 00:50:51,667 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.39s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.39s/profile]
+2026-12-15 00:50:53,086 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=8 {'triton_shipped': 1837.26, 'cutedsl': 1766.06} {'triton_shipped': True, 'cutedsl': True}
+2026-12-15 00:50:54,371 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.60s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.60s/profile]
+2026-12-15 00:51:01,015 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=1 {'triton_shipped': 258.1, 'cutedsl': 265.73, 'triton_shipped#b1': 257.5, 'colonels': 243.2} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:51:01,274 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:08<00:00,  8.01s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:08<00:00,  8.01s/profile]
+2026-12-15 00:51:09,284 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=2 {'triton_shipped': 481.41, 'cutedsl': 506.7, 'triton_shipped#b1': 481.34, 'colonels': 470.32} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:51:09,662 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:10<00:00, 10.18s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:10<00:00, 10.18s/profile]
+2026-12-15 00:51:19,848 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=4 {'triton_shipped': 931.46, 'cutedsl': 953.31, 'triton_shipped#b1': 931.04, 'colonels': 894.14} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+2026-12-15 00:51:20,484 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s]fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=32 WN=8 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=4 requires 270336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=8 BN=64 WN=8 STAGES=5 requires 335872 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=4 requires 282624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=24 BN=64 WN=8 STAGES=5 requires 348160 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=4 requires 294912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=40 BN=64 WN=8 STAGES=5 requires 360448 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=3 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=4 requires 307200 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=56 BN=64 WN=8 STAGES=5 requires 372736 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=3 requires 254976 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=4 requires 320512 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=72 BN=64 WN=8 STAGES=5 requires 386048 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=3 requires 267264 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=4 requires 332800 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=88 BN=64 WN=8 STAGES=5 requires 398336 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=3 requires 279552 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=4 requires 345088 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=104 BN=64 WN=8 STAGES=5 requires 410624 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=3 requires 291840 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=4 requires 357376 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=8 STAGES=5 requires 422912 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=4 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=120 BN=64 WN=4 STAGES=5 requires 241664 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=4 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=32 WN=8 STAGES=5 requires 236544 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=32 WN=8 STAGES=5 requires 246784 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=4 requires 276480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=16 BN=64 WN=8 STAGES=5 requires 342016 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=4 requires 288768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=32 BN=64 WN=8 STAGES=5 requires 354304 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=3 requires 235520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=4 requires 301056 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=48 BN=64 WN=8 STAGES=5 requires 366592 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=3 requires 247808 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=4 requires 313344 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=64 BN=64 WN=8 STAGES=5 requires 378880 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=3 requires 261120 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=4 requires 326656 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=80 BN=64 WN=8 STAGES=5 requires 392192 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=3 requires 273408 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=4 requires 338944 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=96 BN=64 WN=8 STAGES=5 requires 404480 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=3 requires 285696 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=4 requires 351232 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=112 BN=64 WN=8 STAGES=5 requires 416768 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=3 requires 297984 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=4 requires 363520 bytes of shared memory but SM90 max is 232448 — skipping launch
+fused_moe: BM=128 BN=64 WN=8 STAGES=5 requires 429056 bytes of shared memory but SM90 max is 232448 — skipping launch
+
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:15<00:00, 15.20s/profile]
+[AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:15<00:00, 15.20s/profile]
+2026-12-15 00:51:35,692 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=8 {'triton_shipped': 1837.26, 'cutedsl': 1766.06, 'triton_shipped#b1': 1838.29, 'colonels': 1709.38} {'triton_shipped': True, 'cutedsl': True, 'colonels': True}
+shape done dsv3 65 s

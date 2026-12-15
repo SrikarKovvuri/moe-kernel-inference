@@ -1,0 +1,122 @@
+device NVIDIA H100 80GB HBM3 {'torch': '2.14.0+cu132', 'vllm': '0.35.0rc1.dev914+g349acd674', 'triton': '3.8.0', 'flashinfer-python': '0.7.6.post1', 'nvidia-cutlass-dsl': '4.8.0'}
+ceiling {'mb': 25, 'us': 13.887999579310417, 'gbs': 1800.115261901623, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 1281.7883838706996}
+ceiling {'mb': 50, 'us': 21.824000403285027, 'gbs': 2291.0556761387256, 'programs': 2112, 'block': 8192, 'torch_sum_gbs': 1827.4853990676427}
+ceiling {'mb': 75, 'us': 29.791999608278275, 'gbs': 2517.4543832620025, 'programs': 2112, 'block': 8192, 'torch_sum_gbs': 2130.6818297271393}
+ceiling {'mb': 100, 'us': 37.79200091958046, 'gbs': 2646.062594377978, 'programs': 2112, 'block': 8192, 'torch_sum_gbs': 2306.273136472011}
+ceiling {'mb': 200, 'us': 70.15999779105186, 'gbs': 2850.627227720748, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 2533.441503162986}
+ceiling {'mb': 400, 'us': 134.12799686193466, 'gbs': 2982.226003209025, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 2810.567741886173}
+ceiling {'mb': 800, 'us': 262.2240036725998, 'gbs': 3050.8267313271645, 'programs': 1056, 'block': 8192, 'torch_sum_gbs': 2948.461041272288}
+2026-12-15 00:53:13,573 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.46s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.46s/profile]
+2026-12-15 00:53:31,105 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:53:31,106 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:10<00:00, 10.51s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:10<00:00, 10.51s/profile]
+2026-12-15 00:53:41,616 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=256,N=2048,device_name=NVIDIA_H100_80GB_HBM3.json
+RESULT dsv3 T=1 {'cutedsl': 262.45, 'cutedsl_fused_finalize': 248.53, 'triton_shipped': 250.27, 'triton_tuned': 250.1, 'triton_fc2': 249.63, 'triton_swapab': 249.55} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True}
+2026-12-15 00:54:20,845 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.31profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.31profile/s]
+2026-12-15 00:54:21,283 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:54:21,284 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.40profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  2.39profile/s]
+2026-12-15 00:54:21,704 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=2 {'cutedsl': 498.26, 'cutedsl_fused_finalize': 482.03, 'triton_shipped': 477.9, 'triton_tuned': 477.55, 'triton_fc2': 477.89, 'triton_swapab': 477.78} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True}
+2026-12-15 00:54:25,245 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.30profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:00<00:00,  1.30profile/s]
+2026-12-15 00:54:26,020 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:54:26,021 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  67%|██████▋   | 2/3 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:01<00:00,  1.00s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 3/3 [00:01<00:00,  1.00s/profile]
+2026-12-15 00:54:27,027 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=4 {'cutedsl': 951.76, 'cutedsl_fused_finalize': 936.14, 'triton_shipped': 931.73, 'triton_tuned': 931.89, 'triton_fc2': 931.87, 'triton_swapab': 931.34} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True}
+2026-12-15 00:54:32,042 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.46s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.46s/profile]
+2026-12-15 00:54:33,508 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:54:33,511 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.46s/profile]
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.46s/profile]
+2026-12-15 00:54:34,974 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=8 {'cutedsl': 1769.47, 'cutedsl_fused_finalize': 1752.62, 'triton_shipped': 1829.22, 'triton_tuned': 1829.49, 'triton_fc2': 1829.25, 'triton_swapab': 1850.64} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True}
+2026-12-15 00:54:43,636 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:   0%|          | 0/21 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:   5%|▍         | 1/21 [00:00<00:11,  1.70profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  10%|▉         | 2/21 [00:01<00:10,  1.78profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  14%|█▍        | 3/21 [00:01<00:12,  1.46profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  19%|█▉        | 4/21 [00:03<00:15,  1.07profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  24%|██▍       | 5/21 [00:05<00:21,  1.37s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  29%|██▊       | 6/21 [00:08<00:30,  2.01s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  33%|███▎      | 7/21 [00:12<00:38,  2.77s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  38%|███▊      | 8/21 [00:17<00:44,  3.45s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  43%|████▎     | 9/21 [00:22<00:47,  3.94s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  48%|████▊     | 10/21 [00:28<00:47,  4.30s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  52%|█████▏    | 11/21 [00:33<00:45,  4.58s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  57%|█████▋    | 12/21 [00:38<00:43,  4.83s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  62%|██████▏   | 13/21 [00:44<00:40,  5.06s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  67%|██████▋   | 14/21 [00:49<00:36,  5.27s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  71%|███████▏  | 15/21 [00:56<00:33,  5.51s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  76%|███████▌  | 16/21 [01:02<00:29,  5.90s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  81%|████████  | 17/21 [01:10<00:25,  6.48s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  86%|████████▌ | 18/21 [01:18<00:20,  6.99s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  90%|█████████ | 19/21 [01:27<00:14,  7.46s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1:  95%|█████████▌| 20/21 [01:37<00:08,  8.13s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [01:53<00:00, 10.59s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm1: 100%|██████████| 21/21 [01:53<00:00,  5.40s/profile]
+
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:   0%|          | 0/21 [00:00<?, ?profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:   5%|▍         | 1/21 [00:00<00:13,  1.53profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  10%|▉         | 2/21 [00:01<00:13,  1.38profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  14%|█▍        | 3/21 [00:02<00:15,  1.14profile/s]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  19%|█▉        | 4/21 [00:04<00:19,  1.15s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  24%|██▍       | 5/21 [00:06<00:25,  1.60s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  29%|██▊       | 6/21 [00:09<00:33,  2.21s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  33%|███▎      | 7/21 [00:14<00:41,  2.95s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  38%|███▊      | 8/21 [00:19<00:46,  3.60s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  43%|████▎     | 9/21 [00:24<00:49,  4.08s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  48%|████▊     | 10/21 [00:29<00:48,  4.43s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  52%|█████▏    | 11/21 [00:34<00:46,  4.69s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  57%|█████▋    | 12/21 [00:40<00:44,  4.90s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  62%|██████▏   | 13/21 [00:45<00:40,  5.07s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  67%|██████▋   | 14/21 [00:51<00:36,  5.21s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  71%|███████▏  | 15/21 [00:56<00:31,  5.33s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  76%|███████▌  | 16/21 [01:02<00:27,  5.46s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  81%|████████  | 17/21 [01:08<00:22,  5.63s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  86%|████████▌ | 18/21 [01:14<00:17,  5.78s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  90%|█████████ | 19/21 [01:21<00:12,  6.03s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2:  95%|█████████▌| 20/21 [01:28<00:06,  6.41s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [01:39<00:00,  7.81s/profile]
+[AutoTuner]: Tuning trtllm::fused_moe::gemm2: 100%|██████████| 21/21 [01:39<00:00,  4.75s/profile]
+2026-12-15 00:58:18,624 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=1 {'cutedsl': 262.45, 'cutedsl_fused_finalize': 248.53, 'triton_shipped': 250.27, 'triton_tuned': 250.1, 'triton_fc2': 249.63, 'triton_swapab': 249.55, 'triton_shipped#b1': 250.9, 'cutlass': 261.7, 'fp8_triton': 147.17} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True, 'cutlass': True, 'fp8_triton': True}
+2026-12-15 00:58:19,664 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 00:58:19,669 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=2 {'cutedsl': 498.26, 'cutedsl_fused_finalize': 482.03, 'triton_shipped': 477.9, 'triton_tuned': 477.55, 'triton_fc2': 477.89, 'triton_swapab': 477.78, 'triton_shipped#b1': 478.43, 'cutlass': 491.65, 'fp8_triton': 260.24} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True, 'cutlass': True, 'fp8_triton': True}
+2026-12-15 00:58:20,845 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 00:58:20,851 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=4 {'cutedsl': 951.76, 'cutedsl_fused_finalize': 936.14, 'triton_shipped': 931.73, 'triton_tuned': 931.89, 'triton_fc2': 931.87, 'triton_swapab': 931.34, 'triton_shipped#b1': 931.94, 'cutlass': 929.54, 'fp8_triton': 488.32} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True, 'cutlass': True, 'fp8_triton': True}
+2026-12-15 00:58:21,690 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 00:58:21,695 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+RESULT dsv3 T=8 {'cutedsl': 1769.47, 'cutedsl_fused_finalize': 1752.62, 'triton_shipped': 1829.22, 'triton_tuned': 1829.49, 'triton_fc2': 1829.25, 'triton_swapab': 1850.64, 'triton_shipped#b1': 1830.35, 'cutlass': 1767.62, 'fp8_triton': 937.87} {'cutedsl': True, 'cutedsl_fused_finalize': True, 'triton_shipped': True, 'triton_tuned': True, 'triton_fc2': True, 'triton_swapab': True, 'cutlass': True, 'fp8_triton': True}
+shape done dsv3 313 s
