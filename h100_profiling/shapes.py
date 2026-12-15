@@ -45,11 +45,56 @@ def weights(shape, seed=0):
     return w13, w2
 
 
-def routing(shape, tokens, seed):
-    """Distinct uniform experts per token with softmax weights over the chosen logits."""
-    g = torch.Generator().manual_seed(seed)
-    ids = torch.stack([torch.randperm(shape.experts, generator=g)[: shape.top_k] for _ in range(tokens)])
+def _values(shape, ids, g):
+    tokens = ids.shape[0]
     logits = torch.randn(tokens, shape.top_k, generator=g)
     w = torch.softmax(logits, dim=-1)
     x = torch.randn(tokens, shape.hidden, generator=g).to(torch.bfloat16)
     return x.cuda(), w.float().cuda(), ids.to(torch.int32).cuda()
+
+
+def routing(shape, tokens, seed):
+    """Distinct uniform experts per token with softmax weights over the chosen logits."""
+    g = torch.Generator().manual_seed(seed)
+    ids = torch.stack([torch.randperm(shape.experts, generator=g)[: shape.top_k] for _ in range(tokens)])
+    return _values(shape, ids, g)
+
+
+def overlap_levels(shape, tokens):
+    """Distinct-expert counts from full sharing (top_k) to none (tokens * top_k)."""
+    k, most = shape.top_k, min(shape.experts, tokens * shape.top_k)
+    levels = {d for d in (k, 2 * k, 4 * k, 6 * k, 8 * k, most) if d <= most}
+    if len(levels) < 3:
+        levels.add((k + most) // 2)
+    return sorted(levels)
+
+
+def overlap_routing(shape, tokens, distinct, seed):
+    """Exactly ``distinct`` experts in the batch, each used by at least one token and
+    shared as evenly as possible. Every token still routes to top_k distinct experts."""
+    k = shape.top_k
+    g = torch.Generator().manual_seed(seed)
+    pool = torch.randperm(shape.experts, generator=g)[:distinct]
+    rows = []
+    for t in range(tokens):
+        row = pool[[(t * k + j) % distinct for j in range(k)]]
+        rows.append(row[torch.randperm(k, generator=g)])
+    return _values(shape, torch.stack(rows), g)
+
+
+def real_cases(path=None):
+    """Real Qwen3.5 decode routes, bundled by extract_routes.py."""
+    import gzip
+    import json
+    import os
+    from pathlib import Path
+
+    path = path or os.environ.get("H100_ROUTES") or Path(__file__).with_name("routes") / "qwen35_decode.json.gz"
+    with gzip.open(path, "rt") as f:
+        return json.load(f)
+
+
+def case_routing(shape, ids, tokens, seed):
+    """The first ``tokens`` rows of one captured batch, with fresh activations."""
+    g = torch.Generator().manual_seed(seed)
+    return _values(shape, torch.tensor(ids[:tokens]), g)

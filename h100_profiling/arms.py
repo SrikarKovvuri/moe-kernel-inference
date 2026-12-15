@@ -21,7 +21,8 @@ _layers = 0
 TRITON_VARIANTS = ("triton_shipped", "triton_tuned", "triton_fc2", "triton_swapab")
 CUTEDSL_VARIANTS = ("cutedsl", "cutedsl_fused_finalize")
 VLLM_ARMS = (*CUTEDSL_VARIANTS, "cutlass", *TRITON_VARIANTS, "fp8_triton")
-FI_ARMS = ("cutedsl", "colonels")
+COLONELS_VARIANTS = ("colonels", "colonels_gemv", "colonels_tc", "colonels_copy")
+FI_ARMS = (*CUTEDSL_VARIANTS, *COLONELS_VARIANTS, "frost")
 
 
 def init():
@@ -38,6 +39,18 @@ def init():
             initialize_model_parallel(1, 1)
         if not is_workspace_manager_initialized():
             init_workspace_manager(torch.device("cuda"))
+
+
+def release():
+    """Drops the layers vLLM registered by prefix, so a batch's weights can be freed."""
+    import gc
+
+    ctx = getattr(_cfg.compilation_config, "static_forward_context", None) if _cfg else None
+    if ctx:
+        for k in [k for k in ctx if k.startswith("model.layers.")]:
+            del ctx[k]
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 @contextmanager
@@ -90,7 +103,7 @@ def vllm_layer(shape, backend, w13, w2):
         ex = runner.routed_experts
         if ex.w13_weight.shape != w13.shape or ex.w2_weight.shape != w2.shape:
             raise RuntimeError(f"Padded layout {tuple(ex.w13_weight.shape)} for {backend}")
-        if backend == "TRITON":
+        if backend == "TRITON" and w13.is_cuda:
             # Triton keeps the checkpoint layout, so it can alias the base tensors.
             ex.w13_weight.data = w13
             ex.w2_weight.data = w2
@@ -289,60 +302,57 @@ class Fp8Arm:
         torch.cuda.synchronize()
 
 
-# Colonels (FlashInfer unified API; not wired into the pinned vLLM) -----------
+# FlashInfer unified-API backends (not wired into the pinned vLLM) -------------
 
 
-class ColonelsArm:
-    kernel = "flashinfer.colonels_bf16"
+def canonical_w13(shape, w13):
+    """vLLM's w13 is [gate; up]; FlashInfer's canonical input is [up, gate]. Built
+    expert by expert on the GPU so host-resident base weights need no host copy."""
+    i = shape.inter
+    out = torch.empty(w13.shape, device="cuda", dtype=w13.dtype)
+    for e in range(w13.shape[0]):
+        out[e, :i].copy_(w13[e, i:])
+        out[e, i:].copy_(w13[e, :i])
+    return out
 
-    def __init__(self, shape, w13, w2, inp):
+
+class FiArm:
+    """One MoELayer restricted to one backend config, called with precomputed routing.
+    ``copy`` adds the output copy vLLM's modular experts interface would need."""
+
+    def __init__(self, shape, layer, weights, inp, kernel, copy=False):
+        self.shape, self.layer, self.weights, self.inp = shape, layer, weights, inp
+        self.kernel, self.copy = kernel, copy
+        self.capture, self.autotune = nullcontext, True
+
+    @staticmethod
+    def make_layer(shape, backend):
         from flashinfer.fused_moe import (
-            BackendOptions,
-            ColonelsBf16Config,
-            ExpertConfig,
-            MoEConfig,
-            MoELayer,
-            MoEWeightPack,
-            QuantConfig,
-            RoutingConfig,
-            SwiGLU,
+            BackendOptions, ExpertConfig, MoEConfig, MoELayer, QuantConfig, RoutingConfig, SwiGLU,
         )
 
-        e, i = shape.experts, shape.inter
-        backend = ColonelsBf16Config()
-        act = SwiGLU()
-        config = MoEConfig(
+        e = shape.experts
+        return MoELayer(MoEConfig(
             routing=RoutingConfig(num_experts=e, top_k=shape.top_k),
             quant=QuantConfig(),
             experts=ExpertConfig(
-                intermediate_size=i,
-                local_num_experts=e,
-                local_expert_offset=0,
-                num_fused_shared_experts=0,
+                intermediate_size=shape.inter, local_num_experts=e,
+                local_expert_offset=0, num_fused_shared_experts=0,
             ),
-            activation=act,
+            activation=SwiGLU(),
             backend=BackendOptions(candidates=(backend,)),
-        )
-        # vLLM's w13 is [gate; up]; the canonical Colonels input is [up, gate].
-        canonical = torch.cat([w13[:, i:], w13[:, :i]], dim=1)
-        self.weights = MoEWeightPack()
-        self.weights.prepare_for(
-            "colonels_bf16",
-            backend.prepare_weights(
-                canonical, w2, num_local_experts=e, hidden_size=shape.hidden,
-                intermediate_size=i, activation=act,
-            ),
-        )
-        del canonical
-        self.layer = MoELayer(config)
-        self.inp = inp
-        self.capture, self.autotune = nullcontext, True
+        ))
 
     def __call__(self):
         from flashinfer.fused_moe import MoEActivationPack
 
         i = self.inp
-        return self.layer(MoEActivationPack(i.x, None, i.ids, i.w), self.weights)
+        y = self.layer(MoEActivationPack(i.x, None, i.ids, i.w), self.weights)
+        if self.copy:
+            out = torch.empty_like(i.x)
+            out.copy_(y)
+            return out
+        return y
 
     def warm(self):
         from flashinfer.autotuner import autotune
@@ -351,6 +361,51 @@ class ColonelsArm:
             self()
         self()
         torch.cuda.synchronize()
+
+    def winners(self):
+        return [
+            dict(key=str(k), backend=r.backend_key, tactic=str(t))
+            for k, (r, t) in self.layer._winners.items()
+        ]
+
+
+def colonels_weights(shape, w13, w2):
+    from flashinfer.fused_moe import ColonelsBf16Config, MoEWeightPack, SwiGLU
+
+    canonical = canonical_w13(shape, w13)
+    pack = MoEWeightPack()
+    pack.prepare_for("colonels_bf16", ColonelsBf16Config.prepare_weights(
+        canonical, w2.cuda(), num_local_experts=shape.experts, hidden_size=shape.hidden,
+        intermediate_size=shape.inter, activation=SwiGLU(),
+    ))
+    del canonical
+    torch.cuda.empty_cache()
+    return pack
+
+
+def colonels_arm(shape, pack, inp, variant):
+    """``colonels`` searches the whole catalogue as shipped (GEMV only at <=16 tokens);
+    ``colonels_gemv`` and ``colonels_tc`` restrict it to one kernel family."""
+    from flashinfer.fused_moe import ColonelsBf16Config, get_colonels_tactics
+
+    tactics = ()
+    if variant in ("gemv", "tc"):
+        every = get_colonels_tactics(90)
+        tactics = tuple(t for t in every if (t.variant == "bf16_gemv") == (variant == "gemv"))
+    layer = FiArm.make_layer(shape, ColonelsBf16Config(tactics=tactics))
+    return FiArm(shape, layer, pack, inp, f"flashinfer.colonels_bf16[{variant}]", copy=variant == "copy")
+
+
+def frost_arm(shape, w13, w2, inp):
+    from flashinfer.fused_moe import FrostLowLatencyConfig, MoEWeightPack
+
+    canonical = canonical_w13(shape, w13)
+    pack = MoEWeightPack()
+    pack.prepare_for("frost_low_latency", FrostLowLatencyConfig.prepare_bf16_weights(canonical, w2.cuda()))
+    del canonical
+    torch.cuda.empty_cache()
+    layer = FiArm.make_layer(shape, FrostLowLatencyConfig(max_num_tokens=8))
+    return FiArm(shape, layer, pack, inp, "flashinfer.frost_low_latency[bf16]")
 
 
 def reference(shape, w13, w2, x, w, ids):
@@ -361,7 +416,7 @@ def reference(shape, w13, w2, x, w, ids):
     for t in range(x.shape[0]):
         for j in range(shape.top_k):
             e = int(ids[t, j])
-            h = w13[e].float() @ xf[t]
+            h = w13[e].to("cuda", torch.float32) @ xf[t]
             act = torch.nn.functional.silu(h[:i]) * h[i:]
-            out[t] += w[t, j] * (w2[e].float() @ act)
+            out[t] += w[t, j] * (w2[e].to("cuda", torch.float32) @ act)
     return out

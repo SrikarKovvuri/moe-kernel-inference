@@ -1,0 +1,33 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 50547 (/usr/local/bin/python)
+2026-12-15 02:58:15,609 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.44s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.45s/profile]
+2026-12-15 02:58:22,307 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:58:22,313 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.66s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.66s/profile]
+2026-12-15 02:58:24,982 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:58:24,988 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:04<00:00,  4.82s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:04<00:00,  4.82s/profile]
+2026-12-15 02:58:29,819 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/root/h100_profiling/trace.py", line 292, in <module>
+[rank0]:     main()
+[rank0]:   File "/root/h100_profiling/trace.py", line 277, in main
+[rank0]:     target_ncu(SHAPES[s], a.arm, a.out)
+[rank0]:   File "/root/h100_profiling/trace.py", line 137, in target_ncu
+[rank0]:     built, per_t, notes = _arms(shape, (arm_name,), SETS["ncu_cases"])
+[rank0]:                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/h100_profiling/trace.py", line 75, in _arms
+[rank0]:     t, load = _case(shape, case)
+[rank0]:               ^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/h100_profiling/trace.py", line 59, in _case
+[rank0]:     return t, overlap_routing(shape, t, int(d), seed=3000 + t) if d else routing(shape, t, seed=2000 + t)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/h100_profiling/shapes.py", line 80, in overlap_routing
+[rank0]:     row = pool[[(t * k + j) % distinct for j in range(k)]]
+[rank0]:           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: IndexError: index 8 is out of bounds for dimension 0 with size 8
+==PROF== Disconnected from process 50547
+==ERROR== The application returned an error code (1).

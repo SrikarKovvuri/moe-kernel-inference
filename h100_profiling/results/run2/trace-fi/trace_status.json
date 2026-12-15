@@ -1,0 +1,137 @@
+{
+ "nsys": "/usr/local/cuda/bin/nsys",
+ "ncu": "/usr/local/cuda/bin/ncu",
+ "arm_set": "fi",
+ "sets": {
+  "nsys_tokens": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "nsys_arms": [
+   "cutedsl",
+   "cutedsl_fused_finalize",
+   "colonels",
+   "colonels_gemv",
+   "colonels_tc",
+   "frost"
+  ],
+  "ncu_cases": [
+   "1",
+   "2",
+   "8",
+   "8@16"
+  ],
+  "ncu_arms": [
+   "cutedsl",
+   "colonels",
+   "colonels_gemv",
+   "frost"
+  ]
+ },
+ "runs": [
+  {
+   "shape": "olmoe",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 176.30127358436584
+  },
+  {
+   "shape": "olmoe",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 0,
+   "s": 51.499741554260254
+  },
+  {
+   "shape": "olmoe",
+   "tool": "ncu",
+   "arm": "colonels",
+   "rc": 0,
+   "s": 104.88957285881042
+  },
+  {
+   "shape": "olmoe",
+   "tool": "ncu",
+   "arm": "colonels_gemv",
+   "rc": 0,
+   "s": 35.764456033706665
+  },
+  {
+   "shape": "olmoe",
+   "tool": "ncu",
+   "arm": "frost",
+   "rc": 0,
+   "s": 39.38999342918396
+  },
+  {
+   "shape": "qwen35",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 162.3304042816162
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 0,
+   "s": 48.089110374450684
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "colonels",
+   "rc": 0,
+   "s": 99.19465279579163
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "colonels_gemv",
+   "rc": 0,
+   "s": 35.922520875930786
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "frost",
+   "rc": 0,
+   "s": 47.0954806804657
+  },
+  {
+   "shape": "mixtral",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 197.13282132148743
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 1,
+   "s": 36.14601492881775
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "colonels",
+   "rc": 1,
+   "s": 98.50466179847717
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "colonels_gemv",
+   "rc": 1,
+   "s": 32.31569290161133
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "frost",
+   "rc": 1,
+   "s": 33.961172342300415
+  }
+ ]
+}

@@ -3,6 +3,12 @@
 modal run -m h100_profiling.modal_app --plan smoke     # L4, Triton arms only
 modal run -m h100_profiling.modal_app --plan full      # parallel H100 sweep
 modal run -m h100_profiling.modal_app --plan trace     # Nsight Systems / Compute
+
+Run 2 (FlashInfer 0.7.8rc3: Frost, Colonels variants, real routing, overlap sweeps):
+
+H100_RUN=run2 modal run -m h100_profiling.modal_app --plan smoke2   # every arm and scenario once
+H100_RUN=run2 modal run -m h100_profiling.modal_app --plan run2     # independent H100 replicas
+H100_RUN=run2 modal run -m h100_profiling.modal_app --plan trace2   # Nsight for the new arms
 """
 
 import os
@@ -44,14 +50,24 @@ base = (
         }
     )
 )
-vllm_image = base.add_local_python_source("h100_profiling")
-fi_image = base.uv_pip_install(f"flashinfer-python=={FI_NEW}").add_local_python_source("h100_profiling")
-trace_image = (
-    base.run_commands(
-        "apt-get update && (apt-get install -y --no-install-recommends cuda-nsight-systems-13-2 "
-        "|| apt-get install -y --no-install-recommends nsight-systems-cli) && rm -rf /var/lib/apt/lists/*"
-    ).add_local_python_source("h100_profiling")
+NSYS = (
+    "apt-get update && (apt-get install -y --no-install-recommends cuda-nsight-systems-13-2 "
+    "|| apt-get install -y --no-install-recommends nsight-systems-cli) && rm -rf /var/lib/apt/lists/*"
 )
+ROUTES = "/routes/qwen35_decode.json.gz"
+
+
+def _local(image):
+    return (image.env({"H100_ROUTES": ROUTES}).add_local_dir("h100_profiling/routes", "/routes")
+            .add_local_python_source("h100_profiling"))
+
+
+vllm_image = base.add_local_python_source("h100_profiling")
+fi_base = base.uv_pip_install(f"flashinfer-python=={FI_NEW}")
+fi_image = fi_base.add_local_python_source("h100_profiling")
+trace_image = base.run_commands(NSYS).add_local_python_source("h100_profiling")
+fi2_image = _local(fi_base)
+trace_fi_image = _local(fi_base.run_commands(NSYS))
 
 app = modal.App("h100-moe-profiling")
 out = modal.Volume.from_name("h100-moe-profiling-out", create_if_missing=True)
@@ -63,11 +79,15 @@ def _work(argv, outdir, budget_s, key, save):
     import shutil
 
     env = dict(os.environ)
-    cache, saved = "/tmp/cache", f"/cache/{key}"
-    if os.path.isdir(saved):
-        t0 = time.time()
-        shutil.copytree(saved, cache, dirs_exist_ok=True, symlinks=True)
-        print("restored compile cache", key, round(time.time() - t0), "s", flush=True)
+    # "fi2|fi" restores the first cache that exists and saves to the first name.
+    keys = key.split("|")
+    cache, saved = "/tmp/cache", f"/cache/{keys[0]}"
+    for k in keys:
+        if os.path.isdir(f"/cache/{k}"):
+            t0 = time.time()
+            shutil.copytree(f"/cache/{k}", cache, dirs_exist_ok=True, symlinks=True)
+            print("restored compile cache", k, round(time.time() - t0), "s", flush=True)
+            break
     env.update(TRITON_CACHE_DIR=cache + "/triton", FLASHINFER_WORKSPACE_BASE=cache + "/fi",
                XDG_CACHE_HOME=cache, VLLM_CACHE_ROOT=cache + "/vllm")
     dest = f"/out/{outdir}"
@@ -122,6 +142,30 @@ def trace(argv, outdir, key="vllm", save=False):
     return _work(argv, outdir, 3500, key, save)
 
 
+# Run 2 (FlashInfer 0.7.8rc3: Frost, Colonels variants, real routing). Smaller hosts:
+# the work is GPU-bound once compile caches are warm. Budgets cap each job's cost.
+KW2 = dict(volumes={"/out": out, "/cache": cache_vol}, cpu=8.0, retries=0, max_containers=8)
+
+
+@app.function(image=fi2_image, gpu="H100!", timeout=2400, memory=32768, **KW2)
+def sweep_fi2(argv, outdir, key="fi2|fi", save=False, budget_s=1800):
+    return _work(argv, outdir, budget_s, key, save)
+
+
+@app.function(image=fi2_image, gpu="H100!", timeout=2400, memory=49152, **KW2)
+def sweep_fi2_large(argv, outdir, key="fi2|fi", save=False, budget_s=1800):
+    return _work(argv, outdir, budget_s, key, save)
+
+
+@app.function(image=trace_fi_image, gpu="H100!", timeout=2400, memory=32768, **KW2)
+def trace_fi(argv, outdir, key="fi2|fi", save=False, budget_s=1800):
+    return _work(argv, outdir, budget_s, key, save)
+
+
+RUN2 = ["--scenarios", "uniform", "determinism", "tactics", "real", "overlap"]
+RUN2_TOKENS = ["--tokens", "1", "2", "4", "8", "16", "32"]
+
+
 PROBE = r"""
 import importlib.metadata as md, inspect, shutil, subprocess
 print("versions", {p: md.version(p) for p in ("vllm", "flashinfer-python", "nvidia-cutlass-dsl", "triton")})
@@ -163,6 +207,22 @@ def jobs_for(name):
     if name == "trace":
         return [(trace, ["h100_profiling.trace", "--shapes", *grp], f"trace-{grp[0]}")
                 for grp in (("olmoe", "qwen3"), ("qwen35", "mixtral"), ("dsv3",))]
+    # Run 2, launched with H100_RUN=run2.
+    fi = [*run, "--image", "fi"]
+    if name == "smoke2":
+        return [(sweep_fi2_large, [*fi, "--shapes", "olmoe", "qwen35", "dsv3", "--tokens", "1", "8", "16",
+                                   "--groups", "2", "--rounds", "5", "--reps", "5", "--no-ceiling", *RUN2,
+                                   "--real-rounds", "5", "--overlap-tokens", "8", "--overlap-rounds", "5",
+                                   "--overlap-variants", "2", "--repeats", "10"], "smoke2", 1500)]
+    if name == "run2":
+        small = [(sweep_fi2, [*fi, "--shapes", "olmoe", "qwen3", "qwen35", *RUN2_TOKENS, *RUN2],
+                  f"fi-small-{r}", 1200) for r in range(1, 5)]
+        large = [(sweep_fi2_large, [*fi, "--shapes", "mixtral", "dsv3", *RUN2_TOKENS, *RUN2],
+                  f"fi-large-{r}", 1500) for r in range(1, 3)]
+        return small + large
+    if name == "trace2":
+        return [(trace_fi, ["h100_profiling.trace", "--set", "fi", "--shapes", "olmoe", "qwen35", "mixtral"],
+                 "trace-fi", 1500)]
     raise ValueError(name)
 
 
@@ -171,14 +231,37 @@ def main(plan: str = "smoke", only: str = ""):
     jobs = jobs_for(plan)
     if only:
         jobs = [j for j in jobs if j[2] in only.split(",")]
-    save = plan in ("smoke", "h100smoke", "tracesmoke")
-    calls = [
-        (fn.spawn(argv, f"{RUN}/{outdir}", {sweep_fi: "fi", trace: "vllm"}.get(fn, "vllm"), save), outdir)
-        for fn, argv, outdir in jobs
-    ]
+    save = plan in ("smoke", "h100smoke", "tracesmoke", "smoke2")
+    calls = []
+    for fn, argv, outdir, *budget in jobs:
+        if budget:
+            call = fn.spawn(argv, f"{RUN}/{outdir}", save=save, budget_s=budget[0])
+        else:
+            call = fn.spawn(argv, f"{RUN}/{outdir}", {sweep_fi: "fi", trace: "vllm"}.get(fn, "vllm"), save)
+        calls.append((call, outdir))
     print("spawned", [o for _, o in calls], flush=True)
+    _wait(calls)
+
+
+def _wait(calls):
     for call, outdir in calls:
         try:
             print("finished", call.get(), flush=True)
         except Exception as exc:
             print("FAILED", outdir, repr(exc), flush=True)
+
+
+def spawn_deployed(plan, only=""):
+    """Spawns a run-2 plan on the deployed app, so jobs outlive the local client:
+    modal deploy -m h100_profiling.modal_app
+    H100_RUN=run2 python -m h100_profiling.modal_app run2   (Modal's Python)"""
+    names = {sweep_fi2: "sweep_fi2", sweep_fi2_large: "sweep_fi2_large", trace_fi: "trace_fi"}
+    jobs = [j for j in jobs_for(plan) if not only or j[2] in only.split(",")]
+    for fn, argv, outdir, budget in jobs:
+        f = modal.Function.from_name(app.name, names[fn])
+        call = f.spawn(argv, f"{RUN}/{outdir}", save=plan == "smoke2", budget_s=budget)
+        print("spawned", outdir, call.object_id, flush=True)
+
+
+if __name__ == "__main__":
+    spawn_deployed(*sys.argv[1:])

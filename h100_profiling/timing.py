@@ -70,18 +70,23 @@ def cold(g, reps):
     return statistics.median(times)
 
 
-def paired(graphs, seed, rounds):
+def paired(graphs, seed, rounds, before=None):
     """Srikar's protocol: every round shuffles all arms; GPU events and wall time per replay,
-    with a synchronized L2 flush before each sample."""
+    with a synchronized L2 flush before each sample. ``before(r)`` may refill the
+    captured inputs at the start of round r, so all arms in a round see one batch."""
     rng = random.Random(seed)
     names = list(graphs)
     samples = {n: {"event": [], "wall": []} for n in names}
     a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+    if before is not None:
+        before(0)
     for n in names:
         for _ in range(3):
             graphs[n].replay()
     torch.cuda.synchronize()
-    for _ in range(rounds):
+    for r in range(rounds):
+        if before is not None:
+            before(r)
         order = names[:]
         rng.shuffle(order)
         for n in order:

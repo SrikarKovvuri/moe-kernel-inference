@@ -2,6 +2,8 @@
 
 **Switching vLLM's Hopper BF16 MoE backend from CuTeDSL to FlashInfer's Colonels kernel recovers 12–15% of the routed MoE block at one and two tokens on the small-expert models (OLMoE, Qwen3-30B-A3B, Qwen3.5-35B-A3B), clearing the 8% gate; a new kernel is not needed to get there.** Colonels runs 1.14–1.20× faster than CuTeDSL on the same card (both on FlashInfer 0.7.8rc3) for those shapes, and 1.03–1.09× on Mixtral and DeepSeek-V3. Beyond Colonels, the measured read floor leaves 10–17% of the block at one token on the small-expert shapes, so a kernel study remains justified there, but not for large experts, where every backend is within 1–5% of the floor. Tuned Triton tiles and a separate FC2 tile gain at most 1.3% over shipped Triton, and BF16 swap-AB ranges from 2% faster to 6% slower. Colonels accumulates atomically, so adopting it trades away the bitwise reproducibility vLLM chose for CuTeDSL.
 
+**Follow-up ([run 2](results/run2/README.md)):** Colonels' lead replicates on six more H100s. FlashInfer's deterministic Frost backend matches it at one token (within 1%) and stays within 0–5% at two, with CuTeDSL-level accuracy. It already ships in the FlashInfer version vLLM pins. Run 2 recommends integrating Frost first.
+
 ## What ran
 
 Everything ran on Modal H100 80GB HBM3 (SXM5, 132 SMs) on 14 December 2026, one container per job, ten H100 jobs in parallel. Two images were used:

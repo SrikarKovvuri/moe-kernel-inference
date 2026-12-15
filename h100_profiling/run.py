@@ -7,6 +7,7 @@ import argparse
 import gzip
 import importlib.metadata as md
 import json
+import random
 import statistics
 import subprocess
 import time
@@ -48,10 +49,20 @@ def manifest():
                 l2_bytes=getattr(p, "L2_cache_size", None), cuda=torch.version.cuda, smi=smi, packages=pk)
 
 
-def batches(shape, wanted):
-    """DeepSeek-V3's 22.5 GB layer cannot hold every weight layout at once."""
-    if shape.layer_bytes < 10e9:
+def large(shape):
+    return shape.layer_bytes >= 10e9
+
+
+def batches(shape, wanted, image="vllm"):
+    """DeepSeek-V3's 22.5 GB layer cannot hold every weight layout at once. In the
+    FlashInfer image its base weights stay on the host and CuTeDSL anchors both batches."""
+    if not large(shape):
         return [list(wanted)]
+    if image == "fi":
+        fi = [a for a in wanted if not a.startswith("triton")]
+        first = [a for a in fi if a != "frost"]
+        second = [a for a in ("cutedsl", "frost") if a in fi] if "frost" in fi else []
+        return [b for b in (first, second) if b]
     first = [a for a in wanted if a.startswith(("triton", "cutedsl"))]
     rest = [a for a in wanted if a not in first]
     return [first, ["triton_shipped", *rest]] if rest else [first]
@@ -59,7 +70,7 @@ def batches(shape, wanted):
 
 def build(shape, names, w13, w2, inp):
     out, notes = {}, {}
-    triton = None
+    triton = pack = None
     for name in names:
         try:
             if name.startswith("triton"):
@@ -76,8 +87,16 @@ def build(shape, names, w13, w2, inp):
                 out[name] = A.VllmArm(*A.vllm_layer(shape, "FLASHINFER_CUTLASS", w13, w2), inp, autotune=True)
             elif name == "fp8_triton":
                 out[name] = A.Fp8Arm(shape, w13, w2, inp)
-            elif name == "colonels":
-                out[name] = A.ColonelsArm(shape, w13, w2, inp)
+            elif name in A.COLONELS_VARIANTS:
+                if pack is None:
+                    pack = A.colonels_weights(shape, w13, w2)
+                if name == "colonels_copy" and "colonels" in out:
+                    base = out["colonels"]
+                    out[name] = A.FiArm(shape, base.layer, pack, inp, base.kernel + "+copy", copy=True)
+                else:
+                    out[name] = A.colonels_arm(shape, pack, inp, name.partition("_")[2] or "auto")
+            elif name == "frost":
+                out[name] = A.frost_arm(shape, w13, w2, inp)
             else:
                 raise ValueError(name)
         except Exception as exc:  # record unsupported backends and continue
@@ -149,14 +168,102 @@ def router_us(shape, tokens, reps):
     return cold(g, reps)
 
 
+def repeat(g, out, n):
+    """Replays one graph on unchanged inputs and compares every output bit."""
+    torch.cuda.synchronize()
+    first = out.clone()
+    same, worst = 0, 0.0
+    for _ in range(n):
+        g.replay()
+        torch.cuda.synchronize()
+        same += bool(torch.equal(out, first))
+        worst = max(worst, (out.float() - first.float()).abs().max().item())
+    return dict(n=n, identical=same, max_abs_diff=worst, max_abs=first.float().abs().max().item())
+
+
+def tactics(built):
+    """Kernel choices after warm-up: MoELayer winners, plus FlashInfer's autotuner cache."""
+    out = {n: arm.winners() for n, arm in built.items() if hasattr(arm, "winners")}
+    try:
+        from flashinfer.autotuner import AutoTuner
+
+        cache = AutoTuner.get().profiling_cache
+        out["autotuner"] = {str(k)[:600]: str(v)[:400] for k, v in cache.items()}
+    except Exception as exc:
+        out["autotuner"] = f"{type(exc).__name__}: {exc}"[:300]
+    return out
+
+
+def checks(shape, w13, w2, case, graphs, outputs, inp):
+    inp.load(*case)
+    ref = A.reference(shape, w13, w2, *case)
+    res = {}
+    for name, g in graphs.items():
+        g.replay()
+        torch.cuda.synchronize()
+        res[name] = check(outputs[name], ref, name)
+    return res
+
+
+def real_groups(cases):
+    """Held-out prompt groups at steps 16/64/128, plus their step-1 batches as a
+    high-overlap stress group (synchronized prefill-adjacent tokens share experts)."""
+    held = [c for c in cases if c["split"] == "heldout"]
+    groups = {f"g{g}": [c for c in held if c["group"] == g and c["step"] != 1]
+              for g in sorted({c["group"] for c in held})}
+    groups["step1"] = [c for c in held if c["step"] == 1]
+    return groups
+
+
+def run_real(shape, t, graphs, outputs, inp, w13, w2, a):
+    from .shapes import case_routing, real_cases
+
+    data = real_cases()
+    res = dict(source=data["source"], source_sha256=data["source_sha256"], groups={}, samples={})
+    for gi, (gname, pool) in enumerate(real_groups(data["cases"]).items()):
+        rng = random.Random(9000 + 100 * gi + t)
+        picks = [pool[rng.randrange(len(pool))] for _ in range(a.real_rounds)]
+        loads = [case_routing(shape, c["ids"], t, seed=9500 + 100 * gi + r) for r, c in enumerate(picks)]
+        res["groups"][gname] = dict(
+            cases=[(c["layer"], c["step"], c["group"]) for c in picks],
+            active=[len(set(ids.flatten().tolist())) for _, _, ids in loads],
+            checks=checks(shape, w13, w2, loads[0], graphs, outputs, inp),
+        )
+        s = paired(graphs, seed=7500 + 100 * gi + t, rounds=a.real_rounds, before=lambda r: inp.load(*loads[r]))
+        for name, v in s.items():
+            res["samples"].setdefault(name, []).append(v)
+    return res
+
+
+def run_overlap(shape, t, graphs, outputs, inp, w13, w2, a):
+    from .shapes import overlap_levels, overlap_routing
+
+    res = {}
+    for d in overlap_levels(shape, t):
+        loads = [overlap_routing(shape, t, d, seed=5000 + 1000 * v + 10 * d + t) for v in range(a.overlap_variants)]
+        res[str(d)] = dict(
+            checks=checks(shape, w13, w2, loads[0], graphs, outputs, inp),
+            samples=paired(graphs, seed=8000 + 10 * d + t, rounds=a.overlap_rounds,
+                           before=lambda r: inp.load(*loads[r % len(loads)])),
+        )
+    return res
+
+
 def run_shape(shape, wanted, a, out):
     w13, w2 = weights(shape)
-    result = dict(shape=shape.__dict__, arms=list(wanted), tokens={}, notes={})
-    for b, names in enumerate(batches(shape, wanted)):
+    host = a.image == "fi" and large(shape)
+    if host:
+        w13, w2 = w13.cpu(), w2.cpu()
+        torch.cuda.empty_cache()
+    result = dict(shape=shape.__dict__, arms=list(wanted), tokens={}, notes={}, host_weights=host)
+    seen = set()
+    for b, names in enumerate(batches(shape, wanted, a.image)):
         inputs = {t: A.Inputs(shape, t) for t in a.tokens}
         built, notes = build(shape, names, w13, w2, inputs[a.tokens[0]])
         result["notes"].update(notes)
         result.setdefault("kernels", {}).update({n: arm.kernel for n, arm in built.items()})
+        keys = {n: f"{n}#b{b}" if n in seen else n for n in names}
+        seen.update(names)
         for t in a.tokens:
             inp = inputs[t]
             row = result["tokens"].setdefault(str(t), dict(checks={}, samples={}, warm_errors={}))
@@ -193,31 +300,38 @@ def run_shape(shape, wanted, a, out):
                     except Exception as exc:
                         row["warm_errors"][name] = f"capture: {type(exc).__name__}: {exc}"[:2000]
                         print("CAPTURE FAIL", shape.name, t, name, exc, flush=True)
-                inp.load(*groups[0])
-                ref = A.reference(shape, w13, w2, *groups[0])
-                for name, g in graphs.items():
-                    g.replay()
-                    torch.cuda.synchronize()
-                    row["checks"][name] = check(outputs[name], ref, name)
-                for gi, grp in enumerate(groups):
-                    inp.load(*grp)
-                    s = paired(graphs, seed=7000 + 100 * gi + t + b, rounds=a.rounds)
-                    for name, v in s.items():
-                        key = f"{name}#b{b}" if b and name == "triton_shipped" else name
-                        row["samples"].setdefault(key, []).append(v)
-                active = [len(set(ids.flatten().tolist())) for _, _, ids in groups]
-                row["active_experts"] = active
+                if "tactics" in a.scenarios:
+                    row.setdefault("tactics", {})[f"b{b}"] = tactics(built)
+                for name, c in checks(shape, w13, w2, groups[0], graphs, outputs, inp).items():
+                    row["checks"][keys[name]] = c
+                if "determinism" in a.scenarios:
+                    for name, g in graphs.items():
+                        row.setdefault("determinism", {})[keys[name]] = repeat(g, outputs[name], a.repeats)
+                if "uniform" in a.scenarios:
+                    for gi, grp in enumerate(groups):
+                        inp.load(*grp)
+                        s = paired(graphs, seed=7000 + 100 * gi + t + b, rounds=a.rounds)
+                        for name, v in s.items():
+                            row["samples"].setdefault(keys[name], []).append(v)
+                    active = [len(set(ids.flatten().tolist())) for _, _, ids in groups]
+                    row["active_experts"] = active
+                if "real" in a.scenarios and shape.name == "qwen35" and t <= 8:
+                    row.setdefault("real", {})[f"b{b}"] = run_real(shape, t, graphs, outputs, inp, w13, w2, a)
+                if "overlap" in a.scenarios and t in a.overlap_tokens:
+                    row.setdefault("overlap", {})[f"b{b}"] = run_overlap(shape, t, graphs, outputs, inp, w13, w2, a)
                 summary = {
                     n: statistics.median(statistics.median(g["event"]) for g in v)
                     for n, v in row["samples"].items()
                 }
                 print("RESULT", shape.name, f"T={t}", {k: round(v, 2) for k, v in summary.items()},
                       {k: c["passed"] for k, c in row["checks"].items()}, flush=True)
-                del graphs, outputs
+                del graphs, outputs, live
             torch.cuda.empty_cache()
             write(out / f"{shape.name}.json.gz", result)
-        del built
-        torch.cuda.empty_cache()
+        built = arm = g = None
+        A.release()
+        result.setdefault("allocated_after_batch_gb", []).append(round(torch.cuda.memory_allocated() / 1e9, 2))
+        print("allocated after batch", b, result["allocated_after_batch_gb"][-1], "GB", flush=True)
     return result
 
 
@@ -231,12 +345,19 @@ def main():
     p.add_argument("--rounds", type=int, default=50)
     p.add_argument("--reps", type=int, default=15)
     p.add_argument("--no-ceiling", action="store_true")
+    p.add_argument("--scenarios", nargs="+", default=["uniform"],
+                   choices=("uniform", "determinism", "tactics", "real", "overlap"))
+    p.add_argument("--real-rounds", type=int, default=50)
+    p.add_argument("--overlap-tokens", nargs="+", type=int, default=[2, 8, 16])
+    p.add_argument("--overlap-rounds", type=int, default=30)
+    p.add_argument("--overlap-variants", type=int, default=10)
+    p.add_argument("--repeats", type=int, default=100)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     wanted = a.arms or (A.VLLM_ARMS if a.image == "vllm" else ("triton_shipped", *A.FI_ARMS))
     if not torch.cuda.get_device_capability() == (9, 0):
-        wanted = [w for w in wanted if not w.startswith(("cutedsl", "colonels"))]
+        wanted = [w for w in wanted if not w.startswith(("cutedsl", "colonels", "frost"))]
     info = manifest()
     write(a.out / "manifest.json", dict(info, args=vars(a), arms=list(wanted)))
     print("device", info["device"], info["packages"], flush=True)

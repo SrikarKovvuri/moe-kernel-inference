@@ -1,0 +1,31 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 31455 (/usr/local/bin/python)
+2026-12-15 02:48:36,672 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.55s/profile][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.55s/profile]
+2026-12-15 02:48:54,512 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:48:54,520 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  1.09profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:00<00:00,  1.09profile/s]
+2026-12-15 02:48:55,486 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:48:55,492 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 2/4 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  75%|███████▌  | 3/4 [00:00<00:00,  1.11profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.10profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 4/4 [00:01<00:00,  1.10profile/s]
+2026-12-15 02:48:57,373 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:48:57,379 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 02:48:57,382 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+==PROF== Profiling "routingIndicesBlockKernel" - 0 (1/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 1 (2/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 2 (3/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "moeUnpermuteKernel" - 3 (4/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "routingIndicesBlockKernel" - 4 (5/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 5 (6/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 6 (7/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "moeUnpermuteKernel" - 7 (8/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "routingIndicesDynBlockKernel" - 8 (9/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 9 (10/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 10 (11/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "moeUnpermuteKernel" - 11 (12/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "routingIndicesDynBlockKernel" - 12 (13/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 13 (14/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 14 (15/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "moeUnpermuteKernel" - 15 (16/60): 0%....50%....100% - 20 passes
+==PROF== Disconnected from process 31455
+==PROF== Report: /out/run2/trace-fi/ncu_qwen35_cutedsl.ncu-rep
