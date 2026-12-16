@@ -7,6 +7,8 @@ median, range and a 95% percentile bootstrap of 1,500 whole-repetition resamples
 
 import argparse
 import csv
+import hashlib
+import json
 import math
 import random
 import re
@@ -16,7 +18,7 @@ from statistics import median
 
 from cross_hardware_validation.benchmarks.serving.common import quantile, read, write
 
-from .workload import EXPERTS, MODELS, TIMED
+from .workload import EXPERTS, FATAL_JIT, MODELS, TIMED
 
 LATENCY = ("itl_p50_ms", "tpot_p50_ms", "ttft_p50_ms", "e2e_p50_ms")
 METRICS = {"decode": (*LATENCY, "tok_s"), "long": (*LATENCY, "tok_s"),
@@ -27,6 +29,7 @@ THROUGHPUT = ("tok_s", "req_s")
 PARITY = 0.98
 KV_BAND = 0.99
 ARMS = ("stock", "frost")
+GPU_COLUMNS = ("samples", "sm_mhz_median", "sm_mhz_min", "temp_c_max", "power_w_mean")
 
 
 def save(file, rows):
@@ -57,9 +60,11 @@ def load_trials(root):
 def trial_rows(trials):
     for (family, c, rep), arms in sorted(trials.items()):
         for arm, r in sorted(arms.items()):
+            gpu = r.get("gpu") or {}
             yield dict(variant=arm, family=family, concurrency=c, repetition=rep,
                        deployment=r["deployment"],
-                       memory_mib=(r.get("memory") or {}).get("used_mib"), **r["metrics"])
+                       memory_mib=(r.get("memory") or {}).get("used_mib"), **r["metrics"],
+                       **{f"gpu_{k}": gpu.get(k) for k in GPU_COLUMNS})
 
 
 def spread(trials, k):
@@ -305,7 +310,71 @@ def kernels(root):
     return out
 
 
-def verdict(model, ratios, graph, mem, det, gsm):
+def _mean(values):
+    values = [v for v in values if v is not None]
+    return sum(values) / len(values) if values else None
+
+
+def tactic_view(recs, trials):
+    """Per deployment, the Frost tactic at each batch size, a fingerprint of the CuTe-DSL
+    tactics and the deployment's mean one- and two-request ITL, so slow deployments can be
+    lined up with what the tuner chose. None for runs that did not record tactics."""
+    itl = defaultdict(lambda: defaultdict(list))
+    for (family, c, _), arms in trials.items():
+        if family == "decode" and c in (1, 2):
+            for t in arms.values():
+                itl[t["deployment"]][c].append(t["metrics"]["itl_p50_ms"])
+    rows = []
+    for rec in recs:
+        table = rec.get("tactics")
+        if table is None:
+            continue
+        frost = {str(r["tokens"]): r["tactic"] for r in table if r["kind"] == "frost"}
+        cute = {str(r["tokens"]): r["tactic"] for r in table if r["kind"] == "cutedsl"}
+        fingerprint = hashlib.sha1(json.dumps(cute, sort_keys=True).encode()).hexdigest()[:8]
+        mine = itl[rec["name"]]
+        rows.append(dict(deployment=rec["name"], arm=rec["arm"], pinned=bool(rec.get("pinned")),
+                         frost=frost, cutedsl_id=fingerprint, cutedsl=cute,
+                         itl_c1_ms=_mean(mine[1]), itl_c2_ms=_mean(mine[2])))
+    if not rows:
+        return None
+    frost_sets = {json.dumps(r["frost"], sort_keys=True) for r in rows if r["arm"] == "frost"}
+    return dict(deployments=rows, frost_sets=len(frost_sets),
+                cutedsl_sets=len({r["cutedsl_id"] for r in rows}))
+
+
+def telemetry_view(trials):
+    """GPU clocks, temperature and power per deployment, over its timed trials."""
+    by = defaultdict(list)
+    for arms in trials.values():
+        for t in arms.values():
+            if (t.get("gpu") or {}).get("samples"):
+                by[t["deployment"]].append(t["gpu"])
+    out = {}
+    for dep, gpus in sorted(by.items()):
+
+        def field(k, gpus=gpus):
+            return [g[k] for g in gpus if g.get(k) is not None]
+
+        sm = field("sm_mhz_median")
+        out[dep] = dict(trials=len(gpus), samples=sum(g["samples"] for g in gpus),
+                        sm_mhz_median=median(sm) if sm else None,
+                        sm_mhz_min=min(field("sm_mhz_min"), default=None),
+                        temp_c_max=max(field("temp_c_max"), default=None),
+                        power_w_mean=_mean(field("power_w_mean")),
+                        reasons=sorted(set().union(*(g.get("reasons", []) for g in gpus))))
+    return out or None
+
+
+def jit_trials(trials):
+    """Timed trials during which a kernel compiled, with what compiled."""
+    return [dict(variant=arm, family=f, concurrency=c, repetition=rep,
+                 deployment=t["deployment"], jit=t["jit"])
+            for (f, c, rep), arms in sorted(trials.items()) for arm, t in sorted(arms.items())
+            if t.get("jit")]
+
+
+def verdict(model, ratios, graph, mem, det, gsm, recs=()):
     cutoff = model["cutoff"]
     itl = [r for r in ratios if r["family"] == "decode" and r["concurrency"] <= cutoff
            and r["metric"] == "itl_p50_ms"]
@@ -320,6 +389,13 @@ def verdict(model, ratios, graph, mem, det, gsm):
     )
     if gsm:
         checks["gsm8k_within_noise"] = gsm["p_value"] >= 0.05
+    if any("jit" in (r.get("status") or {}) for r in recs):
+        checks["no_moe_jit_during_inference"] = all(
+            "jit" in (r.get("status") or {})
+            and not any(j["backend"] in FATAL_JIT for j in r["status"]["jit"]) for r in recs)
+    pinned = [r for r in recs if r.get("pinned")]
+    if pinned:
+        checks["served_pinned_tactics"] = all(not r.get("pinned_problems") for r in pinned)
     return checks
 
 
@@ -350,6 +426,25 @@ def markdown(name, summary):
         lines.append(f"GSM8K ({g['problems']} problems, c={g['concurrency']}): stock "
                      f"{g['stock_accuracy']:.1%}, frost {g['frost_accuracy']:.1%}, discordant "
                      f"{g['stock_only']}/{g['frost_only']}, McNemar p={g['p_value']:.2f}.")
+    if t := summary.get("tactics"):
+        lines += ["", f"Tactics: {t['frost_sets']} distinct Frost sets across Frost deployments, "
+                  f"{t['cutedsl_sets']} distinct CuTe-DSL sets.", "",
+                  "| deployment | pinned | Frost tactic by batch | CuTe-DSL set | ITL c1 (ms) "
+                  "| ITL c2 (ms) |", "|---|---|---|---|---|---|"]
+        for r in t["deployments"]:
+            itl = [f"{v:.3f}" if v is not None else "—" for v in (r["itl_c1_ms"], r["itl_c2_ms"])]
+            frost = "; ".join(f"{k}: {v}" for k, v in sorted(r["frost"].items())) or "—"
+            lines.append(f"| {r['deployment']} | {r['pinned']} | {frost} | {r['cutedsl_id']} | "
+                         f"{itl[0]} | {itl[1]} |")
+    for j in summary.get("jit_trials") or []:
+        lines.append(f"Compiled during {j['variant']} {j['family']} c{j['concurrency']} "
+                     f"rep {j['repetition']} ({j['deployment']}): {j['jit']}.")
+    if g := summary.get("telemetry"):
+        lines.append("")
+        for dep, v in g.items():
+            lines.append(f"GPU, {dep}: SM clock median {v['sm_mhz_median']} MHz (min "
+                         f"{v['sm_mhz_min']}), max {v['temp_c_max']} °C, mean power "
+                         f"{v['power_w_mean'] or 0:.0f} W, limit reasons {v['reasons'] or 'none'}.")
     lines += ["", "Verdict: " + ", ".join(f"{k}={v}" for k, v in summary["verdict"].items())]
     return "\n".join(lines) + "\n"
 
@@ -369,7 +464,9 @@ def reduce(root):
     summary = dict(
         session=session, ratios=ratios, graphs=graph, memory=mem, determinism=det,
         agreement=agreement(root), timed_agreement=timed_agreement(trials), gsm8k=gsm,
-        kernels=kernels(root), verdict=verdict(model, ratios, graph, mem, det, gsm),
+        kernels=kernels(root), tactics=tactic_view(recs, trials),
+        telemetry=telemetry_view(trials), jit_trials=jit_trials(trials),
+        verdict=verdict(model, ratios, graph, mem, det, gsm, recs),
     )
     save(root / "trials.csv", trial_rows(trials))
     save(root / "ratios.csv", ratios)

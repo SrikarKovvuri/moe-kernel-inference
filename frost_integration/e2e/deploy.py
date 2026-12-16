@@ -5,11 +5,16 @@ serving/worker.py): BF16, TP1, seed 73, 2,048-token context and scheduling budge
 sequence slots, prefix caching off, production graph mode. Only the MoE backend differs
 between arms. Each arm's first deployment also runs the accuracy checks and a short
 profile after its timed trials; later ones repeat a greedy subset for determinism.
+
+Every deployment records the tactics FlashInfer's autotuner chose, and GPU clocks and
+any kernel compilations during each trial. It fails if an MoE kernel compiled during its
+trials. With --pinned it serves a pinned autotune store instead of tuning (tactics.py).
 """
 
 import argparse
 import asyncio
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -17,8 +22,10 @@ from pathlib import Path
 
 from cross_hardware_validation.benchmarks.serving.common import digest, plan, write
 
+from . import tactics
 from .client import batch
-from .workload import ARMS, EXPERTS, MODELS, TIMED, agreement, cell, gsm8k
+from .telemetry import Monitor, summary
+from .workload import ARMS, EXPERTS, FATAL_JIT, MODELS, agreement, cell, cells, gsm8k
 
 
 def memory():
@@ -47,6 +54,8 @@ def engine_options(model, arm):
         disable_log_stats=True,
         worker_extension_cls="frost_integration.e2e.extension.FrostProbe",
         moe_backend=ARMS[arm],
+        # Multimodal checkpoints (Qwen3.5) serve text only, as in Srikar's Phase 3.
+        **({"language_model_only": True} if MODELS[model].get("language_model_only") else {}),
     )
 
 
@@ -55,8 +64,15 @@ def start_engine(a):
     os.environ.pop("VLLM_FLASHINFER_FROST_MAX_TOKENS", None)
     # On a cache hit FlashInfer skips tuning, which is also what compiles the CuTe-DSL
     # tactics, so a later deployment would compile them mid-trial. Every deployment
-    # tunes from scratch like a first start.
-    os.environ["VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR"] = tempfile.mkdtemp(prefix="fi-autotune-")
+    # tunes from scratch like a first start, unless it serves a pinned store, whose
+    # tactics the worker extension compiles for every bucket before graph capture.
+    root = tempfile.mkdtemp(prefix="fi-autotune-")
+    os.environ["VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR"] = root
+    if a.pinned:
+        shutil.copytree(a.pinned / "v2", Path(root) / "v2")
+        os.environ["FROST_E2E_PRECOMPILE"] = "1"
+    else:
+        os.environ.pop("FROST_E2E_PRECOMPILE", None)
     from vllm.engine.arg_utils import AsyncEngineArgs
     from vllm.usage.usage_lib import UsageContext
     from vllm.v1.engine.async_llm import AsyncLLM
@@ -118,18 +134,33 @@ def require_ok(trial):
         raise ValueError(f"Request failed: {errors[0]}")
 
 
-async def timed(llm, a, tokenizer):
+def check_jit(status):
+    fatal = [j for j in status.get("jit", []) if j["backend"] in FATAL_JIT]
+    if fatal:
+        raise RuntimeError(f"MoE kernels compiled during inference: {fatal}")
+
+
+def new_jit(before, after):
+    return {k: n - before.get(k, 0) for k, n in after.items() if n > before.get(k, 0)}
+
+
+async def timed(llm, a, tokenizer, gpu):
     for rep in a.reps:
-        for family, c in TIMED:
+        for family, c in cells(a.model):
             dst = a.out / "raw" / f"{a.arm}_{family}_c{c}_{rep}.json.gz"
             if dst.exists():
                 continue
             key = f"{family}_c{c}_{rep}"
             task = cell(family, c, rep, tokenizer, a.smoke)
             require_ok(await batch(llm, plan("warm", c, rep, c), "warm_" + key))
+            jit = (await llm.collective_rpc("frost_jit"))[0]
+            t0 = time.time()
             result = await batch(llm, task, key)
+            t1 = time.time()
             result.update(variant=a.arm, deployment=a.name, memory=memory(), epoch=time.time(),
-                          prompts=[digest(r.get("text") or r["tokens"]) for r in task["requests"]])
+                          prompts=[digest(r.get("text") or r["tokens"]) for r in task["requests"]],
+                          gpu=summary(gpu.samples, t0, t1),
+                          jit=new_jit(jit, (await llm.collective_rpc("frost_jit"))[0]))
             write(dst, result)
             m = result["metrics"]
             print("trial", dst.name, round(m["tok_s"], 2), round(result["seconds"], 3), flush=True)
@@ -190,18 +221,36 @@ async def run(a):
             kv = status["kv"]
             rec.update(num_gpu_blocks=kv["num_gpu_blocks"],
                        kv_cache_tokens=kv["num_gpu_blocks"] * kv["block_size"])
+        store = a.out / "autotune" / a.name
+        tactics.snapshot(rec["autotune_cache"], store)
+        rec.update(pinned=str(a.pinned) if a.pinned else None,
+                   tactics=tactics.table(tactics.entries(store)))
+        if a.pinned:
+            rec["pinned_problems"] = tactics.verify(a.pinned, store)
         write(record, rec)
         print("up", a.name, round(rec["startup_s"], 1), rec["graph_mode"], rec["capture_sizes"],
               status["experts"], status["frost_max_tokens"], flush=True)
+        print("tactics", a.name, [(r["kind"], r["tokens"], r["tactic"]) for r in rec["tactics"]
+                                  if r["kind"] == "frost"], len(rec["tactics"]), "entries",
+              "precompiled", status.get("precompile"), flush=True)
         check_status(status, a.arm, model)
+        if rec.get("pinned_problems"):
+            raise RuntimeError(f"Pinned store not served as pinned: {rec['pinned_problems']}")
+        check_jit(status)
         await llm.collective_rpc("frost_reset")
         from transformers import AutoTokenizer
 
         tokenizer = AutoTokenizer.from_pretrained(model["path"])
         require_ok(await batch(llm, plan("warm", 8, 0, 8), "warm"))
         t = time.monotonic()
-        await timed(llm, a, tokenizer)
+        with Monitor() as gpu:
+            await timed(llm, a, tokenizer, gpu)
         rec["timed_s"] = time.monotonic() - t
+        rec["telemetry_error"] = gpu.error
+        write(a.out / "telemetry" / f"{a.name}.json.gz", gpu.samples)
+        rec["status"] = (await llm.collective_rpc("frost_status"))[0]
+        write(record, rec)
+        check_jit(rec["status"])
         t = time.monotonic()
         await accuracy(llm, a, tokenizer, model)
         rec["accuracy_s"] = time.monotonic() - t
@@ -225,4 +274,5 @@ if __name__ == "__main__":
     p.add_argument("--reps", type=int, nargs="*", default=[])
     p.add_argument("--first", action="store_true")
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--pinned", type=Path, help="pinned autotune store (tactics.py) to serve")
     asyncio.run(run(p.parse_args()))

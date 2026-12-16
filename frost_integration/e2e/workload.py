@@ -14,11 +14,28 @@ MODELS = {
                   gsm8k=False),
     "qwen3": dict(path="/weights/qwen3", memory=0.90, layers=48, experts=128, cutoff=2,
                   gsm8k=True),
+    # Srikar's Phase 3 served this checkpoint on one H100 at this vLLM pin with 0.945 of
+    # the card, text only. Its cutoff of 3 acts as 2 under CUDA graphs, which pad a batch
+    # of 3 to 4.
+    "qwen35": dict(path="/weights/qwen35", memory=0.945, layers=40, experts=256, cutoff=3,
+                   gsm8k=False, language_model_only=True, repo="Qwen/Qwen3.5-35B-A3B",
+                   revision="2508b2437e382c605eb0fc52b83f5545960f6b4a",
+                   cells=[("decode", 1), ("decode", 2), ("decode", 4), ("decode", 8),
+                          ("long", 2), ("long", 8), ("prefill2k", 1), ("prefill1k", 8)]),
 }
+# A CuTe-DSL compile after warmup means an MoE tactic was not compiled at startup, the
+# failure a warm autotune cache causes, so the deployment's timings are void. Other
+# compiles (Qwen3.5's gated delta-rule Triton kernels meeting a new specialization) are
+# outside the MoE path and hit either arm; each trial records them instead.
+FATAL_JIT = ("CuTeDSL",)
 ARMS = {"stock": "auto", "frost": "flashinfer_frost"}
 EXPERTS = {"stock": "FlashInferCuteDSLSm90Experts", "frost": "FlashInferFrostExperts"}
 TIMED = [("decode", 1), ("decode", 2), ("decode", 4), ("decode", 8), ("decode", 16),
          ("long", 2), ("long", 8), ("prefill2k", 1), ("prefill1k", 8)]
+
+
+def cells(model):
+    return MODELS[model].get("cells", TIMED)
 PREFILL = {"prefill2k": 2000, "prefill1k": 1024}
 GSM8K = "/weights/gsm8k_test.jsonl"
 GSM8K_PROBLEMS = 250

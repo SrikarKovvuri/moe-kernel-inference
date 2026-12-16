@@ -3,10 +3,13 @@
 OLMoE uses Srikar's pinned revision and shard hashes
 (cross_hardware_validation/environment/prepare.py). Qwen3-30B-A3B and GSM8K are pinned
 to the commits current at download, checked against the hub's LFS hashes, and recorded.
+Qwen3.5-35B-A3B, staged separately (`--qwen35`), uses the revision and file digests of
+Srikar's Phase 3 (qwen35_validation/environment/checkpoint.json).
 """
 
 import hashlib
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -18,6 +21,11 @@ OLMOE = "allenai/OLMoE-1B-7B-0924"
 QWEN3 = "Qwen/Qwen3-30B-A3B"
 GSM8K = "openai/gsm8k"
 GSM8K_FILE = "main/test-00000-of-00001.parquet"
+QWEN35_SPEC = Path(os.environ.get("QWEN35_CHECKPOINT",
+                                  "/root/qwen35_validation/environment/checkpoint.json"))
+# num_hidden_layers, hidden_size, num_experts, num_experts_per_tok, moe_intermediate_size,
+# shared_expert_intermediate_size, as Srikar's staging asserts.
+QWEN35_SHAPE = [40, 2048, 256, 8, 512, 512]
 
 
 def sha256(path):
@@ -74,6 +82,62 @@ def gsm8k():
     return dict(repo=GSM8K, revision=sha, file=GSM8K_FILE, problems=len(rows))
 
 
+def file_digest(path, record):
+    """Problem with one staged file against its record (size, and LFS sha256 or git blob
+    sha1), or None."""
+    size = path.stat().st_size
+    if size != record["size"]:
+        return f"{path.name}: size {size} != {record['size']}"
+    with path.open("rb") as f:
+        if "sha256" in record:
+            got, want = hashlib.file_digest(f, "sha256").hexdigest(), record["sha256"]
+        else:
+            h = hashlib.sha1(f"blob {size}\0".encode())
+            h.update(f.read())
+            got, want = h.hexdigest(), record["blob"]
+    return None if got == want else f"{path.name}: digest {got} != {want}"
+
+
+def qwen35_shape(cfg):
+    text = cfg["text_config"]
+    return [text[k] for k in ("num_hidden_layers", "hidden_size", "num_experts",
+                              "num_experts_per_tok", "moe_intermediate_size",
+                              "shared_expert_intermediate_size")]
+
+
+def qwen35():
+    from huggingface_hub import snapshot_download
+
+    spec = json.loads(QWEN35_SPEC.read_text())
+    dest = ROOT / "qwen35"
+    snapshot_download(spec["repo"], revision=spec["revision"], local_dir=dest,
+                      allow_patterns=list(spec["files"]), max_workers=4)
+    names = list(spec["files"])
+    with ThreadPoolExecutor(4) as pool:
+        problems = [p for p in pool.map(lambda n: file_digest(dest / n, spec["files"][n]), names)
+                    if p]
+    if problems:
+        raise ValueError(f"Qwen3.5 staging failed: {problems}")
+    shape = qwen35_shape(json.loads((dest / "config.json").read_text()))
+    if shape != QWEN35_SHAPE:
+        raise ValueError(f"Unexpected Qwen3.5 shape {shape}")
+    print("verified qwen35", len(names), "files", flush=True)
+    return dict(repo=spec["repo"], revision=spec["revision"], files=len(names),
+                bytes=sum(r["size"] for r in spec["files"].values()))
+
+
+def main_qwen35(manifest_path):
+    ready = ROOT / "qwen35.json"
+    if ready.exists():
+        manifest = json.loads(ready.read_text())
+    else:
+        manifest = dict(qwen35=qwen35())
+        ready.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    Path(manifest_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(manifest_path).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    print("ready", manifest, flush=True)
+
+
 def main(manifest_path):
     ready = ROOT / "ready.json"
     if ready.exists():
@@ -87,4 +151,7 @@ def main(manifest_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--qwen35":
+        main_qwen35(sys.argv[2])
+    else:
+        main(sys.argv[1])

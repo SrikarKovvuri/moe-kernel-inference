@@ -37,7 +37,7 @@ def launch(cmd, seconds):
 def main(a):
     a.out.mkdir(parents=True, exist_ok=True)
     session = dict(model=a.model, reps=a.reps, smoke=a.smoke, deadline_s=a.seconds,
-                   launches=[], status="running")
+                   pinned=str(a.pinned) if a.pinned else None, launches=[], status="running")
     end = time.monotonic() + a.seconds
     first, startups, per_rep, recheck = set(), [], [], []
     try:
@@ -54,6 +54,7 @@ def main(a):
                    "--arm", arm, "--name", name, "--out", str(a.out), "--reps", *map(str, reps)]
             cmd += ["--first"] if arm not in first else []
             cmd += ["--smoke"] if a.smoke else []
+            cmd += ["--pinned", str(a.pinned)] if a.pinned else []
             entry = dict(arm=arm, name=name, reps=reps, start=time.time())
             session["launches"].append(entry)
             write(a.out / "session.json", session)
@@ -89,4 +90,5 @@ if __name__ == "__main__":
     p.add_argument("--seconds", type=int, required=True)
     p.add_argument("--reps", type=int, default=5)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--pinned", type=Path, help="pinned autotune store every deployment serves")
     sys.exit(main(p.parse_args()))

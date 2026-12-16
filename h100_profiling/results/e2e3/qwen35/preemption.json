@@ -1,0 +1,5 @@
+{
+ "event": "Modal preempted the first container (after a 711 s compile-cache restore and during engine startup) at about 03:40 UTC; the restart at 03:40:59 ran 0_stock, which stopped the run when a Triton kernel (_fused_gdn_gated_rms_norm_kernel) compiled during the decode c8 trial. All recorded data come from the restarted container.",
+ "restart_utc": "2026-12-16T03:40:59+00:00",
+ "frost_arm_run": false
+}

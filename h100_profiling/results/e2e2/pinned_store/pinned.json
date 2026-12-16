@@ -1,0 +1,513 @@
+[
+ {
+  "alternatives": 4,
+  "env": "f0776d3d79955ffe",
+  "file": "212eb25f244c43bad2a8bd92",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     128
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     64
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 16,
+  "votes": 5
+ },
+ {
+  "alternatives": 3,
+  "env": "f0776d3d79955ffe",
+  "file": "34176cae2358a23cadfcf727",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     64
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 32,
+  "votes": 8
+ },
+ {
+  "alternatives": 3,
+  "env": "f0776d3d79955ffe",
+  "file": "399784ab2fc0e25faae1dee9",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     128
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 2,
+  "votes": 6
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "3f56ddbb1234d67fc99b9ab8",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 256,
+  "votes": 8
+ },
+ {
+  "alternatives": 4,
+  "env": "f0776d3d79955ffe",
+  "file": "404dcd48f6de96c01bbbe2ab",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     128
+    ],
+    1
+   ],
+   [
+    [
+     128,
+     256
+    ],
+    [
+     1,
+     1
+    ],
+    false
+   ]
+  ],
+  "tokens": 512,
+  "votes": 6
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "4f34af3bc166646edce06460",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 128,
+  "votes": 10
+ },
+ {
+  "alternatives": 7,
+  "env": "f0776d3d79955ffe",
+  "file": "5d88e939a30b440bff84651b",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     64
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 4,
+  "votes": 3
+ },
+ {
+  "alternatives": 4,
+  "env": "f0776d3d79955ffe",
+  "file": "767744536d23809b32059d25",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     128
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     64
+    ],
+    [
+     1,
+     1
+    ],
+    false
+   ]
+  ],
+  "tokens": 1,
+  "votes": 7
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "80a6702288fd5ac7b048449f",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     64
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 8,
+  "votes": 11
+ },
+ {
+  "alternatives": 3,
+  "env": "f0776d3d79955ffe",
+  "file": "8b709def30e4317e5c6228d1",
+  "kind": "frost",
+  "op": "moe_frost_low_latency",
+  "sources": 6,
+  "tactic": [
+   "ffma",
+   1,
+   1
+  ],
+  "tokens": 1,
+  "votes": 2
+ },
+ {
+  "alternatives": 3,
+  "env": "f0776d3d79955ffe",
+  "file": "a34c4ff87090909b46ff99b0",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     192
+    ],
+    16
+   ],
+   [
+    [
+     128,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 1024,
+  "votes": 10
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "aaa93a25973bc85d593765bc",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     128,
+     256
+    ],
+    [
+     1,
+     1
+    ],
+    false
+   ]
+  ],
+  "tokens": 1280,
+  "votes": 8
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "cfa33c723017572821296413",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     256
+    ],
+    8
+   ],
+   [
+    [
+     128,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 1792,
+  "votes": 11
+ },
+ {
+  "alternatives": 6,
+  "env": "f0776d3d79955ffe",
+  "file": "d64b703efe1eec1328b49eea",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     256
+    ],
+    8
+   ],
+   [
+    [
+     128,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 1536,
+  "votes": 4
+ },
+ {
+  "alternatives": 4,
+  "env": "f0776d3d79955ffe",
+  "file": "da20458147aca3d39ac87302",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     128,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 768,
+  "votes": 7
+ },
+ {
+  "alternatives": 2,
+  "env": "f0776d3d79955ffe",
+  "file": "f49d336b5ce3c91388074a25",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   64,
+   [
+    [
+     64,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     64,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 64,
+  "votes": 11
+ },
+ {
+  "alternatives": 3,
+  "env": "f0776d3d79955ffe",
+  "file": "fccf383d2f1aa8d3e524710e",
+  "kind": "cutedsl",
+  "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+  "sources": 12,
+  "tactic": [
+   128,
+   [
+    [
+     128,
+     256
+    ],
+    1
+   ],
+   [
+    [
+     128,
+     128
+    ],
+    [
+     1,
+     2
+    ],
+    false
+   ]
+  ],
+  "tokens": 2048,
+  "votes": 6
+ }
+]

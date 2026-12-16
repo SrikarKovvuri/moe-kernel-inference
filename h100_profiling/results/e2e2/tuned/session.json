@@ -1,0 +1,140 @@
+{
+  "model": "olmoe",
+  "reps": 11,
+  "smoke": false,
+  "deadline_s": 2400,
+  "pinned": null,
+  "launches": [
+    {
+      "arm": "stock",
+      "name": "0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797392462.9537568,
+      "exit": 0,
+      "seconds": 197.44090609399998
+    },
+    {
+      "arm": "frost",
+      "name": "1_frost",
+      "reps": [
+        0,
+        1
+      ],
+      "start": 1797392660.3972476,
+      "exit": 0,
+      "seconds": 95.211798956
+    },
+    {
+      "arm": "stock",
+      "name": "2_stock",
+      "reps": [
+        1,
+        2
+      ],
+      "start": 1797392755.6118004,
+      "exit": 0,
+      "seconds": 78.86635891199995
+    },
+    {
+      "arm": "frost",
+      "name": "3_frost",
+      "reps": [
+        2,
+        3
+      ],
+      "start": 1797392834.4807596,
+      "exit": 0,
+      "seconds": 119.64773513799997
+    },
+    {
+      "arm": "stock",
+      "name": "4_stock",
+      "reps": [
+        3,
+        4
+      ],
+      "start": 1797392954.1313732,
+      "exit": 0,
+      "seconds": 123.027360628
+    },
+    {
+      "arm": "frost",
+      "name": "5_frost",
+      "reps": [
+        4,
+        5
+      ],
+      "start": 1797393077.16105,
+      "exit": 0,
+      "seconds": 127.37069402999998
+    },
+    {
+      "arm": "stock",
+      "name": "6_stock",
+      "reps": [
+        5,
+        6
+      ],
+      "start": 1797393204.5343065,
+      "exit": 0,
+      "seconds": 123.29295325999999
+    },
+    {
+      "arm": "frost",
+      "name": "7_frost",
+      "reps": [
+        6,
+        7
+      ],
+      "start": 1797393327.8310935,
+      "exit": 0,
+      "seconds": 124.89234386600003
+    },
+    {
+      "arm": "stock",
+      "name": "8_stock",
+      "reps": [
+        7,
+        8
+      ],
+      "start": 1797393452.7271054,
+      "exit": 0,
+      "seconds": 118.68320065900014
+    },
+    {
+      "arm": "frost",
+      "name": "9_frost",
+      "reps": [
+        8,
+        9
+      ],
+      "start": 1797393571.4128773,
+      "exit": 0,
+      "seconds": 133.40375032199995
+    },
+    {
+      "arm": "stock",
+      "name": "10_stock",
+      "reps": [
+        9,
+        10
+      ],
+      "start": 1797393704.8193877,
+      "exit": 0,
+      "seconds": 120.8866805969999
+    },
+    {
+      "arm": "frost",
+      "name": "11_frost",
+      "reps": [
+        10
+      ],
+      "start": 1797393825.7085345,
+      "exit": 0,
+      "seconds": 101.90374851999991
+    }
+  ],
+  "status": "complete"
+}

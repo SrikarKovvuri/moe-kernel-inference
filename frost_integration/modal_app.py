@@ -324,6 +324,99 @@ DEPLOYED = {
 }
 
 
+# Follow-up end-to-end studies, each on one H100:
+#   OLMoE autotuned in 12 alternating deployments with the chosen tactics recorded, then
+#   in 6 deployments that serve the tactics most of them chose (e2e_tactics, after the
+#   cheaper e2e_tactics_smoke); Qwen3.5-35B-A3B, staged on CPU first (e2e_prepare_qwen35),
+#   with a fit check (e2e_qwen35_fit) before its comparison (e2e_qwen35):
+#
+#   FROST_RUN=e2e2 python -m frost_integration.modal_app e2e_tactics
+qwen35_prep_image = prep_image.add_local_file(
+    "qwen35_validation/environment/checkpoint.json",
+    "/root/qwen35_validation/environment/checkpoint.json")
+# Steps run in order and stop at the first failure: ("run", model, name, options) runs
+# frost_integration.e2e.run into <outdir>/<name>; ("pin", source, name) builds a pinned
+# autotune store from the stores a run recorded.
+MORE_PLANS = {
+    "tactics_smoke": [
+        ("run", "olmoe", "tuned", dict(reps=1, seconds=900, smoke=True)),
+        ("pin", "tuned", "pinned_store"),
+        ("run", "olmoe", "pinned", dict(reps=1, seconds=600, smoke=True, pinned="pinned_store")),
+    ],
+    "tactics": [
+        ("run", "olmoe", "tuned", dict(reps=11, seconds=2400)),
+        ("pin", "tuned", "pinned_store"),
+        ("run", "olmoe", "pinned", dict(reps=5, seconds=1200, pinned="pinned_store")),
+    ],
+    "qwen35_fit": [("run", "qwen35", "qwen35", dict(reps=1, seconds=1200, smoke=True))],
+    "qwen35": [("run", "qwen35", "qwen35", dict(reps=5, seconds=2400))],
+}
+
+
+@app.function(image=qwen35_prep_image, cpu=4.0, memory=8192, timeout=3600,
+              volumes={"/out": out, "/weights": weights}, scaledown_window=2)
+def e2e_prepare_qwen35(outdir):
+    from frost_integration.e2e.prepare import main_qwen35
+
+    main_qwen35(f"/out/{outdir}/manifest.json")
+    weights.commit()
+    out.commit()
+
+
+@app.function(image=e2e_image, gpu="H100!", cpu=8.0, memory=49152, timeout=4800,
+              volumes=E2E_VOLUMES, scaledown_window=2)
+def e2e_more(outdir, plan):
+    import json
+
+    env = _restore(dict(os.environ), ("vllm3", "vllm"))
+    env.pop("VLLM_FLASHINFER_FROST_MAX_TOKENS", None)
+    env["PYTHONPATH"] = "/root"
+    print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout, flush=True)
+    runs = {}
+    for step in MORE_PLANS[plan]:
+        # A preempted input restarts here on another GPU. Steps it finished are kept,
+        # since pairs never span steps; a partial step moves aside and reruns in full.
+        dest = f"/out/{outdir}/{step[2]}"
+        done = f"{dest}/pinned.json" if step[0] == "pin" else f"{dest}/session.json"
+        if os.path.exists(done) and (step[0] == "pin" or json.load(open(done)).get(
+                "status") == "complete"):
+            print("kept finished step", step[2], flush=True)
+            continue
+        if os.path.exists(dest):
+            n = 1
+            while os.path.exists(f"{dest}.attempt{n}"):
+                n += 1
+            os.rename(dest, f"{dest}.attempt{n}")
+            print("moved partial step to", f"{dest}.attempt{n}", flush=True)
+        if step[0] == "pin":
+            _, source, name = step
+            cmd = [sys.executable, "-u", "-m", "frost_integration.e2e.tactics", "--sources",
+                   f"/out/{outdir}/{source}/autotune", "--dest", f"/out/{outdir}/{name}"]
+            budget = 300
+        else:
+            _, model, name, cfg = step
+            cmd = [sys.executable, "-u", "-m", "frost_integration.e2e.run", "--model", model,
+                   "--out", f"/out/{outdir}/{name}", "--seconds", str(cfg["seconds"]),
+                   "--reps", str(cfg["reps"])]
+            cmd += ["--smoke"] if cfg.get("smoke") else []
+            cmd += ["--pinned", f"/out/{outdir}/{cfg['pinned']}"] if cfg.get("pinned") else []
+            budget = cfg["seconds"] + 120
+        runs[name] = _stream(cmd, "/root", env, f"/out/{outdir}/{name}", budget,
+                             f"{outdir}/{name}")
+        if runs[name]["exit"]:
+            break
+    return runs
+
+
+DEPLOYED.update({
+    "e2e_tactics_smoke": ("e2e_more", dict(plan="tactics_smoke")),
+    "e2e_tactics": ("e2e_more", dict(plan="tactics")),
+    "e2e_prepare_qwen35": ("e2e_prepare_qwen35", {}),
+    "e2e_qwen35_fit": ("e2e_more", dict(plan="qwen35_fit")),
+    "e2e_qwen35": ("e2e_more", dict(plan="qwen35")),
+})
+
+
 def spawn_deployed(plan):
     """Spawns a job on the deployed app, so it outlives the local client."""
     fn, kwargs = DEPLOYED[plan]

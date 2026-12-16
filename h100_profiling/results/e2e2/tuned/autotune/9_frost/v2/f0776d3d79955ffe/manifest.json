@@ -1,0 +1,10 @@
+{
+  "cache_schema": "v2",
+  "cublas_version": "13.4.0",
+  "cuda_version": "13.2",
+  "cudnn_frontend_version": "1.35.1",
+  "cudnn_version": "92400",
+  "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:0af7325c97bdaee7a690473679d89669ef6990d9310c37e6918b58f9baf6a555;nvidia-cutlass-dsl-libs-base==4.8.0:9efcabcdb7b41e6fd1b0ec7ec659fe8bf363ce19b63b11df0f5321af157131c9;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.0+cu132:b012715731888dd06c106fbb1f49ac9234dcf657cd48d9836d7f44018c784c2d",
+  "flashinfer_version": "0.7.6.post1",
+  "gpu": "NVIDIA H100 80GB HBM3"
+}
