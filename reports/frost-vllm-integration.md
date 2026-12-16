@@ -8,7 +8,7 @@ This document is written to be self-contained. A person or another model should 
 
 Every claim is labeled by how we know it:
 
-- **Measured**: from our H100 runs (run1–run3, feas1, hybrid1, cutoffs1, e2e1–e2e3, num1). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
+- **Measured**: from our H100 runs (run1–run3, feas1, hybrid1, cutoffs1, e2e1–e2e4, num1). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
 - **Read in source**: read directly in vLLM `349acd674cd14ca3e41774ebf9e6b134bb35bd07`, FlashInfer `0.7.6.post1` (also cross-checked against `0.7.8rc3`), or our two patches against them.
 - **Estimated**: derived by arithmetic from measured or published numbers. The method is stated.
 - **Unverified**: plausible but not yet checked. Each one is listed in [section 12](#12-what-is-verified-and-what-is-not).
@@ -22,12 +22,13 @@ Every claim is labeled by how we know it:
 - Both read **one copy** of the expert weights: the interleaved `[up 32 | gate 32 | …]` layout that vLLM already builds for CuTeDSL. A small FlashInfer patch (`gated_weight_group_size`) lets Frost read it in place.
 - Nothing is converted at run time, Frost writes vLLM's output buffer in place, and no weights are duplicated.
 
-**End-to-end result (measured, [section 2.13](#213-end-to-end-through-vllm-e2e1) and [section 2.15](#215-olmoe-with-recorded-and-pinned-tactics-e2e2)):** on one H100, in vLLM's production CUDA-graph mode:
-- OLMoE decodes **1.059× faster per token at batch 1** when each deployment autotunes (11 pairs, all between 1.048 and 1.064), and **1.065×** with pinned tactics (inter-token latency 5.6% and 6.1% shorter). e2e1's first, smaller run gave 1.056×.
-- Qwen3-30B-A3B decodes **1.070× and 1.069× faster at batches 1 and 2** (latency 6.5% shorter at both). Every pair falls between 1.066 and 1.076.
-- Larger batches and prefill are unchanged, and the KV cache and peak memory are identical. Qwen3's GSM8K score holds: 96.0% stock, 96.8% Frost (McNemar p = 0.69).
-- The time saved per token matches the layer-level prediction: 0.089 ms for OLMoE (0.11 ms predicted) and 0.288 ms for Qwen3 (0.28 ms predicted).
-- **Qwen3.5-35B-A3B** fits on one H100 with graphs on (§2.16), but its Frost arm hasn't run yet.
+**End-to-end result (measured, [section 2.13](#213-end-to-end-through-vllm-e2e1), [section 2.15](#215-olmoe-with-recorded-and-pinned-tactics-e2e2) and [section 2.16](#216-qwen35-end-to-end-e2e3-e2e4)):** on one H100, in vLLM's production CUDA-graph mode, for three pretrained models:
+- **OLMoE** decodes **1.059× faster per token at batch 1** when each deployment autotunes (11 pairs, all between 1.048 and 1.064), and **1.065×** with pinned tactics. e2e1's first, smaller run gave 1.056×.
+- **Qwen3-30B-A3B** decodes **1.070× and 1.069× faster at batches 1 and 2**, with every pair between 1.066 and 1.076.
+- **Qwen3.5-35B-A3B** decodes **1.066× and 1.076× faster at batches 1 and 2**, with every pair between 1.060 and 1.086.
+- Those speedups shorten inter-token latency by 5.6% (OLMoE, autotuned), 6.5% (Qwen3), and 6.3% and 7.5% (Qwen3.5).
+- Larger batches and prefill are unchanged, and the KV cache and peak memory are identical in every model. Qwen3's GSM8K score holds: 96.0% stock, 96.8% Frost (McNemar p = 0.69).
+- The time saved per token matches the layer-level predictions: OLMoE 0.089 ms (0.11 predicted), Qwen3 0.288 ms (0.28), and Qwen3.5 0.236 and 0.337 ms (0.21 and 0.31).
 
 **Correctness (measured, [section 2.14](#214-the-qwen3-divergence-traced-to-rounding-num1)):** e2e1's one unexplained greedy divergence, a 3-nat swing on Qwen3, is ordinary rounding at a near-tie. Frost on CuTeDSL's weights is bitwise identical to stock Frost on all 5,088 recorded calls, and vLLM's wrapper adds nothing. Frost's error against float64 sits between CuTeDSL's and Triton's. It diverges from stock on as many prompts as Triton does, with tail rates within the pre-set 2× of Triton's.
 
@@ -47,7 +48,7 @@ Every claim is labeled by how we know it:
 
 **Status:** the vLLM change is on branch `phasemoe/frost-cutedsl-349acd6` and the FlashInfer change on `frost-gated-weight-group` (from 0.7.6.post1). Both branches are local, and both are exported as [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch) and [`frost_integration/flashinfer-frost-gated-weight-group.patch`](../frost_integration/flashinfer-frost-gated-weight-group.patch). On one H100, FlashInfer's tests pass 45 of 45, and vLLM's backend, selection and CuTeDSL tests pass 45 of 45, 70 of 70 and 35 of 35 (measured, §2.10–2.11). Design A stays on `phasemoe/frost-349acd6` for reference.
 
-**What's left ([section 11](#11-status-and-remaining-work)):** the FlashInfer pull request is the critical path. vLLM pins FlashInfer 0.7.6.post1, and on unpatched FlashInfer the backend can't be selected. So the vLLM pull request can merge only after FlashInfer ships the change and vLLM bumps its pin. Also remaining: a vLLM warmup fix for mid-inference compiles after an autotune-cache hit (§2.15), the Qwen3.5 Frost run, and three unexplained observations listed in §12.
+**What's left ([section 11](#11-status-and-remaining-work)):** the FlashInfer pull request is the critical path. vLLM pins FlashInfer 0.7.6.post1, and on unpatched FlashInfer the backend can't be selected. So the vLLM pull request can merge only after FlashInfer ships the change and vLLM bumps its pin. Also remaining: a vLLM warmup fix for mid-inference compiles after an autotune-cache hit (§2.15), and three unexplained observations listed in §12.
 
 ---
 
@@ -80,7 +81,7 @@ Every claim is labeled by how we know it:
 | `mixtral` | Mixtral-8x7B | 8 | 2 | 4096 | 14336 | 32 | 90.2 GB (est.) | No |
 | `dsv3` | DeepSeek-V3 | 256 | 8 | 7168 | 2048 | 61 | ≫ 80 GB | No |
 
-Bytes are estimated as layers × E × 3·H·I × 2 bytes. **End-to-end work on one H100 therefore used OLMoE and Qwen3-30B-A3B** (§2.13), and has started on Qwen3.5-35B-A3B (§2.16). Mixtral and DeepSeek-V3 are covered only by layer-level benchmarks.
+Bytes are estimated as layers × E × 3·H·I × 2 bytes. **End-to-end work on one H100 therefore used OLMoE, Qwen3-30B-A3B and Qwen3.5-35B-A3B** (§2.13, §2.16). Mixtral and DeepSeek-V3 are covered only by layer-level benchmarks.
 
 ---
 
@@ -387,7 +388,7 @@ Cost: about 10 minutes of one H100.
 **Determinism (measured):**
 - **Within a deployment,** both arms reproduce their greedy outputs bitwise at c=1: 21 of 21 repeated pairs for stock and 24 of 24 for Frost, on both models.
 - **Across deployments,** Qwen3 is identical in both arms (86 of 86 and 83 of 83 pairs). OLMoE is not, in either arm: 51 of 86 stock pairs and 47 of 83 Frost pairs match.
-- Per-deployment tuning looked like the cause. e2e2 confirms it for Frost's batch-1 tactic, but not for stock, which diverged even with pinned tactics (§2.15). Either way, Frost doesn't make vLLM less reproducible than it is today.
+- Per-deployment tuning looked like the cause, but later runs don't support it. Stock diverged even with pinned tactics (§2.15), and Qwen3.5's Frost stayed identical across different tactics (§2.16). Either way, Frost doesn't make vLLM less reproducible than it is today.
 
 **Harness problems found along the way:**
 1. **FlashInfer's autotune cache skips CuTe-DSL compilation (measured).** In the smoke run, the second deployment of each model found the first deployment's entries in FlashInfer's managed autotune cache and skipped tuning. Tuning is also the step that compiles the CuTe-DSL tactics, so they compiled mid-trial instead. FlashInfer logged "CuTeDSL JIT compilation during inference", and a Qwen3 cell at c=16 took 2.0 s instead of 0.5 s. Each deployment now gets an empty autotune directory, and the full run logged no such compilation. A production server restarting with a warm cache would hit the same problem in either arm (inferred). This is worth reporting upstream.
@@ -476,7 +477,7 @@ Data: [autotuned summary](../h100_profiling/results/e2e2/tuned/summary.md), [pin
 - Every pair favors Frost in both phases. Above the cutoff, the decode and longer-prompt ITL ratios are 0.998–1.002 autotuned and 0.994–1.004 pinned.
 - e2e1's slow Frost deployment (1.60–1.63 ms) did not recur. Frost's batch-1 ITL stayed within 1.51–1.55 ms in every deployment.
 - SM clocks held a median of 1,980 MHz in every deployment. Two pinned Frost deployments dipped briefly to 1,920 and 1,965 MHz under the software power cap.
-- Every time-to-first-token median favored Frost in the autotuned phase (1.01–1.17), and 8 of 9 did in the pinned phase. Deployment spreads were 10–50%. Prefill runs the same kernels in both arms, and Qwen3's ratios went both ways in e2e1. But OLMoE's have now favored Frost in nearly every cell of three runs, which is unexplained.
+- Every time-to-first-token median favored Frost in the autotuned phase (1.01–1.17), and 8 of 9 did in the pinned phase. Deployment spreads were 10–50%. Prefill runs the same kernels in both arms, Qwen3's ratios went both ways in e2e1, and Qwen3.5's sit at 0.98–1.02 (§2.16). But OLMoE's have now favored Frost in nearly every cell of three runs, which is unexplained.
 
 **The autotuner is unstable (measured):**
 - No CuTeDSL token bucket got the same tactic in all 12 deployments. The most common choice for a bucket won between 3 and 11 of the 12.
@@ -485,7 +486,7 @@ Data: [autotuned summary](../h100_profiling/results/e2e2/tuned/summary.md), [pin
 
 **Determinism (measured):**
 - **Within one process,** both arms reproduce bitwise in both phases. The autotuned summary reports Frost at 57 of 59, because two "same-deployment" pairs span the preemption's two containers; within a process it is 47 of 47.
-- **Autotuned, across deployments:** stock matched 541 of 541 pairs despite 12 different CuTeDSL tactic sets. Frost matched 80% of pairs between deployments that shared its batch-1 tactic, and 63% of the rest.
+- **Autotuned, across deployments:** stock matched 541 of 541 pairs despite 12 different CuTeDSL tactic sets. Frost matched 80% of pairs between deployments that shared its batch-1 tactic, and 63% of the rest. Qwen3.5's Frost later stayed bitwise identical across deployments whose batch-1 tactics all differed (§2.16), so the tactic may not be the cause.
 - **Pinned, across deployments:** Frost matched 83 of 83. Stock, with identical tactics everywhere, diverged on 26 of 86 pairs. That is unexplained, and it contradicts e2e1's guess that tuning caused stock's divergence.
 - Greedy agreement between the arms was 16 of 32 prompts in both phases (15 in e2e1).
 
@@ -500,19 +501,47 @@ Data: [autotuned summary](../h100_profiling/results/e2e2/tuned/summary.md), [pin
 
 Cost: about $3.90 of H100 time, including a smoke run.
 
-### 2.16 Qwen3.5 on one H100 (e2e3, stock arm only)
+### 2.16 Qwen3.5 end to end (e2e3, e2e4)
 
-**Setup (measured):** Qwen3.5-35B-A3B, text only, staged and checksum-verified on CPU (24 files, 71.9 GB), in the e2e2 harness at 0.945 of GPU memory with cutoff 3. Cells: decode at concurrency 1, 2, 4 and 8, longer prompts at 2 and 8, and both prefill cells. Data: [summary](../h100_profiling/results/e2e3/qwen35/summary.md).
+**Setup (measured):** Qwen3.5-35B-A3B, text only, staged and checksum-verified on CPU (24 files, 71.9 GB), in the e2e2 harness at 0.945 of GPU memory with cutoff 3. Cells: decode at concurrency 1, 2, 4 and 8, longer prompts at 2 and 8, and both prefill cells.
+- **e2e3** was a first attempt that stopped after the stock deployment (below).
+- **e2e4** is the comparison: six alternating deployments and five pairs, under a 40-minute wall budget.
 
-**It fits (measured):** the stock deployment used 76,703 of 81,559 MiB (nvidia-smi), kept 487,424 KV-cache tokens and captured CUDA graphs in production mode. CuTeDSL ran on all 40 MoE layers. PyTorch's peak reservation was 64.9 GiB, and startup took 272 s.
+Data: [e2e3 summary](../h100_profiling/results/e2e3/qwen35/summary.md), [e2e4 summary](../h100_profiling/results/e2e4/qwen35/summary.md).
 
-**Stock decode ITL (measured, one repetition):** 3.74, 4.48, 5.89 and 8.37 ms at concurrency 1, 2, 4 and 8.
+**It fits (measured):** every deployment used 76,703 of 81,559 MiB (nvidia-smi), kept 487,424 KV-cache tokens and captured CUDA graphs in production mode, with all 40 MoE layers on the arm's experts class.
 
-**Why it stopped:** after the stock trials, the compile gate failed the deployment. vLLM had compiled a Triton kernel (`_fused_gdn_gated_rms_norm_kernel`, in the gated delta-rule linear-attention layers) during the c=8 trial, so that cell's figure may include the compile. The kernel is outside the MoE path, so the gate was too broad. It now fails only on CuTeDSL compiles, but the narrower gate has not run on a GPU. The Frost arm never ran, so there is no Qwen3.5 comparison yet.
+**Decode (measured, e2e4):**
 
-**Preemption:** Modal also preempted this job's first container, during engine startup and after a 711 s compile-cache restore. All recorded data come from the restarted container.
+| Concurrency | ITL, stock → Frost (ms) | Ratio | Range over pairs |
+|---|---|---|---|
+| 1 | 3.737 → 3.501 | **1.066** | 1.060–1.076 |
+| 2 | 4.475 → 4.138 | **1.076** | 1.062–1.086 |
+| 4 | 5.945 → 5.946 | 1.000 | 0.997–1.000 |
+| 8 | 8.401 → 8.414 | 0.999 | 0.997–1.000 |
 
-Cost: not recorded separately.
+- Throughput rises 1.060× at c=1 and 1.065× at c=2, and the longer-prompt cell at c=2 gains 1.074× in ITL.
+- The saving is 0.236 ms per token at c=1 and 0.337 ms at c=2. cutoffs1's layer times predicted 0.21 and 0.31 ms (5.25 and 7.72 µs per layer, × 40 layers).
+- Frost was captured only at sizes 1 and 2. Graph padding sends a batch of 3 to size 4, on CuTeDSL, so the cutoff of 3 acts as 2 (§7.4). Frost never ran outside a graph.
+- Prefill is unchanged: 1.001 for 2,000 tokens and 1.018 for 8 × 1,024, with deployment spreads of 7% and 20%. Every time-to-first-token median sits at 0.98–1.02, unlike OLMoE's (§2.15).
+- Frost's batch-1 tactic differed in all three Frost deployments, and its batch-1 ITL stayed within 3.47–3.52 ms. In one deployment, FlashInfer's store recorded Frost's batch-3 tactic as -1, the untuned default; batch 3 never runs in graph mode.
+- SM clocks held 1,980 MHz throughout, and there was no preemption.
+
+**Memory, accuracy and determinism (measured, e2e4):**
+- The KV cache (487,424 tokens) and PyTorch's peak reservation (64.89 GiB) are identical in both arms. Median startup is 146 s for stock and 151 s for Frost.
+- Greedy outputs are identical on 14 of 32 prompts over 128 tokens, with the median first difference at token 49.5. All 18 splits are near-ties: the larger top-token probability was at most 0.57. There is no task score for Qwen3.5.
+- Both arms are bitwise reproducible within and across deployments: stock 21/21 and 86/86, Frost 24/24 and 83/83, rechecks 16/16 each. Frost's held even though each of its deployments tuned a different batch-1 tactic.
+
+**A compile outside the MoE path (measured):**
+- vLLM compiles a gated delta-rule Triton kernel (`_fused_gdn_gated_rms_norm_kernel`, in the linear-attention layers) the first time a deployment runs c=8.
+- In e2e3, the compile gate treated that as fatal and stopped the run after the stock deployment. The gate now fails only on CuTeDSL compiles.
+- In e2e4, the narrowed gate recorded it once per deployment without failing. Every c=8 pair contains at least one affected trial; using only unaffected trials, c=8 is 0.999.
+
+**Pre-set checks (e2e4):** all passed.
+
+**Preemption (e2e3 only):** Modal preempted e2e3's first container during engine startup, after a 711 s compile-cache restore.
+
+Cost: e2e4 about 28 minutes of one H100, about $2.00; e2e3 about $1.54.
 
 ---
 
@@ -739,7 +768,7 @@ The model-name comments are added here. Each value is the smaller of the backend
 
 **Why the cutoff depends on the expert shape (interpretation):** Frost reads an expert's weights once per route, so it loses ground as tokens start sharing experts. That happens sooner with fewer or larger experts, and sooner when decode tokens agree on their experts. Recorded Qwen3.5 decode routing lowered its cutoff from 4 to 3 (§2.12). For OLMoE and Qwen3, every size above 1 token was judged on uniform routing only. At 1 token routing cannot matter, because one token's experts are always distinct.
 
-**Interaction with CUDA-graph padding:** vLLM pads graph-replayed decode batches up to a capture size, and the cutoff compares against the padded T. Our end-to-end runs captured sizes 1, 2, 4, 8, 16, 24 and 32. So in graph mode, Qwen3.5's cutoff of 3 behaves like 2: a batch of 3 runs as 4, on CuTeDSL. Eager batches of exactly 3 still use Frost. Padded rows run real routes, which is harmless.
+**Interaction with CUDA-graph padding:** vLLM pads graph-replayed decode batches up to a capture size, and the cutoff compares against the padded T. Our end-to-end runs captured sizes 1, 2, 4, 8, 16, 24 and 32. So in graph mode, Qwen3.5's cutoff of 3 behaves like 2: a batch of 3 runs as 4, on CuTeDSL. e2e4's graph counters confirm that Frost was captured only at sizes 1 and 2 (§2.16). Eager batches of exactly 3 still use Frost. Padded rows run real routes, which is harmless.
 
 ### 7.5 Compilation and autotuning
 
@@ -791,12 +820,12 @@ End to end, call counters and a replay profile confirmed this in every deploymen
 4. **Untuned or uncompiled Frost:** without §7.5, Frost would run its untuned default tactic, or fail to compile during capture. A size captured before Frost compiled falls back to CuTeDSL with only a warning, a silent performance loss.
 5. **Cross-backend timing during capture:** keep Frost the only candidate in its `MoELayer` (§4).
 6. **FlashInfer's managed autotune cache (measured, §2.13; root cause §2.15):** on a cache hit, FlashInfer compiles only the tactic that vLLM's single 2,048-token warmup forward runs. The eager prefill buckets then compile mid-inference. Either give each deployment an empty `VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR`, or run a dummy forward per bucket before capture. A production restart would be affected in either arm (inferred).
-7. **An unstable autotuner (measured, §2.15):** repeated deployments pick different tactics for every CuTeDSL bucket and for Frost's batch 1. That moves Frost's speed by about 1%, but it changes Frost's greedy outputs across restarts. Serve a pinned store when results must reproduce.
+7. **An unstable autotuner (measured, §2.15, §2.16):** repeated deployments pick different tactics for every CuTeDSL bucket and for Frost's batch 1, which moves Frost's speed by about 1%. On OLMoE, Frost's greedy outputs agreed less often across deployments with different tactics, but on Qwen3.5 they were identical anyway. Pinned tactics gave reproducible Frost outputs on OLMoE, though not stock's.
 8. **Graph padding:** a cutoff of 3 acts like 2 in graph mode (§7.4).
 9. **Defaults:** don't add the backend to any priority list; it is opt-in.
 10. **FlashInfer version:** the backend needs the patch on top of the pinned 0.7.6.post1; test on exactly that. Run2 used 0.7.8rc3.
 11. **End-to-end noise:** time to first token varied by up to 50% between deployments of the same arm (§2.13, §2.15). Judge prefill against that spread and against the placebo cells.
-12. **Compile gates scoped to the MoE path:** Qwen3.5's linear-attention layers compile a Triton kernel for a new shape mid-inference. A gate on every kernel stopped e2e3 for a reason unrelated to the backend (§2.16).
+12. **Compile gates scoped to the MoE path:** Qwen3.5's linear-attention layers compile a Triton kernel the first time a deployment runs c=8. A gate on every kernel stopped e2e3 for a reason unrelated to the backend; the MoE-only gate let e2e4 run and recorded the affected trials (§2.16).
 13. **Modal containers:**
     - After a redeploy, a warm container can still take the next call with the old code. The end-to-end job clears its cache and exits 2 s after finishing.
     - Preemption restarts an input in a new container, so a deployment name or a pair can span two processes (§2.15). The job now keeps finished steps and reruns a partial step in full.
@@ -817,7 +846,7 @@ End to end, call counters and a replay profile confirmed this in every deploymen
 | End to end | e2e0 (smoke), e2e1 | Decode gains at batches 1–2 as in §0; prefill, memory and accuracy unchanged | §2.13 |
 | Numerics of the one large divergence | num1 | Ordinary rounding at a near-tie; patch and wrapper bitwise clean on 5,088 calls; Frost's float64 error between CuTeDSL's and Triton's | §2.14 |
 | OLMoE with recorded and pinned tactics | e2e2 | 1.059× autotuned (11 pairs) and 1.065× pinned at batch 1; the autotuner is unstable; root cause of mid-inference compiles | §2.15 |
-| Qwen3.5 | e2e3 | Fits on one H100 with graphs on; stock arm only | §2.16 |
+| Qwen3.5 | e2e3, e2e4 | Fits on one H100; 1.066× and 1.076× at batches 1 and 2; prefill and memory unchanged; bitwise reproducible across deployments | §2.16 |
 
 The layer-level runs used Srikar's protocol (§2.1). The end-to-end runs used his serving protocol, with alternating deployments and paired repetitions.
 
@@ -826,16 +855,15 @@ The layer-level runs used Srikar's protocol (§2.1). The end-to-end runs used hi
 | Criterion, set before the GPU runs | Status |
 |---|---|
 | 1. The backend's tests pass on an H100 | **Met** (hybrid1) |
-| 2. At the layer level, faster than CuTeDSL at T ≤ cutoff on OLMoE and Qwen3 shapes, and no more than about 2% slower above it at decode sizes | **Met.** The cutoffs are where Frost passes the 5% test. Above them the backend runs CuTeDSL: 0.999–1.003 of it from 16 to 8,192 tokens (cutoffs1), and decode ITL ratios of 0.994–1.006 end to end (e2e1, e2e2) |
-| 3. End to end, inter-token latency improves at batches 1–2, reported with uncertainty, and time to first token is reported | **Met.** Qwen3 gains at batches 1 and 2 with every pair above 1.06. OLMoE gains 1.059× at batch 1, with all 11 pairs between 1.048 and 1.064 (e2e2) |
-| 4. A GSM8K subset and greedy agreement show no accuracy loss beyond noise | **Met** for Qwen3's GSM8K; OLMoE has no task score. Greedy outputs diverge at near-ties, as expected, and no more often than with Triton. The one large Qwen3 divergence is ordinary rounding (§2.14) |
+| 2. At the layer level, faster than CuTeDSL at T ≤ cutoff on OLMoE and Qwen3 shapes, and no more than about 2% slower above it at decode sizes | **Met.** The cutoffs are where Frost passes the 5% test. Above them the backend runs CuTeDSL: 0.999–1.003 of it from 16 to 8,192 tokens (cutoffs1), and decode ITL ratios of 0.994–1.006 end to end (e2e1, e2e2, e2e4) |
+| 3. End to end, inter-token latency improves at batches 1–2, reported with uncertainty, and time to first token is reported | **Met** on all three models. Qwen3 and Qwen3.5 gain at batches 1 and 2 with every pair above 1.06. OLMoE gains 1.059× at batch 1, with all 11 pairs between 1.048 and 1.064 (e2e2) |
+| 4. A GSM8K subset and greedy agreement show no accuracy loss beyond noise | **Met** for Qwen3's GSM8K; OLMoE and Qwen3.5 have no task score. Greedy outputs diverge at near-ties, as expected, and about as often as with Triton. The one large Qwen3 divergence is ordinary rounding (§2.14) |
 
-The end-to-end runs' own pre-set checks failed in a few places, each explained where it is reported (§2.13, §2.15). Every failure falls in cells where both arms run identical kernels, or comes from e2e1's one slow deployment or e2e2's preemption.
+The end-to-end runs' own pre-set checks failed in a few places, each explained where it is reported (§2.13, §2.15); e2e4's all passed. Every failure falls in cells where both arms run identical kernels, or comes from e2e1's one slow deployment or e2e2's preemption.
 
 ### 9.3 Not yet validated
 
 - Tensor parallelism, expert parallelism and data parallelism. They are deliberately unsupported.
-- Qwen3.5-35B-A3B end to end. It fits (§2.16), but the Frost arm hasn't run, and the narrowed compile gate hasn't run on a GPU. Its cutoff comes from layer runs, including recorded routing.
 - The warmup fix for mid-inference compiles as a vLLM change. It is tested only inside our harness (§2.15).
 - OLMoE's and Qwen3's cutoffs on recorded routing above 1 token.
 - SM90 parts other than the H100, and FlashInfer versions other than patched 0.7.6.post1, including the port onto main.
@@ -861,7 +889,7 @@ FROST_RUN=<run> $MP -m frost_integration.modal_app <plan>
 | `e2e_check` | Imports, engine arguments and request plans | None |
 | `e2e_smoke`, `e2e` | One or five alternating repetitions per model, OLMoE then Qwen3 (§2.13) | H100 |
 | `e2e_tactics_smoke`, `e2e_tactics` | OLMoE autotuned with tactics recorded, a pinned store built from them, then OLMoE serving it (§2.15) | H100 |
-| `e2e_prepare_qwen35`, `e2e_qwen35_fit`, `e2e_qwen35` | Qwen3.5 staging (CPU), a one-repetition fit check, and the comparison (§2.16) | H100 except staging |
+| `e2e_prepare_qwen35`, `e2e_qwen35_fit`, `e2e_qwen35`, `e2e_qwen35_capped` | Qwen3.5 staging (CPU), a one-repetition fit check, and the comparison; the capped plan (used for e2e4) limits the container to 40 minutes, cache restore included (§2.16) | H100 except staging |
 
 The numerics study has its own app: `modal deploy -m frost_integration.numerics.modal_app`, then the `check` (CPU) and `run` (one H100) plans (§2.14).
 
@@ -869,20 +897,20 @@ The tests also run attached: `modal run -m frost_integration.modal_app --plan cp
 
 - **Volumes:** results go to `<run>/<function>` on `h100-moe-profiling-out` and are then copied into `h100_profiling/results/<run>/`. `h100-moe-profiling-cache` holds compile caches. `frost-e2e-weights` holds the staged checkpoints and GSM8K.
 - **End-to-end harness:** [`frost_integration/e2e/`](../frost_integration/e2e/), reusing Srikar's request bank and metrics unchanged. A worker extension in it counts Frost and CuTeDSL calls inside and outside graph capture.
-- **GPU time for this design (measured):** feas1 about 10 minutes, hybrid1 about 12, cutoffs1 about 10, and e2e1's smoke and full runs 11 and 48: about 1.5 H100-hours, roughly $6.50 at $4.29/h. The follow-ups cost about $1.50 (num1) and $3.90 (e2e2, with its smoke run). e2e3's cost was not recorded separately.
+- **GPU time for this design (measured):** feas1 about 10 minutes, hybrid1 about 12, cutoffs1 about 10, and e2e1's smoke and full runs 11 and 48: about 1.5 H100-hours, roughly $6.50 at $4.29/h. The follow-ups cost about $9.00 more: num1 $1.53, e2e2 with its smoke run about $3.90, e2e3 about $1.54, and e2e4 about $2.00.
 - **Project rule:** confirm each job's configuration and estimated cost before launching.
 
 ---
 
 ## 11. Status and remaining work
 
-Everything through the end-to-end comparisons on OLMoE and Qwen3, and the follow-ups on numerics and tactics, is done (§9.1). Remaining, in order:
+The end-to-end comparisons on OLMoE, Qwen3 and Qwen3.5, and the follow-ups on numerics and tactics, are done (§9.1). Remaining, in order:
 1. **FlashInfer pull request (critical path),** targeting FlashInfer main. A local port (`frost-gated-weight-group-main`) exists; its test status is unverified. vLLM can't use the backend until a FlashInfer release includes the change and vLLM's pin moves to it.
 2. **vLLM pull request,** opened as a draft that names the FlashInfer dependency. Once the pin moves, `has_flashinfer_frost_moe()` makes the backend selectable.
-3. **The autotune-cache compile problem upstream** (§8, item 6): an issue with the evidence, and the candidate fix of a dummy forward per token bucket in vLLM's warmup (§2.15).
-4. **Qwen3.5's Frost arm** (§2.16), with the narrowed compile gate. This needs approval for another GPU run.
-5. **This report:** merge it into the unified PhaseMoE report with Srikar.
-6. **Optional:** explain the three open observations in §12 (pinned stock diverging across deployments, OLMoE's time-to-first-token pattern, and e2e1's slow deployment), and record routing for OLMoE's and Qwen3's cutoffs.
+3. **The warmup fix upstream** (§8, item 6): report the autotune-cache compile problem with its evidence, and propose a dummy forward per token bucket in vLLM's warmup (§2.15).
+4. **The unexplained observations in §12:** stock diverging across deployments with pinned tactics, OLMoE's time-to-first-token pattern, and e2e1's slow deployment.
+
+Also open: recorded routing for OLMoE's and Qwen3's cutoffs, and merging this report into the unified PhaseMoE report with Srikar.
 
 ---
 
@@ -921,18 +949,20 @@ Everything through the end-to-end comparisons on OLMoE and Qwen3, and the follow
 | e2e1's slow Frost deployment (1.60–1.63 ms at OLMoE batch 1) | Measured; it did not recur in e2e2, and tactics move Frost by only about 1%, so its cause is **unverified** |
 | FlashInfer's managed autotune cache causes CuTeDSL compiles during inference | Measured (e2e smoke run). Root cause read in source: on a hit, only the 2,048-token warmup's tactic compiles. A dummy forward per bucket fixed it in e2e2. Production restarts being affected is inferred |
 | FlashInfer's autotuner is unstable across deployments | Measured (e2e2: no CuTeDSL bucket had one tactic in all 12 deployments; Frost's batch-1 tactic split three ways); its effect on Frost's speed is about 1% |
-| Cross-deployment greedy reproducibility | Measured: within a process, both arms are bitwise reproducible in every run. Frost across deployments depends on its batch-1 tactic (80% shared vs 63% not; 83/83 pinned). Stock was 541/541 across 12 tactic sets in e2e2, but diverged on 35 of 86 pairs in e2e1 and on 26 of 86 with pinned tactics; that stock divergence is **unverified** |
+| Cross-deployment greedy reproducibility | Measured: within a process, both arms are bitwise reproducible in every run. Qwen3 and Qwen3.5 are reproducible across deployments in both arms, Qwen3.5's Frost even with a different batch-1 tactic in each deployment. On OLMoE, Frost agreed more often when tactics were shared (80% vs 63%; 83/83 pinned). Stock was 541/541 across 12 tactic sets in e2e2, but diverged on 35 of 86 pairs in e2e1 and on 26 of 86 with pinned tactics. The cause of OLMoE's divergence in either arm is **unverified** |
 | OLMoE's time to first token favors the Frost arm in nearly every cell of three runs | Measured; cause **unverified**, since prefill runs identical kernels |
 | e2e1's 3-nat Qwen3 greedy divergence is ordinary rounding at a near-tie | Measured (num1: a 0.25-nat margin; Triton flips the same way) |
 | The layout patch and the vLLM wrapper are bitwise identical to stock Frost on real decode inputs | Measured (num1: 5,088 of 5,088 calls; 3,072 of 3,072 across 16 tactics) |
 | Frost's error against float64 lies between CuTeDSL's and Triton's, with its extra error from combining expert outputs | Error measured (num1: medians 2.73e-3, 3.08e-3, 3.83e-3; per expert Frost equals CuTeDSL); the source of the extra error is inferred |
-| Qwen3.5-35B-A3B fits on one H100 with graphs on | Measured (e2e3: 76,703 of 81,559 MiB, 487,424 KV-cache tokens, stock arm only) |
+| Qwen3.5-35B-A3B end to end: fits on one H100; 1.066× and 1.076× faster per token at batches 1 and 2; parity above the cutoff and at prefill; identical memory | Measured (e2e3 and e2e4: 76,703 of 81,559 MiB, 487,424 KV-cache tokens; five pairs from three deployments per arm) |
+| Qwen3.5's cutoff of 3 acts as 2 in graph mode | Measured (e2e4: Frost captured only at sizes 1 and 2) |
+| The saved time per token matches the layer-level prediction on all three models | Measured (e2e1, e2e4) against run2 and cutoffs1 layer times |
 | Model memory figures (§1) | **Estimated** from configs, except Qwen3.5's fit (measured) |
 | Backend selection and policy tests | Passed on Modal CPU and on H100 (hybrid1) |
 | Frost tuning inside vLLM's autotune context keys correctly | Measured: hybrid1 confirms Frost runs at every size up to the cutoff under `autotune(True)`. e2e2 recorded one Frost entry per batch size in FlashInfer's store, and deployments serving a pinned copy left it unchanged |
 | How much of Frost's startup cost is compilation | Partly: Frost adds 9–12 s to vLLM startup (e2e1); the split between compilation and tuning is **unverified** |
 | The FlashInfer port onto main passes its tests | **Unverified** |
-| The narrowed compile gate lets Qwen3.5's Frost arm run | **Unverified** (not yet run on a GPU) |
+| The narrowed compile gate lets Qwen3.5 run while still catching MoE compiles | Measured (e2e4: recorded the non-MoE compile in each deployment without failing; no CuTeDSL compile occurred) |
 | Behavior under TP > 1, EP or DP | Not supported, deliberately |
 
 ---
@@ -969,7 +999,7 @@ The integration is an engineering deliverable. The research question is where th
 - Run1 (vLLM backends vs floor): [`h100_profiling/README.md`](../h100_profiling/README.md), [`results/run1/summary.md`](../h100_profiling/results/run1/summary.md)
 - Run2 (Frost, Colonels and CuTeDSL on independent H100s): [`results/run2/README.md`](../h100_profiling/results/run2/README.md), [`results/run2/summary.md`](../h100_profiling/results/run2/summary.md), [`results/run2/summary.json`](../h100_profiling/results/run2/summary.json)
 - Run3 (one card, decode through prefill): [`results/run3/summary.md`](../h100_profiling/results/run3/summary.md)
-- This design's runs: [`results/feas1/`](../h100_profiling/results/feas1/), [`results/hybrid1/`](../h100_profiling/results/hybrid1/), [`results/cutoffs1/`](../h100_profiling/results/cutoffs1/), [`results/e2e1/`](../h100_profiling/results/e2e1/), [`results/num1/`](../h100_profiling/results/num1/), [`results/e2e2/`](../h100_profiling/results/e2e2/), [`results/e2e3/`](../h100_profiling/results/e2e3/)
+- This design's runs: [`results/feas1/`](../h100_profiling/results/feas1/), [`results/hybrid1/`](../h100_profiling/results/hybrid1/), [`results/cutoffs1/`](../h100_profiling/results/cutoffs1/), [`results/e2e1/`](../h100_profiling/results/e2e1/), [`results/num1/`](../h100_profiling/results/num1/), [`results/e2e2/`](../h100_profiling/results/e2e2/), [`results/e2e3/`](../h100_profiling/results/e2e3/), [`results/e2e4/`](../h100_profiling/results/e2e4/)
 - The backend: [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch), [`frost_integration/flashinfer-frost-gated-weight-group.patch`](../frost_integration/flashinfer-frost-gated-weight-group.patch), the Modal launcher [`frost_integration/modal_app.py`](../frost_integration/modal_app.py), the end-to-end harness [`frost_integration/e2e/`](../frost_integration/e2e/), and the numerics study [`frost_integration/numerics/`](../frost_integration/numerics/)
 - Srikar's serving protocol, request bank and metrics, reused by the end-to-end harness: [`cross_hardware_validation/`](../cross_hardware_validation/)
 - Harness: [`h100_profiling/arms.py`](../h100_profiling/arms.py) (`frost_arm`, `vllm_layer`, `canonical_w13`), [`run.py`](../h100_profiling/run.py), [`timing.py`](../h100_profiling/timing.py), [`trace.py`](../h100_profiling/trace.py), [`modal_app.py`](../h100_profiling/modal_app.py)
