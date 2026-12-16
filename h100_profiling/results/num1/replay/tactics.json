@@ -1,0 +1,581 @@
+{
+ "frost": {
+  "0": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "1": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "2": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "3": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "4": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "5": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "6": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "7": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "8": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "9": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "10": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "11": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "12": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "13": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "14": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "15": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "16": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "17": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "18": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "19": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "20": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "21": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "22": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "23": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "24": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "25": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "26": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "27": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "28": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "29": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "30": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "31": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "32": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "33": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "34": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "35": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "36": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "37": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "38": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "39": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "40": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "41": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "42": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "43": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "44": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "45": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "46": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ],
+  "47": [
+   {
+    "tokens": 1,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 1, 2)"
+   },
+   {
+    "tokens": 2,
+    "backend": "frost_low_latency",
+    "tactic": "('ffma', 4, 1)"
+   }
+  ]
+ },
+ "autotuner": {}
+}

@@ -1,0 +1,10 @@
+{
+  "rows": 5088,
+  "tactics": 3072,
+  "experts": 768,
+  "stock_tactic": "('ffma', 1, 2)",
+  "errors": {},
+  "patch_bitwise": 5088,
+  "wrapper_bitwise": 5088,
+  "recorded_bitwise": 5088
+}
