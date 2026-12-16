@@ -365,9 +365,12 @@ def e2e_prepare_qwen35(outdir):
 
 @app.function(image=e2e_image, gpu="H100!", cpu=8.0, memory=49152, timeout=4800,
               volumes=E2E_VOLUMES, scaledown_window=2)
-def e2e_more(outdir, plan):
+def e2e_more(outdir, plan, wall_s=None):
+    """wall_s caps the container's whole lifetime, cache restore included, by shortening
+    each run step's deadline; run.py then launches only deployments that fit."""
     import json
 
+    start = time.time()
     env = _restore(dict(os.environ), ("vllm3", "vllm"))
     env.pop("VLLM_FLASHINFER_FROST_MAX_TOKENS", None)
     env["PYTHONPATH"] = "/root"
@@ -395,12 +398,19 @@ def e2e_more(outdir, plan):
             budget = 300
         else:
             _, model, name, cfg = step
+            seconds = cfg["seconds"]
+            if wall_s:
+                seconds = min(seconds, int(wall_s - (time.time() - start)) - 180)
+                if seconds < 600:
+                    print("wall budget leaves", seconds, "s for", name, "- stopping", flush=True)
+                    break
+                print("wall budget gives", name, seconds, "s", flush=True)
             cmd = [sys.executable, "-u", "-m", "frost_integration.e2e.run", "--model", model,
-                   "--out", f"/out/{outdir}/{name}", "--seconds", str(cfg["seconds"]),
+                   "--out", f"/out/{outdir}/{name}", "--seconds", str(seconds),
                    "--reps", str(cfg["reps"])]
             cmd += ["--smoke"] if cfg.get("smoke") else []
             cmd += ["--pinned", f"/out/{outdir}/{cfg['pinned']}"] if cfg.get("pinned") else []
-            budget = cfg["seconds"] + 120
+            budget = seconds + 120
         runs[name] = _stream(cmd, "/root", env, f"/out/{outdir}/{name}", budget,
                              f"{outdir}/{name}")
         if runs[name]["exit"]:
@@ -414,6 +424,8 @@ DEPLOYED.update({
     "e2e_prepare_qwen35": ("e2e_prepare_qwen35", {}),
     "e2e_qwen35_fit": ("e2e_more", dict(plan="qwen35_fit")),
     "e2e_qwen35": ("e2e_more", dict(plan="qwen35")),
+    # At most 40 minutes of H100 including the cache restore, about $2.90.
+    "e2e_qwen35_capped": ("e2e_more", dict(plan="qwen35", wall_s=2400)),
 })
 
 

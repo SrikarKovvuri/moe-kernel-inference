@@ -1,0 +1,74 @@
+{
+  "model": "qwen35",
+  "reps": 5,
+  "smoke": false,
+  "deadline_s": 2214,
+  "pinned": null,
+  "launches": [
+    {
+      "arm": "stock",
+      "name": "0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797395497.209638,
+      "exit": 0,
+      "seconds": 403.66117628899997
+    },
+    {
+      "arm": "frost",
+      "name": "1_frost",
+      "reps": [
+        0,
+        1
+      ],
+      "start": 1797395900.8798523,
+      "exit": 0,
+      "seconds": 267.48040662000005
+    },
+    {
+      "arm": "stock",
+      "name": "2_stock",
+      "reps": [
+        1,
+        2
+      ],
+      "start": 1797396168.3648493,
+      "exit": 0,
+      "seconds": 245.595053839
+    },
+    {
+      "arm": "frost",
+      "name": "3_frost",
+      "reps": [
+        2,
+        3
+      ],
+      "start": 1797396413.9636395,
+      "exit": 0,
+      "seconds": 243.04142716499996
+    },
+    {
+      "arm": "stock",
+      "name": "4_stock",
+      "reps": [
+        3,
+        4
+      ],
+      "start": 1797396657.0082235,
+      "exit": 0,
+      "seconds": 226.734217705
+    },
+    {
+      "arm": "frost",
+      "name": "5_frost",
+      "reps": [
+        4
+      ],
+      "start": 1797396883.7461677,
+      "exit": 0,
+      "seconds": 204.753446855
+    }
+  ],
+  "status": "complete"
+}

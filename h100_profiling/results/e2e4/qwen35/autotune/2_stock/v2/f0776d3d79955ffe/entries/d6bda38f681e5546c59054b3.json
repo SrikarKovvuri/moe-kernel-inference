@@ -1,0 +1,101 @@
+{
+  "key": "('CuteDslFusedMoE::run_moe_sm90::Swiglu', 'CuteDslFusedMoESm90Runner', ((256, 2048), (256, 8), (256, 8), (256, 1024, 2048), (256, 2048, 512), (256, 2048)), ('input_dtype', 'torch.bfloat16', 'use_fused_finalize', False, 'enable_pdl', True, 'activation_type', 3, 'swiglu_alpha', 1.0, 'swiglu_beta', 0.0, 'swiglu_limit', 3.4028234663852886e+38, 'situ_beta', None, 'situ_linear_beta', None))",
+  "key_fields": {
+    "__tuple__": [
+      "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "CuteDslFusedMoESm90Runner",
+      {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              256,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              8
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              8
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              1024,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              2048,
+              512
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              2048
+            ]
+          }
+        ]
+      },
+      {
+        "__tuple__": [
+          "input_dtype",
+          "torch.bfloat16",
+          "use_fused_finalize",
+          false,
+          "enable_pdl",
+          true,
+          "activation_type",
+          3,
+          "swiglu_alpha",
+          1.0,
+          "swiglu_beta",
+          0.0,
+          "swiglu_limit",
+          3.4028234663852886e+38,
+          "situ_beta",
+          null,
+          "situ_linear_beta",
+          null
+        ]
+      }
+    ]
+  },
+  "profiling_policy": [
+    "cuda_graph_profile_replays",
+    1,
+    "l2_cache_policy",
+    "cold"
+  ],
+  "runner": "CuteDslFusedMoESm90Runner",
+  "tactic": [
+    64,
+    [
+      [
+        64,
+        64
+      ],
+      1
+    ],
+    [
+      [
+        64,
+        128
+      ],
+      [
+        1,
+        2
+      ],
+      false
+    ]
+  ]
+}
