@@ -1,15 +1,15 @@
 # Integrating FlashInfer Frost into vLLM on H100
 
-**Findings, design decision and implementation guide**
+**Findings, design and implementation**
 
-December 15, 2026 · branch `david` · target: working opt-in backend by Friday, December 18, 2026
+December 15, 2026 · branch `david` · status: backend built and measured end to end on one H100; upstreaming is next
 
-This document is written to be self-contained. A person or another model should be able to read it, without the conversation that produced it, and implement the backend. It covers what we measured, what we read in the source code at pinned revisions, which design we chose and why, a file-by-file implementation spec, a validation plan, the open risks, and what to do after Friday.
+This document is written to be self-contained. A person or another model should be able to read it, without the conversation that produced it, and understand, reproduce or upstream the backend. It covers what we measured, what we read in the source code at pinned revisions, which design we chose and why, how it is implemented, how it was validated, and what remains.
 
 Every claim is labeled by how we know it:
 
-- **Measured**: from our H100 runs (run1, run2, run3). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
-- **Read in source**: read directly in vLLM `349acd674cd14ca3e41774ebf9e6b134bb35bd07` or FlashInfer `0.7.6.post1` (also cross-checked against `0.7.8rc3`).
+- **Measured**: from our H100 runs (run1–run3, feas1, hybrid1, cutoffs1, e2e1). Raw data is in [`h100_profiling/results/`](../h100_profiling/results/).
+- **Read in source**: read directly in vLLM `349acd674cd14ca3e41774ebf9e6b134bb35bd07`, FlashInfer `0.7.6.post1` (also cross-checked against `0.7.8rc3`), or our two patches against them.
 - **Estimated**: derived by arithmetic from measured or published numbers. The method is stated.
 - **Unverified**: plausible but not yet checked. Each one is listed in [section 12](#12-what-is-verified-and-what-is-not).
 
@@ -17,36 +17,34 @@ Every claim is labeled by how we know it:
 
 ## 0. Summary
 
-**What to build:** an opt-in vLLM MoE backend, `--moe-backend flashinfer_frost`, for BF16 models on H100 (SM90). For small batches it runs FlashInfer's **Frost** low-latency kernel. For larger batches, including prefill, it runs FlashInfer's **CUTLASS** fused MoE. Both kernels read **one shared copy** of the expert weights.
+**What was built:** an opt-in vLLM MoE backend, `--moe-backend flashinfer_frost`, for BF16 models on one H100 (SM90).
+- Batches of up to a per-model cutoff run FlashInfer's **Frost** low-latency kernels. Every larger batch, including prefill, runs vLLM's default SM90 **CuTeDSL** experts unchanged.
+- Both read **one copy** of the expert weights: the interleaved `[up 32 | gate 32 | …]` layout that vLLM already builds for CuTeDSL. A small FlashInfer patch (`gated_weight_group_size`) lets Frost read it in place.
+- Nothing is converted at run time, Frost writes vLLM's output buffer in place, and no weights are duplicated.
 
-**Why Frost:**
-- Frost's expert block is **1.14–1.18× faster than vLLM's default CuTeDSL backend at 1 token** on OLMoE, Qwen3-30B-A3B and Qwen3.5-35B-A3B shapes. It passed the 5% acceptance test on all four cards. It is 1.09× faster on DeepSeek-V3 at 1 token (2 of 2 cards). (measured)
-- It is **bitwise deterministic**: 6,400 of 6,400 replays were identical. Its error against an FP32 reference is 0.0037–0.0038, close to CuTeDSL's 0.003. (measured)
-- It already ships in **FlashInfer 0.7.6.post1, the version vLLM pins**, so no dependency bump is needed. Frost's backend directory is byte-identical between 0.7.6.post1 and 0.7.8rc3. (read in source)
+**End-to-end result (measured, [section 2.13](#213-end-to-end-through-vllm-e2e1)):** on one H100, in vLLM's production CUDA-graph mode:
+- OLMoE decodes **1.056× faster per token at batch 1** (inter-token latency 5.4% shorter). Four of five pairs gain at least 2.9%. One Frost deployment ran slower, so the bootstrap interval reaches 0.992.
+- Qwen3-30B-A3B decodes **1.070× and 1.069× faster at batches 1 and 2** (latency 6.5% shorter at both). Every pair falls between 1.066 and 1.076.
+- Larger batches and prefill are unchanged, and the KV cache and peak memory are identical. Qwen3's GSM8K score holds: 96.0% stock, 96.8% Frost (McNemar p = 0.69).
+- The time saved per token matches the layer-level prediction: 0.089 ms for OLMoE (0.11 ms predicted) and 0.288 ms for Qwen3 (0.28 ms predicted).
+
+**Why Frost for small batches:**
+- In layer benchmarks, Frost's expert block is **1.14–1.18× faster than CuTeDSL at 1 token** on OLMoE, Qwen3-30B-A3B and Qwen3.5-35B-A3B shapes, passing the 5% test on all four cards. It is 1.09× faster on DeepSeek-V3 at 1 token (2 of 2 cards). (measured, §2.3)
+- It is **bitwise deterministic**: 6,400 of 6,400 replays were identical. Its error against an FP32 reference is 0.0037–0.0038, close to CuTeDSL's 0.003. (measured, §2.4)
+- It ships in **FlashInfer 0.7.6.post1, the version vLLM pins**. Reading CuTeDSL's layout needs our patch on top. (read in source)
 - Colonels matches Frost at 1–2 tokens. But it is nondeterministic (0 of 9,600 identical replays) and needs FlashInfer ≥ 0.7.8rc1, which is not yet a stable release.
 
-**Why CUTLASS is the fallback:**
-- Frost rejects batches larger than 8 tokens, so the backend needs a second kernel.
-- That kernel must read the weights in the same memory layout, or vLLM would need two copies. For Qwen3-30B-A3B that means 58 GB becoming 116 GB, which doesn't fit on an 80 GB H100.
-- FlashInfer CUTLASS uses exactly Frost's layout (`[up; gate]`, row-major) whenever the intermediate size is a multiple of 128, which covers every model we target. vLLM already has the conversion code for it. (read in source)
+**Why CuTeDSL above the cutoff, with one shared copy:**
+- Frost rejects batches larger than 8 tokens, so a second kernel must serve the rest. That kernel has to read the same weights: two copies of Qwen3-30B-A3B's experts would take about 116 GB, more than an 80 GB H100 holds (estimate, §1).
+- **Design A, Frost + CUTLASS, was built first and dropped.** CUTLASS already uses Frost's own `[up; gate]` layout. But run3 measured its expert block **5–29% slower than CuTeDSL at prefill sizes** (1,024–8,192 tokens), and **not bitwise deterministic** ([section 2.9](#29-run3-one-card-decode-through-prefill)).
+- With the FlashInfer patch, Frost on CuTeDSL's weights is **bitwise identical** to stock Frost across every tactic, allocates nothing, and has no measurable cost with the tactic pinned ([section 2.10](#210-shared-weights-frost-reading-cutedsls-layout-feasibility-run), [section 2.11](#211-the-reworked-backend-on-one-h100-tests-and-same-tactic-parity-hybrid1)).
+- So above the cutoff the backend is exactly today's default: same kernels, same prefill speed, same determinism. Timed through vLLM, it matches CuTeDSL from 16 to 8,192 tokens and adds no overhead over the raw Frost kernel ([section 2.12](#212-cutoffs-from-the-backend-itself-cutoffs1)).
 
-**Biggest risk, now measured (run3, [section 2.9](#29-run3-one-card-decode-through-prefill)):** the CUTLASS expert block is **5–29% slower than CuTeDSL at prefill sizes** (1,024–8,192 tokens), worst on OLMoE at 8,192. From 16 to 256 tokens it is within 3% (about 2% faster). So design A trades first-token latency for decode latency. For Qwen3-30B-A3B at batch 1, the decode saving repays a 1,024-token prompt's extra expert time after about 6 output tokens, and an 8,192-token prompt's after about 47 (estimate from layer times). The end-to-end run (§9.3) has to confirm this.
+**Cutoffs (measured, §2.12):** OLMoE 1, Qwen3-30B-A3B 2 and Qwen3.5-35B-A3B 3 tokens. Each is the largest batch up to which Frost beat CuTeDSL by at least 5% at every size and in every group, across repeated runs. Other expert shapes, such as DeepSeek-V3's and Mixtral's, get 0 and run CuTeDSL throughout. `VLLM_FLASHINFER_FROST_MAX_TOKENS` overrides the cutoff (0–8).
 
-**Second finding from run3:** vLLM's CUTLASS BF16 path is **not bitwise deterministic** (0 of 50 identical replays at almost every T ≥ 2; differences up to 0.012). CuTeDSL, Triton and Frost were identical in every replay. So design A is deterministic only at T ≤ cutoff, whereas today's default is deterministic everywhere.
+**Status:** the vLLM change is on branch `phasemoe/frost-cutedsl-349acd6` and the FlashInfer change on `frost-gated-weight-group` (from 0.7.6.post1). Both branches are local, and both are exported as [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch) and [`frost_integration/flashinfer-frost-gated-weight-group.patch`](../frost_integration/flashinfer-frost-gated-weight-group.patch). On one H100, FlashInfer's tests pass 45 of 45, and vLLM's backend, selection and CuTeDSL tests pass 45 of 45, 70 of 70 and 35 of 35 (measured, §2.10–2.11). Design A stays on `phasemoe/frost-349acd6` for reference.
 
-**Measured Frost cutoffs over CUTLASS** (largest T passing the 5% test): OLMoE 3, Qwen3-30B-A3B 4, Qwen3.5-35B-A3B 8. The backend's default policy now uses these ([section 7.4](#74-threshold-policy)).
-
-**Status:** the backend is implemented on vLLM branch `phasemoe/frost-349acd6` and exported as [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch). Its CPU-runnable tests pass on Modal; the GPU tests have not run yet.
-
-**Direction change after run3: Frost + CuTeDSL with one shared copy** ([section 2.10](#210-shared-weights-frost-reading-cutedsls-layout-feasibility-run)). A small FlashInfer patch lets Frost read CuTeDSL's interleaved weights in place. On one H100 it was bitwise identical to stock Frost across every tactic and allocated no extra memory. It also matched stock Frost's latency and kept its wins over CuTeDSL at small T (measured). This avoids design A's prefill slowdown and nondeterminism. The backend has been reworked accordingly: `FlashInferFrostExperts` now subclasses vLLM's SM90 CuTeDSL experts, reuses their weight conversion, and writes Frost's output in place. It is on vLLM branch `phasemoe/frost-cutedsl-349acd6`, and the exported patch above is updated (design A stays on `phasemoe/frost-349acd6`). Its vLLM tests pass on one H100, and the vLLM CuTeDSL tests still pass. With the tactic pinned, the shared layout costs nothing measurable ([section 2.11](#211-the-reworked-backend-on-one-h100-tests-and-same-tactic-parity-hybrid1)). Timed through vLLM, the backend adds no overhead over the raw kernel, and it matches CuTeDSL from 16 to 8,192 tokens. Its default cutoffs are OLMoE 1, Qwen3 2 and Qwen3.5 3 tokens; recorded decode routing lowered Qwen3.5's ([section 2.12](#212-cutoffs-from-the-backend-itself-cutoffs1)). End to end in vLLM on one H100, it decodes 5.6% faster per token at batch 1 on OLMoE, and 7.0% and 6.9% faster at batches 1 and 2 on Qwen3-30B-A3B (inter-token latency 5.4%, 6.5% and 6.5% shorter). Larger batches and prefill are unchanged, memory use is identical, and GSM8K accuracy holds (96.0% stock, 96.8% Frost; [section 2.13](#213-end-to-end-through-vllm-e2e1)). Sections 5–9 below still describe design A.
-
-**Second risk:** Frost needs autotuning at every token count it will serve, because its best kernel variant changes with batch size (measured). vLLM's FlashInfer warmup tunes only once, at `max_num_batched_tokens`, so Frost would never be tuned (read in source). The fix is small: inside that same warmup pass, tune Frost on the first 1…N rows of the dummy batch ([section 7.6](#76-autotuning-hook)).
-
-**Expected end-to-end effect** (estimate): about 0.1 ms of expert time saved per decode step for OLMoE and about 0.3 ms for Qwen3-30B-A3B at batch 1. That is likely a **low-single-digit percent** improvement in inter-token latency at batch 1–2, shrinking as the batch grows. **Measured** with the Frost + CuTeDSL backend ([section 2.13](#213-end-to-end-through-vllm-e2e1)): 0.089 ms (5.4% of the step) for OLMoE and 0.288 ms (6.5%) for Qwen3-30B-A3B at batch 1, so the time saved matches the estimate, and the percentage is higher than guessed.
-
-**Size and cost:**
-- About 150–250 lines of Python in vLLM plus about 100–150 lines of tests. It is Python-only, so it can run as an overlay on the official pinned vLLM wheel without building vLLM.
-- About 2–4 H100-hours on Modal, roughly $9–17 at $4.29/h.
+**What's left ([section 11](#11-status-and-remaining-work)):** the FlashInfer pull request is the critical path. vLLM pins FlashInfer 0.7.6.post1, and on unpatched FlashInfer the backend can't be selected. So the vLLM pull request can merge only after FlashInfer ships the change and vLLM bumps its pin. An upstream issue for FlashInfer's autotune cache (§8) and a few optional GPU follow-ups also remain.
 
 ---
 
@@ -64,6 +62,7 @@ Every claim is labeled by how we know it:
 | **Route** | One (token, expert) pair. T tokens with top-k produce T·k routes. |
 | **Distinct experts** | The number of unique experts across a batch. A kernel that reads each expert once moves bytes ∝ distinct experts; a kernel that reads per route moves bytes ∝ T·k. |
 | **Tactic** | One kernel variant (tile shape, split) that an autotuner can choose. |
+| **Cutoff** | The largest T that the backend runs on Frost; larger batches run CuTeDSL. |
 | **Backend oracle** | vLLM code that picks the MoE kernel class at model load time. |
 | **Modular experts** | vLLM's standard experts interface. It receives `topk_ids` and `topk_weights` and writes into a caller-provided `output` buffer. |
 | **CUDA graph** | A recording of GPU launches that is replayed without running Python. vLLM records one graph per padded batch size. |
@@ -78,7 +77,7 @@ Every claim is labeled by how we know it:
 | `mixtral` | Mixtral-8x7B | 8 | 2 | 4096 | 14336 | 32 | 90.2 GB (est.) | No |
 | `dsv3` | DeepSeek-V3 | 256 | 8 | 7168 | 2048 | 61 | ≫ 80 GB | No |
 
-Bytes are estimated as layers × E × 3·H·I × 2 bytes. **End-to-end work on one H100 should therefore use OLMoE and Qwen3-30B-A3B.** The other shapes are covered only by layer-level benchmarks.
+Bytes are estimated as layers × E × 3·H·I × 2 bytes. **End-to-end work on one H100 therefore used OLMoE and Qwen3-30B-A3B** (§2.13). The other shapes are covered only by layer-level benchmarks.
 
 ---
 
@@ -159,7 +158,7 @@ CUTLASS is the slowest BF16 backend at 1–2 tokens, which is exactly where Fros
 
 **Superseded by the same-card measurement in [section 2.9](#29-run3-one-card-decode-through-prefill).** The estimates below landed within about 0.1× of the measured ratios. The two misses that changed the policy: OLMoE's cutoff is 3 rather than 4, and Qwen3.5's is 8.
 
-Before run3 there was no same-card Frost-vs-CUTLASS measurement. The estimate multiplies the same-card ratio Frost/CuTeDSL (run2) by the same-card ratio CuTeDSL/CUTLASS (run1). It mixes two cards and two FlashInfer versions for CuTeDSL; in one cell, run1 showed CuTeDSL 14% slower under 0.7.8rc3 than under 0.7.6.post1. **Treat these numbers as a starting point and confirm them on one card** ([section 9.2](#92-same-card-layer-benchmark-first-gpu-task-about-25-minutes)).
+Before run3 there was no same-card Frost-vs-CUTLASS measurement. The estimate multiplies the same-card ratio Frost/CuTeDSL (run2) by the same-card ratio CuTeDSL/CUTLASS (run1). It mixes two cards and two FlashInfer versions for CuTeDSL; in one cell, run1 showed CuTeDSL 14% slower under 0.7.8rc3 than under 0.7.6.post1. **Treat these numbers as a starting point; run3 confirmed them on one card** ([section 2.9](#29-run3-one-card-decode-through-prefill)).
 
 | Shape | Est. Frost speedup over CUTLASS, T1 / T2 / T4 / T8 | Suggested max Frost T |
 |---|---|---|
@@ -178,11 +177,11 @@ On H100 for BF16, Frost runs only scalar FMA tactics: two kernels, `fc1` and `fc
 - **At 1–2 tokens** there is almost no sharing, so per-route reading is free. Frost is essentially at the floor: on Qwen3.5 at T1, Nsight Systems measured 22.85 µs of GPU time for Frost, 22.5 µs for Colonels, and a floor of about 22 µs. (measured)
 - **At 8 tokens with sharing** it re-reads shared experts. On OLMoE with 8 tokens over 16 distinct experts, Nsight Compute showed Frost reading **798 MB from DRAM** for 201 MB of unique weights. CuTeDSL read 209 MB. (measured)
 
-This is also the starting point for the research direction in [section 13](#13-after-friday-research-directions).
+This is also the starting point for the research direction in [section 13](#13-research-directions).
 
 ### 2.8 Cost of copying the output
 
-vLLM's modular interface hands the kernel an `output` buffer, but Frost allocates its own output tensor, so the backend must copy. Run2 measured the same copy on Colonels (about 1.5 µs): **3.5–5.2% at T1** on the small shapes, 2.0–3.9% at T2, 1.2–1.8% at T4, and about 1% at T8. (measured) [Section 6](#6-design-options) covers how to remove it later.
+vLLM's modular interface hands the kernel an `output` buffer, but Frost allocates its own output tensor, so the backend must copy. Run2 measured the same copy on Colonels (about 1.5 µs): **3.5–5.2% at T1** on the small shapes, 2.0–3.9% at T2, 1.2–1.8% at T4, and about 1% at T8. (measured) The FlashInfer patch in [section 2.10](#210-shared-weights-frost-reading-cutedsls-layout-feasibility-run) removes it: Frost now writes vLLM's buffer in place (§7.3).
 
 ### 2.9 Run3: one card, decode through prefill
 
@@ -217,7 +216,7 @@ In absolute terms, CUTLASS adds about 305 µs per layer for Qwen3 at 8,192 token
 
 **Accuracy (measured):** every arm passed the FP32 check at every T. Worst relative L2: CuTeDSL 0.0030, Frost 0.0038, Triton 0.0046, CUTLASS 0.0050.
 
-**Tactics (measured):** Frost's chosen tactic changes with T on every shape. For example, OLMoE picks `('ffma', 2, 2)` at T1, `('ffma', 1, 1)` at T2–3 and `('ffma', 4, 1)` at T4. This confirms that the autotuning hook (§7.6) must tune every T.
+**Tactics (measured):** Frost's chosen tactic changes with T on every shape. For example, OLMoE picks `('ffma', 2, 2)` at T1, `('ffma', 1, 1)` at T2–3 and `('ffma', 4, 1)` at T4. This confirms that the autotuning hook (§7.5) must tune every T.
 
 ![Run3: speedup over CuTeDSL from 1 to 8,192 tokens](../h100_profiling/results/run3/figures/speedup_vs_cutedsl.png)
 
@@ -358,7 +357,7 @@ Cost: about 10 minutes of one H100.
 | 8 | 1.001 | 1.002 |
 | 16 | 1.000 | 0.999 |
 
-- **The gains match the layer-level prediction.** From expert-block times, §9.3 predicted 0.11 ms saved per step for OLMoE and 0.28 ms for Qwen3 at batch 1. The measured savings are 0.089 and 0.288 ms.
+- **The gains match the layer-level prediction.** From cold-L2 expert-block times (§2.2), the plan predicted 0.11 ms saved per step for OLMoE and 0.28 ms for Qwen3 at batch 1. The measured savings are 0.089 and 0.288 ms.
 - **Above the cutoff, both arms run the same CuTeDSL kernels, and the ratios sit within 0.6% of 1.** These cells act as a placebo, showing the decode measurement is unbiased.
 - **Qwen3 is very stable.** Its c=1 pairs span only 1.066–1.072, with a deployment spread of 0.1%. Throughput rises from 217.8 to 232.2 tok/s at c=1 (1.066) and from 334.5 to 354.8 at c=2 (1.064).
 - **OLMoE gains in four of five pairs.** Those four are at 1.029 or above, and the fifth is 0.992. Frost's middle deployment ran slower at c=1 (1.596 and 1.633 ms, against 1.539–1.553 ms in the other two). The cause is unverified. One candidate is that its startup tuning picked a slower Frost tactic, since each deployment tunes on its own.
@@ -405,7 +404,7 @@ Cost: about 10 minutes of one H100.
 
 Both failures are explained above. OLMoE's comes from one slow Frost deployment. Qwen3's comes from TTFT cells where the kernels are identical and the noise is larger than the gap.
 
-Against §9.5, criterion 3 is met: ITL improves at batch 1–2, and the size is reported with its uncertainty. Criterion 4 is met for Qwen3; OLMoE has no task score.
+Against the acceptance criteria in §9.2, criterion 3 is met: ITL improves at batch 1–2, and the size is reported with its uncertainty. Criterion 4 is met for Qwen3; OLMoE has no task score.
 
 Cost: about 48 minutes of one H100 for the full run plus 11 for the smoke run, about $4.20 in total.
 
@@ -430,25 +429,25 @@ Cost: about 48 minutes of one H100 for the full run plus 11 for the smoke run, a
 
 | Stage | How often | What happens | What it means for this backend |
 |---|---|---|---|
-| Model load | Once | Backend chosen; weights converted | Conversion is a half-swap: reuse CUTLASS's branch |
+| Model load | Once | Backend chosen; weights converted | CuTeDSL's own branch builds its interleave, which Frost reads in place; Frost compiles here (§7.5) |
 | Profiling / dummy runs | A few times | Eager forward passes with fake data | First calls to `apply`; safe place for lazy setup |
-| FlashInfer autotune (`kernel_warmup.py`) | **One dummy forward at `max_num_batched_tokens`** inside `fi_utils.autotune(...)` | FlashInfer ops tune their buckets | Frost never sees this T, so it must be tuned explicitly ([§7.6](#76-autotuning-hook)) |
-| CUDA graph capture | Once per capture size | `apply` runs once per size and its launches are recorded | The `if T <= threshold` branch is decided here |
+| FlashInfer autotune (`kernel_warmup.py`) | **One dummy forward at `max_num_batched_tokens`** inside `fi_utils.autotune(...)` | FlashInfer ops tune their buckets | Frost never sees this T, so the backend tunes every Frost size inside this pass ([§7.5](#75-compilation-and-autotuning)) |
+| CUDA graph capture | Once per capture size | `apply` runs once per size and its launches are recorded | The `T ≤ cutoff` branch is decided here |
 | Serving | Every step | The graph replays and Python does not run | The branch costs nothing at runtime |
 
 **The key implication:** a choice based on `hidden_states.shape[0]` is free, because every batch size gets its own graph. A choice based on *which experts were picked* (overlap) is impossible this way, since only the GPU knows that at replay time.
 
 ### 3.3 Modular vs monolithic experts
 
-- **Modular** (`mk.FusedMoEExpertsModular`): receives top-k ids and weights and writes into `output`. CuTeDSL and CUTLASS use it. **Use this for Friday.**
-- **Monolithic** (`mk.FusedMoEExpertsMonolithic`): receives router logits. If `supports_precomputed_routing()` is true, `apply_precomputed_routing(...)` takes top-k ids and weights and **returns a tensor**, which would avoid the output copy. vLLM's TRT-LLM BF16 backend (`experts/trtllm_bf16_moe.py`) is the example. It needs more plumbing, so leave it as a follow-up.
+- **Modular** (`mk.FusedMoEExpertsModular`): receives top-k ids and weights and writes into `output`. CuTeDSL and CUTLASS use it, and so does this backend.
+- **Monolithic** (`mk.FusedMoEExpertsMonolithic`): receives router logits. If `supports_precomputed_routing()` is true, `apply_precomputed_routing(...)` takes top-k ids and weights and **returns a tensor**. vLLM's TRT-LLM BF16 backend (`experts/trtllm_bf16_moe.py`) is the example. The backend doesn't need it: with the FlashInfer patch, Frost writes the modular `output` buffer in place.
 
 ### 3.4 Facts about the pin
 
 - `requirements/cuda.txt` pins `flashinfer-python==0.7.6.post1`.
 - The backend strings live in `InTreeMoEBackend` in `vllm/config/kernel.py`; `validate_moe_backend` rejects unknown names.
-- vLLM at the pin contains **no** reference to Frost, Colonels or FlashInfer's `MoELayer`. This would be the first use of FlashInfer's unified MoE API in vLLM.
-- `vllm/utils/flashinfer.py` provides `is_flashinfer_autotuning()`, which returns `AutoTuner.get().is_tuning_mode`. That is the hook this design uses.
+- vLLM at the pin contains **no** reference to Frost, Colonels or FlashInfer's `MoELayer`. The backend is the first use of FlashInfer's unified MoE API in vLLM.
+- `vllm/utils/flashinfer.py` provides `is_flashinfer_autotuning()`, which returns `AutoTuner.get().is_tuning_mode`. That is the hook the backend uses to tune Frost.
 
 ---
 
@@ -464,6 +463,7 @@ All read in source unless marked otherwise.
 - `FrostLowLatencyConfig.prepare_bf16_weights(w1, w2, activation=SwiGLU())` takes `w1 = [E, 2I, H]` in **`[up; gate]` order** and `w2 = [E, H, I]`.
 - It returns `{"w1_weight": [E, 2P, H], "w2_weight": [E, H, P]}`, where `P = ceil(I/128)·128`. When `I % 128 == 0`, `P == I` and the result is the input made contiguous.
 - Requirements: `H % 128 == 0`, `I % 32 == 0`, CUDA tensors of matching dtype.
+- Our patch adds `gated_weight_group_size` to these helpers and to weight views, so Frost can read grouped `[up G | gate G]` rows (§5).
 
 **Which batches it accepts**
 - `_accepts_shape` requires a 2-D input, `1 ≤ T ≤ max_num_tokens`, `H ≥ 128` and `H % 128 == 0`.
@@ -499,17 +499,17 @@ This is exactly what our profiling harness does (`frost_arm` in [`h100_profiling
 **Activation packs**
 - `MoEActivationPack(hidden_states_q, hidden_states_scale, topk_ids, topk_weights)`. The default routing mode is `PackedPrecomputed`.
 - `topk_ids` must be `int32`; `topk_weights` must be `float32`.
-- The pack has an `output=` field, but **only Prims-TS writes into it. Frost allocates its own output**, which is why the copy in §2.8 is needed.
+- The pack has an `output=` field, but in stock 0.7.6.post1 **only Prims-TS writes into it. Frost allocates its own output**, which is why the copy in §2.8 was needed. Our patch makes finalized BF16/FP16 Frost write it in place.
 
 **Winner selection in `MoELayer.__call__`**
 - Each call computes the eligible runners: those that support the routing mode and `accepts()` this batch.
 - Winners are cached per `(bucket, mode, eligible)`. If any eligible runner is Frost, the bucket is the **exact T**.
 - If only one runner is eligible, it calls `AutoTuner.choose_one` for the tactic and does no cross-backend timing.
-- If **more than one** runner is eligible, it **times them with `bench_gpu_time(use_cuda_graph=True)`** on the first call for that bucket. That must not happen during vLLM's graph capture, which is the main hazard for design B in §6.
+- If **more than one** runner is eligible, it **times them with `bench_gpu_time(use_cuda_graph=True)`** on the first call for that bucket. That must not happen during vLLM's graph capture. It is the main hazard of dispatching inside `MoELayer` (§6), and why the backend gives its `MoELayer` only one candidate.
 
 **Other limits**
-- `ExecutionConfig.tune_max_num_tokens` defaults to 8192, and `MoELayer` raises if T exceeds it. That only matters if prefill-sized batches go through `MoELayer`, as in design B.
-- The output is a fresh `[T, H]` BF16 tensor per call. Workspaces are allocated with `torch.empty` per call, which is fine under graph capture.
+- `ExecutionConfig.tune_max_num_tokens` defaults to 8192, and `MoELayer` raises if T exceeds it. That would only matter if prefill-sized batches went through `MoELayer`.
+- In stock 0.7.6.post1 the output is a fresh `[T, H]` BF16 tensor per call. Workspaces are allocated with `torch.empty` per call, which is fine under graph capture.
 
 **Tactics vary by T and card** (measured, run2 autotune winners):
 
@@ -525,327 +525,244 @@ Without tuning, `forward(tactic=-1)` falls back to `("ffma", 1)` (read in source
 
 ---
 
-## 5. Weight layouts and memory: why the fallback must be CUTLASS
+## 5. Weight layouts and memory
 
-| Consumer | `w13` layout expected | Same bytes as Frost? |
-|---|---|---|
-| vLLM checkpoint / Triton | `[gate; up]`, `[E, 2I, H]` | No (halves swapped) |
-| vLLM `FLASHINFER_CUTEDSL` (Hopper) | `[up 0:32 \| gate 0:32 \| up 32:64 \| …]` interleave (`interleave_w13_up_gate_for_flashinfer_cutedsl_sm90`) | No |
-| vLLM `FLASHINFER_CUTLASS` | `swap_w13_to_w31(w13)` → `[up; gate]`, contiguous | **Yes**, when `I % 128 == 0` |
-| FlashInfer `CutlassBf16Config.prepare_weights` | Canonical `[up, gate]`, consumed "directly, no physical reordering" | **Yes**, when `I % 128 == 0` |
-| FlashInfer Frost | `[up; gate]`, I padded to a multiple of 128 | — |
+| Consumer | `w13` layout (`[E, 2I, H]`) |
+|---|---|
+| vLLM checkpoint, Triton | `[gate; up]` halves |
+| vLLM `FLASHINFER_CUTLASS` (design A) | `swap_w13_to_w31(w13)`: `[up; gate]` halves, contiguous |
+| FlashInfer Frost, stock | `[up; gate]` halves, I padded to a multiple of 128 |
+| vLLM `FLASHINFER_CUTEDSL` on Hopper, and `flashinfer_frost` | `[up 0:32 \| gate 0:32 \| up 32:64 \| …]` (`interleave_w13_up_gate_for_flashinfer_cutedsl_sm90`), I rounded up to a multiple of 32 |
+| FlashInfer Frost with our patch | `[up G \| gate G \| …]` for any G that is a multiple of 8 dividing the padded I; vLLM passes G = 32 |
 
-`w2` is `[E, H, I]` for all of them. `swap_w13_to_w31` is `x.reshape(-1, 2, I, H).flip(1).reshape(x.shape)`; `flip` copies, so the result is contiguous.
+`w2` is `[E, H, I]` for all of them. (read in source)
 
-With the FlashInfer patch in §2.10, Frost also reads the CuTeDSL interleave in place: register CuTeDSL's `w13` and `w2` with `gated_weight_group_size=32` (requires `I % 128 == 0`).
+**How the sharing works (read in source):**
+- **FlashInfer side (§2.10):** with `gated_weight_group_size` G, Frost's FC1 reads up row r at physical row r + G·⌊r/G⌋, and its gate row G rows later instead of I rows later. Bytes, coalescing and FMA tactics are unchanged, and tensor-core tactics are excluded. FlashInfer raises unless G is a positive multiple of 8 that divides the padded I.
+- **vLLM side:** the oracle converts `flashinfer_frost` weights with CuTeDSL's own branch, and a test asserts the results are equal. Each Frost call registers the layer's `w13` and `w2` with G = 32.
+- **The one constraint:** Frost pads I to a multiple of 128 and CuTeDSL doesn't, so the backend requires I % 128 == 0. OLMoE (1,024), Qwen3-30B-A3B (768) and Qwen3.5-35B-A3B (512) qualify; a tensor-parallel split such as 768 / 4 = 192 would not.
 
-**Memory, for Qwen3-30B-A3B on one 80 GB H100:**
-- One copy of the routed experts is about 58 GB. Two copies (Frost plus CuTeDSL) would be about 116 GB and **cannot fit**.
-- Frost plus CUTLASS needs **0 GB extra**. The only temporary extra is one layer's converted `w13` (about 0.8 GB) during load.
-
-OLMoE has room for two copies (about 26 GB), but a design that works only for small models isn't worth building.
-
----
-
-## 6. Design options
-
-| | **A. Dispatch in vLLM (recommended)** | B. Dispatch in FlashInfer's `MoELayer` | C. Frost + CuTeDSL | D. Wait for Colonels |
-|---|---|---|---|---|
-| How it works | New experts class subclasses vLLM's `FlashInferExperts` (CUTLASS). `apply` calls Frost when `T ≤ N`, otherwise `super().apply` | One `MoELayer` with candidates `(Frost, CutlassBf16)`, both views pointing at the same tensors; FlashInfer times both per T | Two weight layouts, choose by T | Upgrade FlashInfer to ≥ 0.7.8 and integrate Colonels |
-| Extra memory | None | None | One full extra copy; none with the §2.10 FlashInfer patch | None |
-| Large-T path | vLLM's existing, tested CUTLASS path, already tuned by vLLM's warmup | FlashInfer's unified CUTLASS runner (not the path vLLM uses today) | CuTeDSL (today's default) | Colonels |
-| Graph-capture risk | Low: the Frost-only `MoELayer` never cross-times | **High**: the first call at each T cross-times with CUDA graphs, so every T must be warmed before capture | Low | Medium |
-| Prefill limit | None | `tune_max_num_tokens` must be ≥ `max_num_batched_tokens` | None | — |
-| Threshold | Set by hand from data (env override) | Picked automatically per card, but subject to timing noise (we saw Colonels' tuner flip tactics between cards) | By hand | Colonels' tuner |
-| Determinism | Frost yes; CUTLASS **no** (run3) | Same | Both deterministic | **No** |
-| Dependency change | None | None | None | Yes (pre-release) |
-| Verdict | **Build this by Friday** | A good follow-up experiment | Rejected with two copies: does not fit Qwen3-30B. **Revived with shared weights (§2.10)** | After a stable 0.7.8 ships |
-
-A clean reason to prefer A for the deadline: it changes only the small-T path. Everything above the threshold is exactly the existing `--moe-backend flashinfer_cutlass` behavior, which is already in vLLM and tested.
+**Memory (measured):** registering CuTeDSL's tensors with Frost allocated 0 bytes, and they are pointer-equal to the layer's (§2.10). End to end, both arms had identical KV-cache capacity and peak reserved memory (§2.13).
 
 ---
 
-## 7. Implementation spec (design A)
+## 6. Design options considered
 
-### 7.1 Files to touch in vLLM
+| | A. Frost + CUTLASS | B. Frost + CuTeDSL, two copies | **C. Frost + CuTeDSL, one shared copy** |
+|---|---|---|---|
+| Large-batch path | vLLM's CUTLASS experts | CuTeDSL (today's default) | CuTeDSL (today's default) |
+| Weight copies | One: CUTLASS already uses Frost's `[up; gate]` layout | Two | One: Frost reads CuTeDSL's interleave through the FlashInfer patch |
+| Prefill compared with today | 5–29% slower expert time at 1,024–8,192 tokens (measured, §2.9) | Unchanged | Unchanged (measured, §2.12, §2.13) |
+| Determinism | Frost yes; CUTLASS **no** at T ≥ 2 (measured, §2.9) | Yes | Yes (measured) |
+| Dependency change | None | None | The FlashInfer patch (§2.10) |
+| Outcome | Built (`phasemoe/frost-349acd6`), dropped after run3 | Rejected: doesn't fit Qwen3-30B-A3B | **Built and measured** |
+
+**Also considered:**
+- **Dispatching inside FlashInfer's `MoELayer`**, with Frost and a large-batch kernel as candidates. FlashInfer would pick per T by timing. But it cross-times candidates with CUDA graphs on the first call at each T, which must not happen during vLLM's capture, and prefill-sized batches would need `tune_max_num_tokens` ≥ `max_num_batched_tokens` (read in source, §4). Dispatching in vLLM by token count is simpler and free at replay (§3.2).
+- **Colonels instead of Frost.** It matches Frost at 1–2 tokens, but it is nondeterministic and needs a pre-release FlashInfer (§2.4). Revisit after a stable 0.7.8 ships.
+
+Option C changes only small batches. Above the cutoff, the backend calls `FlashInferCuteDSLSm90Experts.apply` unchanged, so everything else is today's tested default.
+
+---
+
+## 7. Implementation as built
+
+All read in source in the two patches unless marked otherwise.
+
+### 7.1 Files
+
+**vLLM**, against the pin ([`vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch)):
 
 | File | Change |
 |---|---|
-| `vllm/config/kernel.py` | Add `"flashinfer_frost"` to `InTreeMoEBackend`, and a line in the `moe_backend` docstring |
-| `vllm/model_executor/layers/fused_moe/oracle/unquantized.py` | Enum `FLASHINFER_FROST = "FlashInfer Frost"`; mapping `"flashinfer_frost"`; `backend_to_kernel_cls` branch; conversion branch identical to `FLASHINFER_CUTLASS`; **no change to `_get_priority_backends`** (opt-in only) |
-| `vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py` (**new**) | `FlashInferFrostExperts(FlashInferExperts)` |
-| `vllm/utils/flashinfer.py` | `has_flashinfer_frost_moe()`: checks that `flashinfer.fused_moe` exports `FrostLowLatencyConfig`, `MoELayer`, `MoEWeightPack` and `MoEActivationPack` |
-| `vllm/envs.py` | `VLLM_FLASHINFER_FROST_MAX_TOKENS` (int, unset means the default policy; `0` disables Frost, which is useful for A/B tests) |
-| `tests/kernels/moe/test_flashinfer_frost_moe.py` (**new**) | See [§7.8](#78-tests) |
-| `tests/kernels/moe/test_unquantized_backend_selection.py` | A selection case for the new backend |
+| `vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py` (new) | `frost_max_tokens`, `FrostDecodePath` and `FlashInferFrostExperts` |
+| `vllm/model_executor/layers/fused_moe/oracle/unquantized.py` | Enum `FLASHINFER_FROST`, its string mapping and `backend_to_kernel_cls` branch; shares CuTeDSL's weight conversion and its round-up of I to 32; added to no priority list |
+| `vllm/config/kernel.py` | `"flashinfer_frost"` in `InTreeMoEBackend` and in the `moe_backend` docs |
+| `vllm/envs.py` | `VLLM_FLASHINFER_FROST_MAX_TOKENS` |
+| `vllm/utils/flashinfer.py` | `has_flashinfer_frost_moe()` |
+| `docs/design/moe_kernel_features.md` | A row for the new experts class |
+| `tests/kernels/moe/test_flashinfer_frost_moe.py` (new) | Kernel tests (§7.8) |
+| `tests/kernels/moe/test_unquantized_backend_selection.py` | Selection, cutoff-policy and shared-layout tests |
 
-Use `experts/flashinfer_cutedsl_sm90_moe.py` as the style template, and `tests/kernels/moe/test_flashinfer_cutedsl_sm90_moe.py` as the test template.
+**FlashInfer**, against 0.7.6.post1 ([`flashinfer-frost-gated-weight-group.patch`](../frost_integration/flashinfer-frost-gated-weight-group.patch)):
+- `api.py` adds the argument and docs, and Frost's `prepare.py` adds validation and a grouped layout.
+- `runner.py` adds view validation, tactic filtering, the autotuner key and the caller's output.
+- `fma/bf16/fma_fc1.py` and `runtime.py` carry the row mapping, and there is a new test file.
 
-### 7.2 Oracle changes
+Both changes are Python; Frost's kernels are CuTe DSL, compiled at run time, so neither project needs a build. The vLLM change is a 388-line experts module, 545 lines of tests and small edits to five files. The FlashInfer change is about 160 lines of source and 200 of tests.
 
-The conversion branch should match CUTLASS's exactly:
+### 7.2 Selection
 
-```python
-elif unquantized_backend in (
-    UnquantizedMoeBackend.FLASHINFER_CUTLASS,
-    UnquantizedMoeBackend.FLASHINFER_FROST,
-):
-    if moe_config.is_act_and_mul:
-        w13_weight = swap_w13_to_w31(w13_weight)
-```
+- `--moe-backend flashinfer_frost` maps to `UnquantizedMoeBackend.FLASHINFER_FROST`, whose experts class is `FlashInferFrostExperts`. It is in no priority list, so `auto` still picks CuTeDSL on H100 (a selection test checks this).
+- `FlashInferFrostExperts.is_supported_config` is CuTeDSL's check plus `FrostDecodePath.unsupported_reason`. A supported layer has BF16 activations, gated SiLU without a clamp limit, no expert biases, H and I divisible by 128, top-k ≤ 32, and one rank holding every expert (TP, EP and DP all 1).
+- The device check adds SM90 and `has_flashinfer_frost_moe()`. That helper requires FlashInfer's MoE and CuTe DSL modules, the unified `MoELayer` API, and `gated_weight_group_size` in the signature of `FrostLowLatencyConfig.prepare_bf16_weights`. **So on unpatched FlashInfer the backend cannot be selected.**
+- Explicitly requesting the backend for an unsupported layer raises with the reason, as for any explicit backend. Selection tests cover FP16, I = 96, TP = 2 and FlashInfer without the patch.
 
-It falls through to the final `return w13_weight.contiguous(), w2_weight.contiguous()`. `unquantized_round_up_hidden_size_and_intermediate_size` needs no new branch, because CUTLASS doesn't round. The support check in §7.7 rejects sizes Frost can't take without padding.
+### 7.3 Dispatch
 
-### 7.3 The experts class (sketch, not yet run)
+`FlashInferFrostExperts` subclasses `FlashInferCuteDSLSm90Experts` and overrides `process_weights_after_loading` and `apply`, plus the support checks above. Its `apply` does three things:
+1. If FlashInfer autotuning is active, it tunes Frost first (§7.5).
+2. If 0 < T ≤ cutoff, it runs Frost and returns. The exception is a CUDA graph captured before Frost was compiled: then it logs a warning once and lets CuTeDSL serve that captured size.
+3. Otherwise it calls `FlashInferCuteDSLSm90Experts.apply` unchanged.
 
-```python
-class FlashInferFrostExperts(FlashInferExperts):
-    """BF16 MoE on H100: FlashInfer Frost for small batches, FlashInfer CUTLASS
-    otherwise. Both read the same [up; gate] weights, so there is one copy."""
+`FrostDecodePath` holds everything Frost-specific, so CuTeDSL's experts could own it directly if Frost became an option of that backend. Its `run` method:
+- Builds the `MoEWeightPack` on every call from the `w1` and `w2` arguments, with `gated_weight_group_size=32`, so a weight reload can't leave stale pointers. Graph-replayed decode doesn't run Python, so this costs nothing there.
+- Casts `topk_ids` to int32 and `topk_weights` to float32, as Frost requires.
+- Passes vLLM's `output` buffer as `MoEActivationPack.output` when it is contiguous and 16-byte aligned, so Frost writes it in place. Otherwise it copies Frost's result. An input that isn't contiguous and 16-byte aligned is cloned first.
+- Passes unit weights when `apply_router_weight_on_input` is set, since the router weights are then already applied to the input (top-1 models such as Llama 4).
+- Uses one lazily built `MoELayer` per vLLM layer, with `FrostLowLatencyConfig(max_num_tokens=8)` as its only candidate, so FlashInfer never cross-times backends.
 
-    def __init__(self, moe_config, quant_config):
-        super().__init__(moe_config, quant_config)
-        self.max_frost_tokens = frost_max_tokens(moe_config)
-        self.frost_topk = moe_config.experts_per_token
-        self._frost = None
-
-    @staticmethod
-    def is_supported_config(cls, moe_config, weight_key, activation_key, activation_format):
-        supported, reason = FlashInferExperts.is_supported_config(
-            cls, moe_config, weight_key, activation_key, activation_format)
-        if not supported:
-            return False, reason
-        if moe_config.in_dtype != torch.bfloat16:
-            return False, "Frost path supports bfloat16 only"
-        if moe_config.activation != MoEActivation.SILU:
-            return False, "Frost path supports SwiGLU only"
-        if moe_config.has_bias:
-            return False, "Frost path does not support expert biases"
-        if any(v is not None for v in (moe_config.swiglu_limit,
-                                       moe_config.swiglu_alpha, moe_config.swiglu_beta)):
-            return False, "Frost path does not support clamped or scaled SwiGLU"
-        if moe_config.moe_parallel_config.use_ep or moe_config.moe_parallel_config.tp_size > 1:
-            return False, "Frost path supports a single unsharded rank"
-        if moe_config.hidden_dim % 128 or moe_config.intermediate_size_per_partition % 128:
-            return False, "Frost path needs hidden and intermediate sizes divisible by 128"
-        if moe_config.experts_per_token > 32:
-            return False, "Frost FMA path supports top-k <= 32"
-        return True, None
-
-    @staticmethod
-    def _supports_current_device():
-        p = current_platform
-        return p.is_cuda() and p.is_device_capability(90) and has_flashinfer_frost_moe()
-
-    @staticmethod
-    def _supports_quant_scheme(weight_key, activation_key):
-        return (weight_key, activation_key) == (None, None)
-
-    def _frost_layer(self):
-        if self._frost is None:
-            from flashinfer.fused_moe import (BackendOptions, ExpertConfig,
-                FrostLowLatencyConfig, MoEConfig, MoELayer, QuantConfig,
-                RoutingConfig, SwiGLU)
-            cfg = self.moe_config
-            self._frost = MoELayer(MoEConfig(
-                routing=RoutingConfig(num_experts=cfg.num_local_experts, top_k=self.frost_topk),
-                quant=QuantConfig(),
-                experts=ExpertConfig(intermediate_size=cfg.intermediate_size_per_partition,
-                                     local_num_experts=cfg.num_local_experts,
-                                     local_expert_offset=0, num_fused_shared_experts=0),
-                activation=SwiGLU(),
-                backend=BackendOptions(candidates=(FrostLowLatencyConfig(max_num_tokens=8),)),
-            ))
-        return self._frost
-
-    def _run_frost(self, x, w1, w2, topk_weights, topk_ids):
-        from flashinfer.fused_moe import MoEActivationPack, MoEWeightPack
-        pack = MoEWeightPack()
-        pack.prepare_for("frost_low_latency", {"w1_weight": w1, "w2_weight": w2})
-        act = MoEActivationPack(x, None, topk_ids.to(torch.int32),
-                                topk_weights.to(torch.float32))
-        return self._frost_layer()(act, pack)
-
-    def apply(self, output, hidden_states, w1, w2, topk_weights, topk_ids, activation,
-              global_num_experts, expert_map, a1q_scale, a2_scale, workspace13,
-              workspace2, expert_tokens_meta, apply_router_weight_on_input):
-        if self.max_frost_tokens and is_flashinfer_autotuning():
-            for t in range(1, min(self.max_frost_tokens, hidden_states.shape[0]) + 1):
-                self._run_frost(hidden_states[:t], w1, w2, topk_weights[:t], topk_ids[:t])
-        if hidden_states.shape[0] > self.max_frost_tokens or apply_router_weight_on_input:
-            return super().apply(output, hidden_states, w1, w2, topk_weights, topk_ids,
-                                 activation, global_num_experts, expert_map, a1q_scale,
-                                 a2_scale, workspace13, workspace2, expert_tokens_meta,
-                                 apply_router_weight_on_input)
-        output.copy_(self._run_frost(hidden_states, w1, w2, topk_weights, topk_ids))
-```
-
-Notes on the sketch:
-- **Build the weight pack per call from the `w1`/`w2` arguments**, not once at load. Weight reloads (`replace_parameter`) would otherwise leave stale pointers. Building a dict costs only Python time, and Python runs only at capture.
-- `self.moe_config` is set by the `FusedMoEExperts` base constructor (read in source). Inherited methods (`workspace_shapes`, `finalize_weight_and_reduce_impl` → no-op, `activation_format` → Standard) are correct for both paths.
-- Creating the `MoELayer` lazily means its first construction happens during a profiling or dummy run, which comes before warmup and capture. If construction JIT-compiles kernels (unverified), it adds to startup time; the Modal FlashInfer cache volume already keeps compiled artifacts.
-- One `MoELayer` per vLLM layer is the safe choice; FlashInfer recommends one per thread or stream. Sharing one per distinct config is a later optimization.
-
-### 7.4 Threshold policy
+### 7.4 Cutoff policy
 
 ```python
-def frost_max_tokens(moe) -> int:
-    if envs.VLLM_FLASHINFER_FROST_MAX_TOKENS is not None:
-        return max(0, min(8, envs.VLLM_FLASHINFER_FROST_MAX_TOKENS))
-    i, e = moe.intermediate_size_per_partition, moe.num_experts
-    if i <= 1024:
-        if e >= 256:
-            return 8   # Qwen3.5-35B-A3B (measured)
-        if e >= 128:
-            return 4   # Qwen3-30B-A3B (measured)
-        if e >= 64:
-            return 3   # OLMoE-1B-7B (measured)
-    if i <= 2048:
-        return 2       # DeepSeek-V3-like (estimated, §2.6)
-    return 1           # Mixtral-like (estimated, §2.6)
+def frost_max_tokens(moe_config: FusedMoEConfig) -> int:
+    override = envs.VLLM_FLASHINFER_FROST_MAX_TOKENS
+    if override is not None:
+        return max(0, min(override, FROST_TOKEN_LIMIT))  # FROST_TOKEN_LIMIT = 8
+    if moe_config.intermediate_size_per_partition <= 1024:
+        if moe_config.num_experts >= 256:
+            return 3  # Qwen3.5-35B-A3B
+        if moe_config.num_experts >= 128:
+            return 2  # Qwen3-30B-A3B
+        if moe_config.num_experts >= 64:
+            return 1  # OLMoE-1B-7B
+    return 0
 ```
 
-The I ≤ 1024 rows are the run3 cutoffs (§2.9). The rest are still the §2.6 estimates; those shapes don't fit on one H100, and TP/EP isn't supported. The backend logs the chosen value once per model (`logger.info_once`).
+The model-name comments are added here. Each value is the smaller of the backend's own cutoff and the cutoff from all three kernel runs (§2.12). Larger or fewer experts, such as DeepSeek-V3's (I = 2,048) or Mixtral's (8 experts), get 0 and run CuTeDSL throughout. Setting the variable to 0 does the same for any model, which is useful for A/B tests. The backend logs the chosen value once per model.
 
-**Why the cutoff depends on E (interpretation):** Frost reads weights once per route, so it loses ground once tokens start sharing experts. With uniform top-8 routing, OLMoE at T4 already has about 17% shared routes (32 routes over 64 experts), while Qwen3.5 at T8 has about 10% (64 routes over 256). Sharing is not the whole story: Qwen3 loses at T6 with about 14% shared. Real routing is more concentrated than uniform, so the true cutoff may be lower. The end-to-end run should check that.
+**Why the cutoff depends on the expert shape (interpretation):** Frost reads an expert's weights once per route, so it loses ground as tokens start sharing experts. That happens sooner with fewer or larger experts, and sooner when decode tokens agree on their experts. Recorded Qwen3.5 decode routing lowered its cutoff from 4 to 3 (§2.12). For OLMoE and Qwen3, every size above 1 token was judged on uniform routing only. At 1 token routing cannot matter, because one token's experts are always distinct.
 
-**Interaction with CUDA-graph padding:** decode graphs are captured at 1, 2, 4, 8, 16, … (§7.5), so in graph mode a cutoff of 3 behaves like 2 (a batch of 3 runs as 4, on CUTLASS). For OLMoE, setting `VLLM_FLASHINFER_FROST_MAX_TOKENS=4` would keep batches of 3–4 on Frost, where it led in every group but by under 5%.
+**Interaction with CUDA-graph padding:** vLLM pads graph-replayed decode batches up to a capture size, and the cutoff compares against the padded T. Our end-to-end runs captured sizes 1, 2, 4, 8, 16, 24 and 32. So in graph mode, Qwen3.5's cutoff of 3 behaves like 2: a batch of 3 runs as 4, on CuTeDSL. Eager batches of exactly 3 still use Frost. Padded rows run real routes, which is harmless.
 
-### 7.5 What happens at each batch size
+### 7.5 Compilation and autotuning
 
-- **Decode at T ≤ N**: Frost, plus the output copy.
-- **Decode at T > N**: CUTLASS, writing directly into `output`.
-- **Prefill**: CUTLASS. **This is a behavior change from today's default (CuTeDSL)**: 5–29% slower expert time at 1,024–8,192 tokens (measured, §2.9). Its end-to-end size must still be measured (§9.3).
-- **Padded graph sizes**: vLLM pads decode batches up to a capture size. At the pin the default sizes are `[1, 2, 4] + range(8, 256, 8) + range(256, max + 1, 16)` (read in source, `vllm/config/vllm.py`). The threshold compares against the padded T. Padded rows run real routes, which is harmless.
+**The problem:**
+- Frost compiles its kernels for each batch size on first use, and tunes its tactic per exact T. The best tactic changes with T (measured, §2.9).
+- vLLM's FlashInfer warmup runs one dummy forward at `max_num_batched_tokens` inside `fi_utils.autotune(...)`. CuTeDSL serves that batch, so Frost would never be tuned.
+- Frost cannot compile while a CUDA graph is being captured.
 
-### 7.6 Autotuning hook
+**What the backend does:**
+- **At weight load,** `process_weights_after_loading` calls `FrostDecodePath.warm`, which runs Frost once at every batch size from 1 to the cutoff. This compiles Frost before any graph capture, even with autotuning disabled, and surfaces FlashInfer support errors at load time.
+- **During FlashInfer's autotune pass,** `apply` calls `FrostDecodePath.tune` before CuTeDSL runs the dummy batch. It first resets the `MoELayer`'s cached winner, because a winner cached by an earlier untuned call would survive tuning. Then it runs every batch size from 1 to the cutoff inside the tuning context.
+- Both use synthetic routing in which each token goes to distinct experts, spread across the batch as in decode traffic, because dummy-run routes can collapse onto a few experts.
 
-**Problem (read in source):** `kernel_warmup.flashinfer_autotune` runs one dummy forward at `max_num_batched_tokens` (and deferred-finalize sizes) inside `fi_utils.autotune(tuning_buckets=..., round_up=True)`. Frost is only called for T ≤ N, so it is never tuned. Its `MoELayer` would then cache the default tactic `("ffma", 1)` at capture.
+**Verified (measured):** the kernel tests check that the autotuning forward runs every Frost size, and that a graph captured right after loading replays Frost (hybrid1). End to end, every Frost layer was warm and captured at every size up to the cutoff, in every deployment (e2e1). Whether the cached tactics are keyed exactly as the tuner intends is **unverified**. Frost adds 9–12 s to startup (§12).
 
-**Fix:** when `is_flashinfer_autotuning()` is true, `apply` also runs Frost on prefixes of the dummy batch, T = 1 … N (the loop at the top of `apply` in §7.3). This happens inside FlashInfer's tuning context, so `AutoTuner.choose_one` profiles Frost's tactics for each exact T and caches them. Each layer's `MoELayer._winners` fills on its first call. Tune every T from 1 to N, not only powers of two, because odd T can occur in eager mode.
+### 7.6 What runs at each batch size
 
-**Verify on the GPU (unverified):**
-- After warmup, `layer._frost._winners` should hold 3-tuple tactics such as `('ffma', 8, 1)` for qwen3 at T4, matching §4's table, rather than `('ffma', 1)`.
-- `round_up=True` and the bucket list must not change Frost's cache keys.
+- **Decode at T ≤ cutoff:** Frost, captured in the CUDA graph for that size, writing vLLM's output buffer in place.
+- **Every larger batch, including prefill:** CuTeDSL, exactly as with `--moe-backend auto`. It is captured at the capture sizes, and runs outside graphs above the largest one (32 tokens in our runs).
 
-If either check fails, add an explicit Frost warmup function (for example in `vllm/model_executor/warmup/`) that runs `with autotune(True):` over T = 1 … N for each Frost layer before capture.
+End to end, call counters and a replay profile confirmed this in every deployment (measured, §2.13).
 
-### 7.7 Support matrix for Friday
+### 7.7 Support matrix
 
 | Dimension | Supported | Otherwise |
 |---|---|---|
-| GPU | SM90 (H100/H200) | Not selectable |
-| dtype | BF16 activations and weights | Rejected (FP16 is possible later: Frost has `prepare_fp16_weights`) |
-| Activation | SwiGLU (`SILU`) without clamp/alpha/beta | Rejected |
+| GPU | SM90; tested on H100 only | Not selectable |
+| FlashInfer | With the `gated_weight_group_size` patch | Not selectable |
+| dtype | BF16 activations and weights | Rejected (the FlashInfer patch also covers FP16 views, but the vLLM backend accepts BF16 only) |
+| Activation | Gated SiLU without a clamp limit | Rejected |
 | Bias | None | Rejected |
-| Parallelism | TP = 1, no EP, no DP all2all | Rejected (TP/EP is follow-up work) |
 | Geometry | H % 128 == 0, I % 128 == 0, top-k ≤ 32 | Rejected |
-| LoRA | Not supported (CUTLASS `moe_sum` raises) | The LoRA path returns before the oracle loop |
+| Parallelism | One rank with every expert (TP, EP and DP all 1) | Rejected |
+| Expert shape without a measured cutoff | Cutoff 0: CuTeDSL throughout | Set `VLLM_FLASHINFER_FROST_MAX_TOKENS` |
 
 ### 7.8 Tests
 
-All tests skip unless the device is SM90 and `has_flashinfer_frost_moe()` is true. None can run on a Mac, so all run on Modal.
-
-1. **Correctness vs reference.** Use small synthetic shapes with the real geometry (for example E = 64, k = 8, H = 2048, I = 1024, and E = 128, k = 8, H = 2048, I = 768). T ∈ {1, 2, 3, 4, 5, 8, 16, 64, 512}. Compare with a float32 PyTorch reference (copy the reference pattern from the CuTeDSL test). Require relative L2 ≤ 0.01; Frost measured 0.0038.
-2. **Both branches run.** Spy on `_run_frost` and `FlashInferExperts.apply` to assert that T ≤ N goes to Frost and T > N to CUTLASS. Also assert that `VLLM_FLASHINFER_FROST_MAX_TOKENS=0` routes everything to CUTLASS.
-3. **Determinism.** 20 repeated calls at each T ≤ N give bitwise-identical output.
-4. **CUDA graphs.** Capture at T ∈ {1, 2, 4}, then replay with new inputs and a poisoned output buffer (Srikar's pattern in `vllm_main_integration/upstream_candidate/test_small_align.py`). The replay must match eager output.
-5. **Selection.** `moe_backend="flashinfer_frost"` picks `FlashInferFrostExperts` on SM90. Configs with a bias, EP, `I % 128 != 0` or a non-SiLU activation are rejected with the stated reason.
-6. **Autotune hook.** Under `autotune(True)` with T = 64, Frost runs for T = 1 … N, and afterwards `_winners` has N entries.
+- **vLLM kernel tests** (`test_flashinfer_frost_moe.py`, skipped unless the device is SM90 with patched FlashInfer): 1 to 64 tokens on a small shape and the three model geometries, against an FP32 reference. They also check the dispatch boundary and its override, weight and output sharing, agreement with CuTeDSL, tuning of every Frost size, graph capture with and without warm-up, determinism, and router weights applied on the input.
+- **vLLM selection tests:** explicit selection and its rejections, `auto` staying on CuTeDSL, the cutoff policy, and identical weight conversion.
+- **FlashInfer tests:** bitwise equality with canonical rows for every tactic, sharing without a copy, tensor-core exclusion, view validation and in-place output.
 
 ---
 
 ## 8. Pitfalls checklist
 
-1. **Layout mismatch**: forgetting the gate/up swap gives plausible-looking but wrong outputs. Test 1 catches it.
-2. **The intermediate-size padding trap**: if I % 128 ≠ 0 (for example after a TP split, 768/4 = 192), Frost expects padded tensors CUTLASS doesn't have. The support check must reject these.
-3. **dtypes**: `topk_ids` must be `int32` and `topk_weights` `float32`. vLLM's routers produce varying dtypes, so always cast (the casts are captured in the graph; they're tiny).
-4. **Untuned Frost**: see §7.6. Silent and only a performance issue, but it would erase much of the gain.
-5. **Cross-backend timing during capture**: never put more than one candidate in the Frost `MoELayer`; that is design B and needs its own warmup handling.
-6. **The output copy**: leave it in for Friday and report it (3.5–5% at T1).
-7. **Prefill regression**: CUTLASS replaces CuTeDSL for large T. Measure time to first token, not just inter-token latency.
-8. **Defaults**: do not touch `_get_priority_backends`. The backend is opt-in through `--moe-backend flashinfer_frost`.
-9. **Version drift**: Frost's backend directory matches between 0.7.6.post1 and 0.7.8rc3, but the `MoELayer` and autotuner code around it may differ. Run everything on the pinned 0.7.6.post1 that vLLM installs. Run2 used 0.7.8rc3.
-10. **Commit hygiene**: no co-author or tool trailers in commits (project rule).
+1. **Layout mismatch:** reading the interleave as halves gives plausible-looking but wrong outputs. The shared-layout and Frost-versus-CuTeDSL tests catch it.
+2. **I not divisible by 128:** Frost pads I to 128 and CuTeDSL doesn't, so the shapes would differ, for example after a tensor-parallel split (768 / 4 = 192). The support check rejects these.
+3. **dtypes:** `topk_ids` must be int32 and `topk_weights` float32. The backend casts them; the casts are captured in the graph and are tiny.
+4. **Untuned or uncompiled Frost:** without §7.5, Frost would run its untuned default tactic, or fail to compile during capture. A size captured before Frost compiled falls back to CuTeDSL with only a warning, a silent performance loss.
+5. **Cross-backend timing during capture:** keep Frost the only candidate in its `MoELayer` (§4).
+6. **FlashInfer's managed autotune cache (measured, §2.13):** a cache hit skips tuning, which is also what compiles CuTeDSL's tactics, so they compile mid-inference. Benchmarks need an empty `VLLM_FLASHINFER_AUTOTUNE_CACHE_DIR` per deployment. A production restart would be affected in either arm (inferred).
+7. **Graph padding:** a cutoff of 3 acts like 2 in graph mode (§7.4).
+8. **Defaults:** don't add the backend to any priority list; it is opt-in.
+9. **FlashInfer version:** the backend needs the patch on top of the pinned 0.7.6.post1; test on exactly that. Run2 used 0.7.8rc3.
+10. **End-to-end noise:** time to first token varied by 2–19% between deployments of the same arm. Judge prefill against that spread and against the placebo cells (§2.13).
+11. **Stale Modal containers:** after a redeploy, a warm container can still take the next call with the old code. The end-to-end job clears its cache and exits 2 s after finishing.
+12. **Commit hygiene:** no co-author or tool trailers in commits (project rule).
 
 ---
 
-## 9. Validation plan
+## 9. Validation
 
-### 9.1 Correctness (GPU, about 15 minutes)
+### 9.1 What was run
 
-Run the tests from §7.8 on one H100 using the Modal `vllm_image`: the official pinned wheel with FlashInfer 0.7.6.post1, plus the overlay from §10.
+| Stage | Run | Result | Details |
+|---|---|---|---|
+| FlashInfer patch | feas1 | FlashInfer tests 45 of 45; 2,016 of 2,016 forced-tactic outputs bitwise identical to stock Frost; 0 bytes allocated; latency within ±2% of stock Frost in 19 of 21 cells | §2.10 |
+| vLLM backend | hybrid1 | Backend tests 45 of 45, selection 70 of 70, CuTeDSL 35 of 35; with the tactic pinned, any layout cost is below about 1% | §2.11 |
+| Cutoffs through the backend | cutoffs1 | No overhead over the raw kernel; matches CuTeDSL from 16 to 8,192 tokens; cutoffs 1, 2 and 3 | §2.12 |
+| End to end | e2e0 (smoke), e2e1 | Decode gains at batches 1–2 as in §0; prefill, memory and accuracy unchanged | §2.13 |
 
-### 9.2 Same-card layer benchmark (first GPU task, about 25 minutes)
+The layer-level runs used Srikar's protocol (§2.1). The end-to-end run used his serving protocol, with alternating deployments and paired repetitions.
 
-This uses the existing harness in [`h100_profiling/`](../h100_profiling/) with Srikar's protocol, on the **vLLM image (FlashInfer 0.7.6.post1)**, all arms on the same card:
+### 9.2 Acceptance criteria
 
-- **Arms:** CuTeDSL (today's default), CUTLASS, Frost (the harness's `frost_arm`), and the new `flashinfer_frost` backend through `vllm_layer(shape, "FLASHINFER_FROST", ...)`. Once the enum exists, the harness's oracle patch picks it up with no other change.
-- **Shapes:** olmoe, qwen3, qwen35 (plus dsv3 and mixtral if time allows).
-- **Decode sizes:** T ∈ {1, 2, 3, 4, 5, 6, 8, 16, 32}.
-- **Prefill sizes:** T ∈ {256, 1024, 4096, 8192}, CuTeDSL vs CUTLASS vs Triton only. The harness may need a small change for large T, since it was built for decode sizes.
+| Criterion, set before the GPU runs | Status |
+|---|---|
+| 1. The backend's tests pass on an H100 | **Met** (hybrid1) |
+| 2. At the layer level, faster than CuTeDSL at T ≤ cutoff on OLMoE and Qwen3 shapes, and no more than about 2% slower above it at decode sizes | **Met.** The cutoffs are where Frost passes the 5% test. Above them the backend runs CuTeDSL: 0.999–1.003 of it from 16 to 8,192 tokens (cutoffs1), and decode ITL ratios of 0.999–1.006 end to end (e2e1) |
+| 3. End to end, inter-token latency improves at batches 1–2, reported with uncertainty, and time to first token is reported | **Met.** Qwen3 gains at batches 1 and 2 with every pair above 1.06. OLMoE's batch-1 median is 1.056×, but its bootstrap interval reaches 0.992 |
+| 4. A GSM8K subset and greedy agreement show no accuracy loss beyond noise | **Met** for Qwen3's GSM8K; OLMoE has no task score. Greedy outputs diverge at near-ties, as expected. One Qwen3 divergence is unexplained (§2.13) |
 
-**Done as run3 (§2.9)** on one H100, finishing inside its 32-minute work budget. It measured the raw arms. The `flashinfer_frost` backend itself is timed end to end in §9.3 instead.
+The end-to-end run's own pre-set checks failed in two places, both explained in §2.13: OLMoE's interval above, and four noisy Qwen3 time-to-first-token medians below 0.98 in cells where both arms run identical kernels.
 
-**Decision gate after 9.2:**
-- ~~Replace the §7.4 policy with the measured Frost/CUTLASS crossover for each shape.~~ Done.
-- If CUTLASS is no more than about 2% slower than CuTeDSL at prefill sizes, keep design A as is. **It is clearly slower (5–29%)**, so one of these must be picked and the trade-off documented:
-  1. Keep design A and report decode gains next to the time-to-first-token cost.
-  2. Use Triton as the fallback, with a swapped-halves activation (Triton computes `[up | gate]` with these weights, so call `silu(second half) * first half`). This costs one extra small copy per call and touches vLLM's Triton experts. **Run3 shows it is deterministic but no faster at prefill than CUTLASS** (slower at 4,096+ tokens on OLMoE and Qwen3), so it only buys determinism.
-  3. Use CuTeDSL for prefill with a second weight copy, for OLMoE only.
+### 9.3 Not yet validated
 
-### 9.3 End-to-end latency (about 25 minutes for OLMoE, 50 for Qwen3-30B-A3B including accuracy)
-
-- **Comparison:** default (`auto`, which is CuTeDSL) vs `--moe-backend flashinfer_frost`. Same container, same card, interleaved repetitions.
-- **Decode:** `vllm bench latency` with batch sizes 1, 2, 4 and 8, about 512 input tokens and 256 output tokens, at least 3 repetitions each. Check the flag names with `--help` at the pin.
-- **Prefill:** time to first token for 1 × 2,048 and 8 × 1,024 prompts (`vllm bench serve` with a fixed request rate, or offline `LLM.generate` timing).
-- **Record:** vLLM's log line naming the backend, the chosen `max_frost_tokens`, graph capture sizes, and GPU UUID.
-- **Expected size** (estimate): expert-time savings of about 6.7 µs × 16 layers ≈ 0.11 ms per step for OLMoE, and about 5.9 µs × 48 ≈ 0.28 ms per step for Qwen3-30B-A3B at batch 1 (from §2.2, cold-L2 expert-block times). Divide by the measured step time to get the percent change.
-
-### 9.4 Accuracy
-
-- **Greedy agreement:** the same 64–128 prompts, greedy, both backends. Report the share of identical output tokens and where they first diverge. Small divergence is expected, since the kernels round differently.
-- **Task score:** a GSM8K subset (for example 250 problems) through `lm_eval` with the vLLM model type, both backends. Scores should agree within run-to-run noise.
-
-### 9.5 Proposed acceptance criteria for Friday
-
-1. All tests in §7.8 pass on H100.
-2. At the layer level, the new backend is faster than CuTeDSL at T ≤ N for OLMoE and Qwen3 shapes, consistent with §2.3, and **no slower than CuTeDSL by more than about 2%** for T > N at decode sizes.
-3. End to end: inter-token latency at batch 1–2 improves, with the size reported with uncertainty; time to first token is reported either way.
-4. GSM8K subset and greedy agreement show no accuracy loss beyond noise.
+- Tensor parallelism, expert parallelism and data parallelism. They are deliberately unsupported.
+- Qwen3.5-35B-A3B end to end; it probably doesn't fit on one H100 in BF16 (§1). Its cutoff comes from layer runs, including recorded routing.
+- OLMoE's and Qwen3's cutoffs on recorded routing above 1 token.
+- SM90 parts other than the H100, and FlashInfer versions other than patched 0.7.6.post1, including the port onto main.
 
 ---
 
 ## 10. Development and run workflow
 
-- **Code location:** a vLLM checkout at the pin on a new branch (for example `phasemoe/frost-349acd6`). Export the change as a patch into this repo (proposed directory: `frost_integration/`, with `patches/`, the tests, run scripts and results, mirroring `vllm_main_integration/`).
-- **No vLLM build:** the change is Python-only. Srikar's [`vllm_main_integration/environment/overlay.py`](../vllm_main_integration/environment/overlay.py) builds a symlink overlay of the exact installed wheel with the branch's changed `.py` files on top; run with `PYTHONPATH=<overlay>`. Our Modal `vllm_image` ([`h100_profiling/modal_app.py`](../h100_profiling/modal_app.py)) already installs the official pinned wheel with FlashInfer 0.7.6.post1.
-- **Model weights:** download OLMoE-1B-7B and Qwen3-30B-A3B into a Modal volume using a **CPU-only** function, so no H100 time is spent waiting on downloads.
-- **Debug order:** test-level work first, then OLMoE end-to-end (loads in seconds), then Qwen3-30B-A3B once at the end.
+- **No builds:** the Modal image in [`frost_integration/modal_app.py`](../frost_integration/modal_app.py) starts from the official pinned vLLM wheel with FlashInfer 0.7.6.post1. It applies both exported patches to the installed packages, and the vLLM patch also to a sparse checkout of vLLM's tests at the pin.
+- **Launching:** deploy once, then spawn a plan on the deployed app, so the job outlives the local client. `$MP` is the Python of the Modal CLI's environment:
 
-**GPU budget (estimate):**
+```
+modal deploy -m frost_integration.modal_app
+FROST_RUN=<run> $MP -m frost_integration.modal_app <plan>
+```
 
-| Job | Time | Cost at $4.29/h |
+| Plan | What it runs | GPU |
 |---|---|---|
-| Correctness tests (§9.1) | about 15 min | about $1.10 |
-| Same-card layer benchmark incl. prefill sizes (§9.2) | about 25 min | about $1.80 |
-| OLMoE end-to-end (§9.3) | about 25 min | about $1.80 |
-| Qwen3-30B-A3B end-to-end and accuracy (§9.3, §9.4) | about 50 min | about $3.60 |
-| **Planned subtotal** | **about 2 h** | **about $8.60** |
-| Debugging margin (each failed attempt costs 3–8 min of startup) | up to 2 h | up to $8.60 |
+| `feas1` | FlashInfer's tests for the patch, then the shared-weight timing sweep (§2.10) | H100 |
+| `hybrid1` | vLLM's tests for the backend and for CuTeDSL, then the same-tactic sweep (§2.11) | H100 |
+| `cutoffs1` | The backend timed through vLLM against CuTeDSL (§2.12) | H100 |
+| `e2e_prepare` | Stages OLMoE, Qwen3-30B-A3B and GSM8K, with download checks | None |
+| `e2e_check` | Imports, engine arguments and request plans | None |
+| `e2e_smoke`, `e2e` | One or five alternating repetitions per model, OLMoE then Qwen3 (§2.13) | H100 |
 
-Confirm each job's configuration and estimated cost before launching (project rule).
+The tests also run attached: `modal run -m frost_integration.modal_app --plan cpu` for the selection and policy tests without a GPU, or `--plan gpu` for the kernel and selection tests on one H100.
+
+- **Volumes:** results go to `<run>/<function>` on `h100-moe-profiling-out` and are then copied into `h100_profiling/results/<run>/`. `h100-moe-profiling-cache` holds compile caches. `frost-e2e-weights` holds the staged checkpoints and GSM8K.
+- **End-to-end harness:** [`frost_integration/e2e/`](../frost_integration/e2e/), reusing Srikar's request bank and metrics unchanged. A worker extension in it counts Frost and CuTeDSL calls inside and outside graph capture.
+- **GPU time for this design (measured):** feas1 about 10 minutes, hybrid1 about 12, cutoffs1 about 10, the end-to-end smoke run 11 and the full run 48. That is about 1.5 H100-hours, roughly $6.50 at $4.29/h.
+- **Project rule:** confirm each job's configuration and estimated cost before launching.
 
 ---
 
-## 11. Schedule to Friday
+## 11. Status and remaining work
 
-| Day | Work | Exit condition |
-|---|---|---|
-| **Tue Dec 15** | vLLM branch at the pin; backend name, oracle, experts class, env var and tests written; overlay builds; static checks pass | Code complete, untested on GPU |
-| **Wed Dec 16** | GPU: correctness (§9.1), then same-card layer benchmark incl. prefill (§9.2); set the thresholds from data | Tests green; crossover table measured; the §9.2 decision made |
-| **Thu Dec 17** | GPU: OLMoE end-to-end, then Qwen3-30B-A3B end-to-end and accuracy (§9.3, §9.4) | End-to-end numbers with uncertainty |
-| **Fri Dec 18** | Write-up and figures, patch committed, reproduction commands; optional upstream draft PR | Deliverable |
+Everything through the end-to-end comparison is done (§9.1). Remaining, in order:
+1. **FlashInfer pull request (critical path),** targeting FlashInfer main. A local port (`frost-gated-weight-group-main`) exists; its test status is unverified. vLLM can't use the backend until a FlashInfer release includes the change and vLLM's pin moves to it.
+2. **vLLM pull request,** opened as a draft that names the FlashInfer dependency. Once the pin moves, `has_flashinfer_frost_moe()` makes the backend selectable.
+3. **Upstream issue for the autotune cache** (§8, item 6), with the smoke-run evidence.
+4. **This report:** merge it into the unified PhaseMoE report with Srikar.
+5. **Optional GPU follow-ups:** an FP32 replay of the unexplained Qwen3 divergence (about 10 minutes), more OLMoE deployments, recorded routing for OLMoE's and Qwen3's cutoffs, and Qwen3.5 end to end if it fits.
 
 ---
 
@@ -854,8 +771,10 @@ Confirm each job's configuration and estimated cost before launching (project ru
 | Claim | Status |
 |---|---|
 | Frost layout `[up; gate]`, I padded to 128; constraints H % 128, I % 32 | Read in source (FlashInfer 0.7.8rc3 `prepare.py`; backend identical in 0.7.6.post1) |
-| vLLM `FLASHINFER_CUTLASS` converts to `[up; gate]` with `swap_w13_to_w31` | Read in source (vLLM pin) |
-| FlashInfer `CutlassBf16Config` takes canonical `[up, gate]` with no reordering | Read in source (0.7.6.post1) |
+| vLLM's CuTeDSL conversion builds the 32-row `[up \| gate]` interleave, and `flashinfer_frost` converts identically | Read in source (vLLM pin and patch); asserted by a selection test |
+| Frost reads `[up G \| gate G]` rows through `gated_weight_group_size` with FMA tactics only | Read in source (FlashInfer patch); tested on H100 (feas1) |
+| On unpatched FlashInfer, `flashinfer_frost` cannot be selected | Read in source (`has_flashinfer_frost_moe()`); asserted by a selection test |
+| vLLM `FLASHINFER_CUTLASS` and FlashInfer `CutlassBf16Config` both use canonical `[up; gate]` (design A) | Read in source (vLLM pin; FlashInfer 0.7.6.post1) |
 | Frost accepts 1 ≤ T ≤ `max_num_tokens` ≤ 8 | Read in source; T = 16/32 rejected in run2 (measured) |
 | `MoELayer`, `MoEWeightPack`, `MoEActivationPack`, `FrostLowLatencyConfig` exist in 0.7.6.post1 | Read in source |
 | Frost backend directory identical in 0.7.6.post1 and 0.7.8rc3 | Checked with `diff -rq` |
@@ -876,22 +795,21 @@ Confirm each job's configuration and estimated cost before launching (project ru
 | Crossovers for dsv3 and mixtral (§2.6) | **Estimated** across cards and versions |
 | CUTLASS and Triton vs CuTeDSL at T = 16–8,192 | Measured (run3) |
 | CUTLASS BF16 is not bitwise deterministic | Measured (run3); cause unverified |
-| End-to-end gain and break-even for design A (§2.9, §9.3) | **Estimated** from layer times; design A was not pursued |
+| End-to-end gain and break-even for design A (§2.9) | **Estimated** from layer times; design A was dropped before any end-to-end run |
 | Frost + CuTeDSL end to end: decode 1.056× faster per token at OLMoE batch 1, 1.070× and 1.069× at Qwen3 batches 1 and 2; parity above the cutoff and at prefill; identical KV cache; GSM8K 96.0% vs 96.8% | Measured (e2e1, one H100, five pairs from three deployments per arm); OLMoE's bootstrap interval reaches 0.992 |
 | FlashInfer's managed autotune cache skips CuTe-DSL compilation on a hit, so tactics compile during inference | Measured in the e2e smoke run; that production restarts hit it too is inferred |
 | OLMoE's greedy outputs differ across deployments in both arms | Measured (e2e1); per-deployment tactic tuning as the cause is inferred |
 | One Qwen3 greedy divergence with a 3-nat swing (§2.13) | Measured; cause **unverified** |
 | Model memory figures (§1) | **Estimated** from configs |
-| Backend selection and policy tests | Passed on Modal CPU |
-| Frost tuning inside vLLM's autotune context keys correctly | Partly: hybrid1 confirms Frost runs at every size up to the cutoff under `autotune(True)`; the cached tactic keys are **unverified** |
-| vLLM default capture sizes at the pin | Read in source (`vllm/config/vllm.py`) |
-| `vllm bench` flag names at the pin; `lm_eval` pass-through of `moe_backend` | **Unverified** |
-| Whether `MoELayer` construction JIT-compiles (startup time) | Partly: Frost adds 9–12 s to vLLM startup (e2e1); how much of that is compilation is **unverified** |
-| Behavior under TP > 1 or EP | Not supported, deliberately |
+| Backend selection and policy tests | Passed on Modal CPU and on H100 (hybrid1) |
+| Frost tuning inside vLLM's autotune context keys correctly | Partly: hybrid1 confirms Frost runs at every size up to the cutoff under `autotune(True)`, and e2e1 found every Frost layer warm and captured; the cached tactic keys are **unverified** |
+| How much of Frost's startup cost is compilation | Partly: Frost adds 9–12 s to vLLM startup (e2e1); the split between compilation and tuning is **unverified** |
+| The FlashInfer port onto main passes its tests | **Unverified** |
+| Behavior under TP > 1, EP or DP | Not supported, deliberately |
 
 ---
 
-## 13. After Friday: research directions
+## 13. Research directions
 
 The integration is an engineering deliverable. The research question is where the remaining inefficiency is and whether a new kernel can capture it.
 
@@ -922,6 +840,10 @@ The integration is an engineering deliverable. The research question is where th
 **This repository**
 - Run1 (vLLM backends vs floor): [`h100_profiling/README.md`](../h100_profiling/README.md), [`results/run1/summary.md`](../h100_profiling/results/run1/summary.md)
 - Run2 (Frost, Colonels and CuTeDSL on independent H100s): [`results/run2/README.md`](../h100_profiling/results/run2/README.md), [`results/run2/summary.md`](../h100_profiling/results/run2/summary.md), [`results/run2/summary.json`](../h100_profiling/results/run2/summary.json)
+- Run3 (one card, decode through prefill): [`results/run3/summary.md`](../h100_profiling/results/run3/summary.md)
+- This design's runs: [`results/feas1/`](../h100_profiling/results/feas1/), [`results/hybrid1/`](../h100_profiling/results/hybrid1/), [`results/cutoffs1/`](../h100_profiling/results/cutoffs1/), [`results/e2e1/`](../h100_profiling/results/e2e1/)
+- The backend: [`frost_integration/vllm-flashinfer-frost.patch`](../frost_integration/vllm-flashinfer-frost.patch), [`frost_integration/flashinfer-frost-gated-weight-group.patch`](../frost_integration/flashinfer-frost-gated-weight-group.patch), the Modal launcher [`frost_integration/modal_app.py`](../frost_integration/modal_app.py), and the end-to-end harness [`frost_integration/e2e/`](../frost_integration/e2e/)
+- Srikar's serving protocol, request bank and metrics, reused by the end-to-end harness: [`cross_hardware_validation/`](../cross_hardware_validation/)
 - Harness: [`h100_profiling/arms.py`](../h100_profiling/arms.py) (`frost_arm`, `vllm_layer`, `canonical_w13`), [`run.py`](../h100_profiling/run.py), [`timing.py`](../h100_profiling/timing.py), [`trace.py`](../h100_profiling/trace.py), [`modal_app.py`](../h100_profiling/modal_app.py)
 - Earlier feasibility review: [`reports/h100-moe-gemm-feasibility.md`](h100-moe-gemm-feasibility.md)
 - PhaseMoE on pinned vLLM main (protocol, overlay, test patterns): [`vllm_main_integration/`](../vllm_main_integration/)
@@ -929,8 +851,8 @@ The integration is an engineering deliverable. The research question is where th
 **vLLM `349acd674cd14ca3e41774ebf9e6b134bb35bd07`**
 - `vllm/model_executor/layers/fused_moe/oracle/unquantized.py`: backend enum, priority list, mapping, weight conversion
 - `vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py`: `_setup_kernel`, `process_weights_after_loading`, `apply`
-- `vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py`: `FlashInferExperts`, the parent class
-- `vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py`: the style template
+- `vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_sm90_moe.py`: `FlashInferCuteDSLSm90Experts`, the parent class
+- `vllm/model_executor/layers/fused_moe/experts/flashinfer_cutlass_moe.py`: `FlashInferExperts`, design A's parent class
 - `vllm/model_executor/layers/fused_moe/experts/trtllm_bf16_moe.py`: the monolithic, copy-free pattern
 - `vllm/model_executor/layers/fused_moe/modular_kernel.py`: modular and monolithic interfaces
 - `vllm/model_executor/layers/quantization/utils/flashinfer_utils.py`: `swap_w13_to_w31`, the CuTeDSL interleave
@@ -944,4 +866,5 @@ The integration is an engineering deliverable. The research question is where th
 - `api.py`: `FrostLowLatencyConfig`, `CutlassBf16Config`, `MoEConfig`, `MoEActivationPack`, `MoEWeightPack`, `ExecutionConfig`
 - `layer.py`: `MoELayer` (winner cache, eligibility, cross-backend timing)
 - `backends/frost_low_latency/prepare.py`, `runner.py`: weight contract, accepted shapes, tactics, packing
-- `prepare.py`: `prepare_cutlass_bf16_weights`
+- `backends/frost_low_latency/fma/bf16/fma_fc1.py`: Frost's FC1, where our patch maps grouped rows
+- `prepare.py`: `prepare_cutlass_bf16_weights` (design A)
