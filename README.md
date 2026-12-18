@@ -11,15 +11,16 @@
   - David Samtani — **dws2141**
   - Srikar Kovvuri — **srk2211**
   - Aedin Pereira — **ap4672**
-- **Confirmed GitHub handles, individual roles, and contact:** Pending confirmation from the team.
+- **Lead roles:** David — FROST kernel work; Srikar — optimizations; Aedin — evaluations.
+- **Confirmed GitHub handles and contact:** Pending confirmation from the team.
 
 ### Contribution Statements
 
-Each member must supply their own 2–4 sentence statement naming their technical work, files, and workflow steps. Commit authorship alone is not a contribution statement.
+The team pair-programmed together on one laptop to use a local GPU available to one member. All three members contributed to environment setup, the baseline, and experiments, with individual leads as described below. These statements reflect the team's account of its work; each member should review their statement before submission.
 
-- **Aedin Pereira:** Pending member-authored statement.
-- **Srikar Kovvuri:** Pending member-authored statement.
-- **David Samtani:** Pending member-authored statement.
+- **David Samtani:** David led the work with the FROST kernel during the team's shared pair-programming sessions. David also contributed to environment setup, the baseline, and experiments alongside Srikar and Aedin.
+- **Srikar Kovvuri:** Srikar led the optimization work during the team's shared pair-programming sessions. Srikar also contributed to environment setup, the baseline, and experiments alongside David and Aedin.
+- **Aedin Pereira:** Aedin led evaluations during the team's shared pair-programming sessions. Aedin also contributed to environment setup, the baseline, and experiments alongside David and Srikar.
 
 ## Submission Links
 
