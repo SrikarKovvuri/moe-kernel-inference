@@ -217,10 +217,11 @@ These CPU commands **verify the saved headline measurements**; they do not rerun
 ```bash
 python paper/check_results.py
 python -m unittest t8_parity.test_gsm t8_parity.test_analysis
-python -m http.server 8000
+python scripts/build_experiment_dashboard.py --output /tmp/phasemoe-dashboard
+python -m http.server 8000 --directory /tmp/phasemoe-dashboard
 ```
 
-Open `http://localhost:8000/results/dashboard/`. For fresh H100 measurements, follow [the paid reproduction protocol](t8_parity/REPRODUCE.md#paid-reproduction-on-h100).
+Open `http://localhost:8000/`. For fresh H100 measurements, follow [the paid reproduction protocol](t8_parity/REPRODUCE.md#paid-reproduction-on-h100).
 
 **Checkpoints:** Not needed for archived-data checks. Fresh inference requires [the pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/tree/2508b2437e382c605eb0fc52b83f5545960f6b4a); earlier OLMoE studies have their own model manifests.
 
@@ -230,10 +231,10 @@ Open `http://localhost:8000/results/dashboard/`. For fresh H100 measurements, fo
 - **Platform:** Static HTML/JavaScript export hosted on GitHub Pages; this is an archived-results viewer, not a live logging service.
 - **Saved export:** [`results/dashboard/`](results/dashboard/), with source file paths and Git blob SHAs in `data/archive.json`.
 - **Run tags:** `stock` = baseline; other Phase 2 variants = candidates. Final H100 comparison uses `A_Y` = stock A versus fused Y, with `serve` and `repeat` identifying the two allocations.
-- **Views:** Hardware/workload/concurrency comparison, run table, CSV export, telemetry, quality records, and the final H100 paired summaries.
-- **Coverage limits:** Selected archived studies, not every repository run. Training/validation curves are not supplied for this inference study. The final kernel's frozen development selection is in [selection.json](t8_parity/selection.json); the viewer does not present an unrecorded hyperparameter sweep.
+- **Views:** Hardware/workload/concurrency comparison, CSV export, telemetry, final H100 paired summaries, and a searchable inventory of repository studies with original data previews, nested JSON inspection, source hashes, and downloads.
+- **Coverage:** The build inventories every tracked repository file outside generated dashboard files, nonfunctional mockups, and workflow definitions. All UTF-8 CSV/TSV/JSON/JSONL files and structured ZIP members are available on demand; reports, figures and other artifacts link to their immutable repository sources. File counts include configuration and provenance records, not only experiments. Untracked or private results are outside the archive.
 
-The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publishes only `results/dashboard/`. GitHub Pages is enabled with **Source: GitHub Actions**. [Deployment 50356001204](https://github.com/SrikarKovvuri/moe-kernel-inference/actions/runs/50356001204) succeeded on December 18, 2026; the dashboard and its source data were verified to return HTTP 200 without authentication.
+The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) builds the dashboard with [build_experiment_dashboard.py](scripts/build_experiment_dashboard.py), includes the repository-wide evidence inventory, and publishes the generated static site. GitHub Pages is enabled with **Source: GitHub Actions**. [Deployment 50356001204](https://github.com/SrikarKovvuri/moe-kernel-inference/actions/runs/50356001204) succeeded on December 18, 2026; the dashboard and its source data were verified to return HTTP 200 without authentication.
 
 ## 8. Correctness, Trade-offs and Observations
 

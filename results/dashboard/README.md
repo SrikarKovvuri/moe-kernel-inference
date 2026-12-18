@@ -1,37 +1,41 @@
 # PhaseMoE experiment dashboard
 
-Static export of selected archived experiment results. No benchmarks are run.
+Public site: https://srikarkovvuri.github.io/moe-kernel-inference/
 
-From the repository root:
+The plain HTML dashboard includes selected comparisons and a complete tracked-file
+evidence inventory generated from the repository at deployment time. It does not
+launch benchmarks, change source results, or infer missing measurements.
+
+## Build and view
+
+From the repository root, using Python 3.12 and its standard library:
 
 ```sh
-python3 -m http.server 8000
+python3 scripts/build_experiment_dashboard.py --output /tmp/phasemoe-dashboard
+python3 -m http.server 8000 --directory /tmp/phasemoe-dashboard
 ```
 
-Open http://localhost:8000/results/dashboard/ in a browser. Serve this directory
-on any static host for anonymous web access. The separately hosted preview at
-https://phasemoe-experiments-dec18.aedinpereira.chatgpt.site is owner-private.
+Open http://localhost:8000/. Serving this source folder alone supports the selected
+comparisons; the full inventory requires the build command.
 
-Source data and blob SHAs are embedded in data/archive.json. The dashboard
-contains hardware/workload filters, baseline comparisons, CSV export, telemetry,
-and explicit quality caveats. It shows a selected subset of the repository's
-recorded experiments. It does not establish that experiments were rerun.
+## Coverage
 
-Training curves and hyperparameter sweep records are unavailable in this export.
-The separate design_mockups directory contains nonfunctional interface sketches
-and is not experimental evidence or a performance contribution.
+Every tracked file outside generated dashboard files, nonfunctional design_mockups,
+and workflow definitions is indexed. UTF-8 CSV, TSV, JSON, JSONL and NDJSON files
+are copied verbatim and loaded on demand, including structured ZIP members.
+Git blob hashes identify original bytes. Other artifacts link to their source at
+the recorded commit. ZIP members identify both the parent archive and member path.
 
-Dashboard code was generated with AI assistance; no profiling interpretation or
-new performance reasoning is supplied. Comparisons are arithmetic views of
-archived measurements. See each source study for its original analysis.
+Counts include configurations, manifests, environment records, and diagnostics;
+they are not counts of independent runs. Untracked or private data are not included.
+The inventory records its commit, exclusions, per-study counts, sizes and schemas.
+The existing 10-file archive supplies the selected comparison summaries.
 
-## GitHub Pages
+## Deployment
 
-The deployment workflow publishes this directory at
-https://srikarkovvuri.github.io/moe-kernel-inference/ after changes reach main.
-GitHub Pages is enabled with Source set to GitHub Actions. Deployment
-50356001204 succeeded on December 18, 2026. The public page and its archive
-were verified to return HTTP 200 without authentication.
+GitHub Actions rebuilds the inventory from the checked-out commit on pushes to main.
+Only the generated static site is uploaded; no Python service or credentials are
+needed by visitors. Data are deduplicated by content hash to limit artifact size.
 
-The final H100 table includes the archived stock-first and fused-first paired
-summaries and GSM8K task scores, separately from the earlier cross-hardware study.
+Dashboard code was generated with AI assistance and checked against the original
+result records. The separate design_mockups folder is nonfunctional and excluded.

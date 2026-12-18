@@ -3,9 +3,6 @@ name: Deploy experiment dashboard
 on:
   push:
     branches: [main]
-    paths:
-      - 'results/dashboard/**'
-      - '.github/workflows/deploy-dashboard.yml'
   workflow_dispatch:
 
 permissions:
@@ -29,10 +26,12 @@ jobs:
         run: |
           test -s results/dashboard/index.html
           python3 -c "import json; from pathlib import Path; a=json.loads(Path('results/dashboard/data/archive.json').read_text()); assert a and all(x.get('content') and x.get('sha') for x in a)"
+      - name: Build complete repository evidence inventory
+        run: python3 scripts/build_experiment_dashboard.py --output _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: results/dashboard
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
