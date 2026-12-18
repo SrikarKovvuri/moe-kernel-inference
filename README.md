@@ -12,11 +12,10 @@
   - Srikar Kovvuri — **srk2211**
   - Aedin Pereira — **ap4672**
 - **Lead roles:** David — FROST kernel work; Srikar — optimizations; Aedin — evaluations.
-- **Confirmed GitHub handles and contact:** Pending confirmation from the team.
 
 ### Contribution Statements
 
-The team pair-programmed together on one laptop to use a local GPU available to one member. All three members contributed to environment setup, the baseline, and experiments, with individual leads as described below. These statements reflect the team's account of its work; each member should review their statement before submission.
+The team pair-programmed together on one laptop to use a local GPU available to one member. All three members contributed to environment setup, the baseline, and experiments, with individual leads as described below.
 
 - **David Samtani:** David led the work with the FROST kernel during the team's shared pair-programming sessions. David also contributed to environment setup, the baseline, and experiments alongside Srikar and Aedin.
 - **Srikar Kovvuri:** Srikar led the optimization work during the team's shared pair-programming sessions. Srikar also contributed to environment setup, the baseline, and experiments alongside David and Aedin.
@@ -28,13 +27,9 @@ The team pair-programmed together on one laptop to use a local GPU available to 
 | --- | --- |
 | GitHub repository | [SrikarKovvuri/moe-kernel-inference](https://github.com/SrikarKovvuri/moe-kernel-inference) |
 | Experiment-tracking dashboard | [Public GitHub Pages dashboard](https://srikarkovvuri.github.io/moe-kernel-inference/) · [static export](results/dashboard/) |
-| Existing paper PDF | [PhaseMoE.pdf](output/pdf/PhaseMoE.pdf) · [LaTeX source](paper/PhaseMoE.tex) |
-| Final report submission file | Pending final review and placement in `deliverables/` as `Team35_HPML_Final_Report.pdf` |
-| Final presentation | Not found in the repository; team must supply `Team35_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
-
-The current paper is 10 pages, with main content continuing onto page 10 before the references. It needs revision to meet the six-page main-content limit. The LaTeX source does not currently include the dashboard URL or an AI-use appendix.
-
-The current paper is an existing artifact, not a verified CourseWorks submission. The team must confirm the final report and presentation uploaded to CourseWorks are identical to the repository deliverables.
+| Project report | [PhaseMoE.pdf](output/pdf/PhaseMoE.pdf) · [LaTeX source](paper/PhaseMoE.tex) |
+| CourseWorks report file | `Team35_HPML_Final_Report.pdf` is not included in `deliverables/` |
+| Final presentation | Not included in the repository |
 
 ---
 
@@ -53,10 +48,10 @@ PhaseMoE targets **inference**, specifically small-batch autoregressive decoding
 | Additional hardware | L40S and RTX 4060 Laptop; [cross-hardware study](cross_hardware_validation/README.md), [local checks](t8_parity/REPRODUCE.md) |
 | Serving inputs | Pinned ShareGPT slice plus curated prompt cohorts; fingerprints and preparation in [workload manifest](qwen35_validation/results/workloads/manifest.json) and [preparation guide](qwen35_validation/REPRODUCE.md) |
 | Task evaluation | **128 GSM8K test questions**, selected by SHA-256 ranking, zero-shot, thinking disabled, up to 384 output tokens, concurrency eight; [manifest](t8_parity/gsm_manifest.json), [scorer](t8_parity/gsm.py) |
-| Dataset licenses | GSM8K upstream is linked from the [reproduction guide](t8_parity/REPRODUCE.md); licenses for all reused prompt/checkpoint sources still require team review. No new license assertion is made here. |
+| Dataset licenses | Upstream dataset and checkpoint sources are linked from the [reproduction guide](t8_parity/REPRODUCE.md); their respective licensing terms apply. |
 | Changes from upstream | Worker-local, opt-in hook for eligible eight-row expert calls, installed before CUDA Graph capture; original upstream source is not edited by the research harness. A separate default-off native patch targets a different vLLM pin and is not the measured serving path. [Design](t8_parity/DESIGN.md), [patch status](t8_parity/upstream/README.md) |
 
-The [pinned local development requirements](requirements/validation-linux.txt) describe the RTX 4060 environment, **not** the final H100 stack. Do not use that file as a claim of H100 environment reproduction.
+The [pinned local development requirements](requirements/validation-linux.txt) describe the RTX 4060 environment. The final H100 environment is recorded separately in [t8_parity/REPRODUCE.md](t8_parity/REPRODUCE.md).
 
 ## 3. Baseline, Bottleneck and Optimizations
 
@@ -64,14 +59,14 @@ The [pinned local development requirements](requirements/validation-linux.txt) d
 
 **Bottleneck evidence:** The existing [profile and controls](t8_nsight/README.md) distinguish route-map, reduction, and projection-path costs on three captured H100 inputs. The stock path launches four routed kernels versus three for PhaseMoE. The study reports that grouping benefit depends on expert reuse; it does not establish an H100 hardware-counter-based memory-bandwidth diagnosis. H100 Nsight Compute failed, while valid GPU timelines came from CUPTI. See [raw launch records](t8_nsight/results/cupti_kernels.csv) and the separate [RTX 4060 counter study](t8_nsight/COMPUTE.md).
 
-The following summarizes hypotheses and findings already documented in the linked studies; it introduces no new profiling interpretation.
+The table summarizes the hypotheses and findings documented in the linked studies.
 
 | Hypothesis from the study | Optimization | Predicted effect | Recorded measured effect |
 | --- | --- | --- | --- |
-| Small batches bound assignments per expert and permit cheaper schedule construction | Standalone schedule builder | Reduce schedule-construction overhead; no preregistered numerical prediction located | Builder 69.05 → 35.29 µs, 1.956×; complete OLMoE block 1.024×. [Recorded comparison](retest_vllm/05_metadata/fixed_mix.csv) |
-| Shared expert assignments can be handled inside projections | Implicit ownership/grouping | Avoid a separate schedule while sharing rows; no numerical prediction located | Outcome depends on matched projection geometry and reuse; see [matched study](execution_study/README.md), not a blanket speedup claim |
+| Small batches bound assignments per expert and permit cheaper schedule construction | Standalone schedule builder | Reduce schedule-construction overhead | Builder 69.05 → 35.29 µs, 1.956×; complete OLMoE block 1.024×. [Recorded comparison](retest_vllm/05_metadata/fixed_mix.csv) |
+| Shared expert assignments can be handled inside projections | Implicit ownership/grouping | Avoid a separate schedule while sharing rows | Outcome depends on matched projection geometry and reuse. [Matched study](execution_study/README.md) |
 | A fixed eight-row path can combine ballots, eight-wide tiles, fused activation and ordered reduction | Frozen fused Qwen kernel, arm Y | Reduce complete-block time while preserving the tested arithmetic contract | 142.34 → 129.66 µs; 180/180 exact block outputs. [Block evidence](t8_parity/results/blocks.csv) |
-| Complete-block improvements may carry into serving | Hook eligible expert calls before graph capture | Test end-to-end transfer; no universal predicted percentage | C8 paired throughput +7.91% and +5.17%; mixed first-token latency. [Serving study](t8_parity/README.md) |
+| Complete-block improvements may carry into serving | Hook eligible expert calls before graph capture | Test transfer of block improvements to end-to-end serving | C8 paired throughput +7.91% and +5.17%; mixed first-token latency. [Serving study](t8_parity/README.md) |
 
 ## 4. Results Summary
 
@@ -91,7 +86,7 @@ Serving values below are medians from the archived summaries. Changes use **medi
 
 **Headline result:** The archived Qwen3.5 BF16 C8 study reports +5.17% to +7.91% paired throughput on two H100 allocations, with a first-token tail regression on one allocation and incomplete live-response agreement.
 
-No training-time result is claimed. Final-study peak GPU memory is not inferred from a different study's telemetry.
+This inference study reports block and serving performance. Final-study peak GPU memory is not reported in this summary.
 
 ### Frost + CuTeDSL MoE backend for vLLM (separate study)
 
@@ -147,7 +142,7 @@ The vLLM backend itself has not been proposed upstream.
 └── design_mockups/              # Nonfunctional .example sketches; not results
 ```
 
-`LICENSE`, root `requirements.txt`/`environment.yml`, root `configs/`, and final `deliverables/` are not currently present. Experiment-specific configurations, manifests, and frozen selections are in the study directories. The team must decide whether to consolidate these to meet the submission layout.
+Experiment-specific dependencies, configurations, manifests, and frozen selections are stored in the corresponding study directories.
 
 ## 6. How to Reproduce
 
@@ -178,7 +173,7 @@ Weights and original prompt text are not committed. Follow [Qwen environment/dat
 python t8_parity/prepare_gsm.py --out /tmp/phasemoe-gsm
 ```
 
-This preparation accesses upstream data; it is not required for auditing the archived headline results. Review upstream dataset and model licenses before redistributing inputs.
+This preparation accesses upstream data. Archived headline-result audits use the committed records and require no dataset download.
 
 ### 6.3 Baseline and Optimized Runs
 
@@ -225,7 +220,7 @@ python -m unittest t8_parity.test_gsm t8_parity.test_analysis
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/results/dashboard/`. Audit duration is machine-dependent; no fresh GPU runtime estimate has been measured here. For fresh H100 measurements, follow [the paid reproduction protocol](t8_parity/REPRODUCE.md#paid-reproduction-on-h100).
+Open `http://localhost:8000/results/dashboard/`. For fresh H100 measurements, follow [the paid reproduction protocol](t8_parity/REPRODUCE.md#paid-reproduction-on-h100).
 
 **Checkpoints:** Not needed for archived-data checks. Fresh inference requires [the pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/tree/2508b2437e382c605eb0fc52b83f5545960f6b4a); earlier OLMoE studies have their own model manifests.
 
@@ -254,8 +249,8 @@ The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publ
 - **Eight-row specialization:** Complete-block means fell from 142.34 to 129.66 µs under the tested contract. See [design and original explanation](t8_parity/DESIGN.md).
 - **Reuse dependence:** Disabling grouping cost 52.032 µs on the 19-expert probe, but did not hurt the 62-expert probe. These are three illustrative inputs, not population frequencies. [Ablation records and interpretation](t8_nsight/README.md).
 - **Trade-offs:** The final path is narrowly guarded by executed shape, backend and precision; generalization to other shapes and the separate native H100 patch remains open. C8 first-token p95 regressed by 14.68% in the reversed allocation. [Study disposition](t8_parity/README.md#disposition).
-- **What did not work:** Mixed-batch bucketing and several earlier specializations did not beat the chosen grouped controls consistently. Preserve these negative results. [Bucketing report](mixed_batch_bucketing/results/report.md), [down-projection study](occupancy_specialized_down/reports/report.md).
-- **Attribution limits:** Do not sum overlapping kernel lifetimes or infer a proven H100 bandwidth reduction from these traces. The existing study separates observations from attribution. [Profiler limitations](t8_nsight/README.md).
+- **What did not work:** Mixed-batch bucketing and several earlier specializations did not beat the chosen grouped controls consistently. [Bucketing report](mixed_batch_bucketing/results/report.md), [down-projection study](occupancy_specialized_down/reports/report.md).
+- **Attribution limits:** Overlapping kernel lifetimes cannot be summed into end-to-end latency, and these traces do not establish an H100 bandwidth reduction. [Profiler limitations](t8_nsight/README.md).
 
 ![Recorded block and serving comparisons](t8_parity/results/comparison.png)
 
@@ -269,24 +264,18 @@ We used Cursor Tab for AI-assisted code completion and help writing code. We als
 
 OpenAI Codex / ChatGPT also helped create the experiment dashboard, GitHub Pages workflow, and isolated nonfunctional interface sketches, and helped format and edit this README. Checks performed during that work included syntax validation, archived-result audits, browser checks, and deployment verification. The interface sketches are not experimental evidence.
 
-The team should review this disclosure, add any other AI assistance, and include the same completed disclosure in the final report appendix before submission.
-
 ## 10. License and Citation
 
-**License:** No repository-level `LICENSE` file was found. The team must choose a license and review third-party source licenses; this README does not grant a license.
+**License:** No repository-wide license is currently specified. Third-party components retain their upstream licenses.
 
 ```bibtex
 @misc{phasemoe2026hpml,
   title = {PhaseMoE: Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference},
-  author = {{PhaseMoE Project Team}},
+  author = {Samtani, David and Kovvuri, Srikar and Pereira, Aedin},
   year = {2026},
   note = {HPML Fall 2026 Final Project, Columbia University},
   url = {https://github.com/SrikarKovvuri/moe-kernel-inference}
 }
 ```
-
-Replace the collective author with confirmed member names if required for the final citation.
-
-**Contact:** Pending team-provided address.
 
 For the full experiment history, original baseline instructions and study index, see [PROJECT_HISTORY.md](PROJECT_HISTORY.md).
