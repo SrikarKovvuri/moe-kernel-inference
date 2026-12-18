@@ -1,0 +1,31 @@
+"""Nonfunctional autotune catalog interface sketch; no runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional
+
+
+@dataclass(frozen=True)
+class AutotuneCatalogOptions:
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+
+
+class AutotuneCatalog:
+    """Placeholder API only. Does not perform or simulate inference work."""
+
+    def __init__(self, options: Optional[AutotuneCatalogOptions] = None):
+        self.options = options or AutotuneCatalogOptions()
+
+    def lookup_configuration(self, device_signature: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return an explicit placeholder without using or modifying the input."""
+        return {
+            "status": "unimplemented",
+            "executed": False,
+            "tuning_configuration": None,
+            "reason": "Design scaffold only; no implementation is registered.",
+        }
+
+    def reset(self) -> None:
+        """No state or resources are allocated by this sketch."""
+        return None

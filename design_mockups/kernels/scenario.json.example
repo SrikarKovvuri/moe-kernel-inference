@@ -1,0 +1,35 @@
+{
+  "status": "illustrative_only",
+  "implemented": false,
+  "area": "kernels",
+  "cases": [
+    {
+      "component": "launch_geometry",
+      "operation": "select_geometry",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "fusion_candidates",
+      "operation": "identify_candidates",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "precision_policy",
+      "operation": "select_precision",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "device_capabilities",
+      "operation": "query_capabilities",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    }
+  ]
+}

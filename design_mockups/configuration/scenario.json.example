@@ -1,0 +1,35 @@
+{
+  "status": "illustrative_only",
+  "implemented": false,
+  "area": "configuration",
+  "cases": [
+    {
+      "component": "experiment_matrix",
+      "operation": "expand_cases",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "policy_registry",
+      "operation": "resolve_policy",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "compatibility",
+      "operation": "check_compatibility",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "checkpoint_manifest",
+      "operation": "inspect_manifest",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    }
+  ]
+}

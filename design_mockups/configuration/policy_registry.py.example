@@ -1,0 +1,58 @@
+"""Nonfunctional policy registry sketch. No runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class PolicyRegistryOptions:
+    """Descriptive settings only; none activate an implementation."""
+
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+    tags: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class PolicyRegistryResult:
+    """Explicit absence of a computed result or measured performance."""
+
+    status: str = "unimplemented"
+    executed: bool = False
+    payload: Optional[Mapping[str, Any]] = None
+    diagnostics: Tuple[str, ...] = (
+        "Design scaffold only; no backend is registered.",
+    )
+
+
+class PolicyRegistry:
+    """API shape for discussion. Allocates no device resources."""
+
+    def __init__(self, options: Optional[PolicyRegistryOptions] = None):
+        self.options = options or PolicyRegistryOptions()
+
+    def describe(self) -> Mapping[str, Any]:
+        """Describe the placeholder without probing hardware or loading code."""
+        return {
+            "component": "policy_registry",
+            "area": "configuration",
+            "implemented": False,
+            "backend": None,
+        }
+
+    def resolve_policy(self, metadata: Mapping[str, Any]) -> PolicyRegistryResult:
+        """Return an explicit placeholder; do not inspect or mutate inputs."""
+        return PolicyRegistryResult()
+
+    def explain(self, metadata: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Describe missing implementation without claiming a valid plan."""
+        return {
+            "status": "unimplemented",
+            "decisions": (),
+            "required_backend": "not configured",
+        }
+
+    def reset(self) -> None:
+        """No state or resources exist to release."""
+        return None

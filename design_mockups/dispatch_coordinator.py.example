@@ -1,0 +1,31 @@
+"""Nonfunctional dispatch coordinator interface sketch; no runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional
+
+
+@dataclass(frozen=True)
+class DispatchCoordinatorOptions:
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+
+
+class DispatchCoordinator:
+    """Placeholder API only. Does not perform or simulate inference work."""
+
+    def __init__(self, options: Optional[DispatchCoordinatorOptions] = None):
+        self.options = options or DispatchCoordinatorOptions()
+
+    def prepare_dispatch(self, routing_plan: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Return an explicit placeholder without using or modifying the input."""
+        return {
+            "status": "unimplemented",
+            "executed": False,
+            "dispatch_table": None,
+            "reason": "Design scaffold only; no implementation is registered.",
+        }
+
+    def reset(self) -> None:
+        """No state or resources are allocated by this sketch."""
+        return None

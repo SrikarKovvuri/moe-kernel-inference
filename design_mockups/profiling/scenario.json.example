@@ -1,0 +1,35 @@
+{
+  "status": "illustrative_only",
+  "implemented": false,
+  "area": "profiling",
+  "cases": [
+    {
+      "component": "trace_session",
+      "operation": "prepare_trace",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "counter_catalog",
+      "operation": "select_counters",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "latency_breakdown",
+      "operation": "summarize_latency",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "regression_report",
+      "operation": "compare_runs",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    }
+  ]
+}
