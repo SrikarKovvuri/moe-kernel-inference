@@ -1,0 +1,112 @@
+{
+  "key": "('moe_frost_low_latency', 'FrostLowLatencyRunner', ((3, 2048), (3, 8), (3, 8), (256, 1024, 2048), (256, 2048, 512), (24, 512), (24, 2048), (3, 2048), (0,), (0,)), ('frost_low_latency', 'BF16', 'BF16', 'BF16', 8, 256, 256, 512, 0, 3, 'SwiGLU(alpha=1.0, beta=0.0, limit=3.4028234663852886e+38)', True, 0, None, None, None, None, 'n/a', 'bf16-grouped-tc-w8-weight-first-v16', 8, None, 'gated_weight_group_size', 32))",
+  "key_fields": {
+    "__tuple__": [
+      "moe_frost_low_latency",
+      "FrostLowLatencyRunner",
+      {
+        "__tuple__": [
+          {
+            "__tuple__": [
+              3,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              3,
+              8
+            ]
+          },
+          {
+            "__tuple__": [
+              3,
+              8
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              1024,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              256,
+              2048,
+              512
+            ]
+          },
+          {
+            "__tuple__": [
+              24,
+              512
+            ]
+          },
+          {
+            "__tuple__": [
+              24,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              3,
+              2048
+            ]
+          },
+          {
+            "__tuple__": [
+              0
+            ]
+          },
+          {
+            "__tuple__": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "__tuple__": [
+          "frost_low_latency",
+          "BF16",
+          "BF16",
+          "BF16",
+          8,
+          256,
+          256,
+          512,
+          0,
+          3,
+          "SwiGLU(alpha=1.0, beta=0.0, limit=3.4028234663852886e+38)",
+          true,
+          0,
+          null,
+          null,
+          null,
+          null,
+          "n/a",
+          "bf16-grouped-tc-w8-weight-first-v16",
+          8,
+          null,
+          "gated_weight_group_size",
+          32
+        ]
+      }
+    ]
+  },
+  "profiling_policy": [
+    "cuda_graph_profile_replays",
+    1,
+    "l2_cache_policy",
+    "hot"
+  ],
+  "runner": "FrostLowLatencyRunner",
+  "tactic": [
+    "ffma",
+    1,
+    1
+  ]
+}

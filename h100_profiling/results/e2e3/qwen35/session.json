@@ -1,0 +1,21 @@
+{
+  "model": "qwen35",
+  "reps": 5,
+  "smoke": false,
+  "deadline_s": 2400,
+  "pinned": null,
+  "launches": [
+    {
+      "arm": "stock",
+      "name": "0_stock",
+      "reps": [
+        0
+      ],
+      "start": 1797392461.54732,
+      "exit": 1,
+      "seconds": 320.83384314
+    }
+  ],
+  "status": "failed",
+  "reason": "0_stock exited 1"
+}

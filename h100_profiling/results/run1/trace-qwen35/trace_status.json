@@ -1,0 +1,46 @@
+{
+ "nsys": "/usr/local/cuda/bin/nsys",
+ "ncu": "/usr/local/cuda/bin/ncu",
+ "runs": [
+  {
+   "shape": "qwen35",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 112.13951826095581
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 0,
+   "s": 62.50770688056946
+  },
+  {
+   "shape": "qwen35",
+   "tool": "ncu",
+   "arm": "triton_shipped",
+   "rc": 0,
+   "s": 45.421364068984985
+  },
+  {
+   "shape": "mixtral",
+   "tool": "nsys",
+   "rc": 0,
+   "s": 151.8990445137024
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "cutedsl",
+   "rc": 0,
+   "s": 62.789103269577026
+  },
+  {
+   "shape": "mixtral",
+   "tool": "ncu",
+   "arm": "triton_shipped",
+   "rc": 0,
+   "s": 49.43845009803772
+  }
+ ]
+}

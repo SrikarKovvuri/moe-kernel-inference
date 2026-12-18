@@ -1,0 +1,586 @@
+[
+ {
+  "arm": "cutedsl",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 27.84,
+  "busy_us": 32.72,
+  "gap_us": -4.927999999999999,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.112
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 15.696
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 8.576
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 6.4
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 27.567999999999998,
+  "busy_us": 26.704,
+  "gap_us": 0.8160000000000007,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.4
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 15.92
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 8.336
+   }
+  ]
+ },
+ {
+  "arm": "colonels",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 22.496,
+  "busy_us": 22.24,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.672
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)64, (int)4, (int)2, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat16",
+    "us": 21.584000000000003
+   }
+  ]
+ },
+ {
+  "arm": "colonels_gemv",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 22.6235,
+  "busy_us": 22.3515,
+  "gap_us": 0.27199999999999847,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.672
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)64, (int)4, (int)2, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat16",
+    "us": 21.6795
+   }
+  ]
+ },
+ {
+  "arm": "colonels_tc",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 27.904,
+  "busy_us": 27.7915,
+  "gap_us": 0.1280000000000001,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.624
+   },
+   {
+    "pos": 1,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.928
+   },
+   {
+    "pos": 2,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_kernel<(int)8, (int)64, (int)32, (int)8, (int)5, (int)128, (bool)1, (moe_activation::Kind)0>(const __nv_bfloat16 *, CUtens",
+    "us": 24.2395
+   }
+  ]
+ },
+ {
+  "arm": "frost",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 22.848,
+  "busy_us": 22.576,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "flashinfer_bf16_fma_fc1_0",
+    "us": 14.448
+   },
+   {
+    "pos": 1,
+    "name": "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo85125121_tensorptrbf16gmemo256204851210485765121_tensorptri32gmemo1881_tensorptrf32gmemo1881_tensorptrb",
+    "us": 8.08
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 45.807,
+  "busy_us": 53.8395,
+  "gap_us": -7.919999999999998,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.272
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 27.296
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 14.848
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 9.119499999999999
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 43.52,
+  "busy_us": 45.616,
+  "gap_us": -2.0479999999999947,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.304
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 27.423499999999997
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 15.472
+   }
+  ]
+ },
+ {
+  "arm": "colonels",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 38.08,
+  "busy_us": 37.808,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.672
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)64, (int)4, (int)2, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat16",
+    "us": 37.1355
+   }
+  ]
+ },
+ {
+  "arm": "colonels_gemv",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 38.1275,
+  "busy_us": 37.8715,
+  "gap_us": 0.2879999999999967,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.672
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)64, (int)4, (int)2, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat16",
+    "us": 37.168
+   }
+  ]
+ },
+ {
+  "arm": "colonels_tc",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 41.3595,
+  "busy_us": 41.1195,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.784
+   },
+   {
+    "pos": 1,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.864
+   },
+   {
+    "pos": 2,
+    "name": "void bf16_persistent::fused_moe_bf16_wgmma_up_down_acc_kernel<(int)16, (int)64, (int)32, (int)8, (int)4, (int)128, (bool)1, (moe_activation::Kind)0, (bool)0>(co",
+    "us": 37.4715
+   }
+  ]
+ },
+ {
+  "arm": "frost",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 38.2235,
+  "busy_us": 37.9675,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "flashinfer_bf16_fma_fc1_0",
+    "us": 24.496000000000002
+   },
+   {
+    "pos": 1,
+    "name": "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo165125121_tensorptrbf16gmemo256204851210485765121_tensorptri32gmemo2881_tensorptrf32gmemo2881_tensorptr",
+    "us": 13.456
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 79.5675,
+  "busy_us": 89.344,
+  "gap_us": -9.552,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.368
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 48.896
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 26.528
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 11.392
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 75.744,
+  "busy_us": 78.016,
+  "gap_us": -2.2720000000000056,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.368
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 48.72
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 26.704
+   }
+  ]
+ },
+ {
+  "arm": "colonels",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 68.5595,
+  "busy_us": 68.3035,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.736
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)128, (int)8, (int)1, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat1",
+    "us": 67.5675
+   }
+  ]
+ },
+ {
+  "arm": "colonels_gemv",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 68.5275,
+  "busy_us": 68.2555,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.704
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)128, (int)8, (int)1, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat1",
+    "us": 67.5675
+   }
+  ]
+ },
+ {
+  "arm": "colonels_tc",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 70.67150000000001,
+  "busy_us": 70.39949999999999,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.848
+   },
+   {
+    "pos": 1,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.864
+   },
+   {
+    "pos": 2,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_kernel<(int)8, (int)64, (int)32, (int)8, (int)4, (int)128, (bool)1, (moe_activation::Kind)0>(const __nv_bfloat16 *, CUtens",
+    "us": 66.70349999999999
+   }
+  ]
+ },
+ {
+  "arm": "frost",
+  "tokens": 4,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 69.18299999999999,
+  "busy_us": 68.92699999999999,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "flashinfer_bf16_fma_fc1_0",
+    "us": 45.391999999999996
+   },
+   {
+    "pos": 1,
+    "name": "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo325125121_tensorptrbf16gmemo256204851210485765121_tensorptri32gmemo4881_tensorptrf32gmemo4881_tensorptr",
+    "us": 23.247999999999998
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 136.03199999999998,
+  "busy_us": 149.712,
+  "gap_us": -13.632000000000005,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)",
+    "us": 2.944
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 85.8075
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 44.4
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 16.288
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 130.76749999999998,
+  "busy_us": 133.567,
+  "gap_us": -2.7680000000000007,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)",
+    "us": 2.912
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 85.632
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 44.864000000000004
+   }
+  ]
+ },
+ {
+  "arm": "colonels",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 129.696,
+  "busy_us": 129.44,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.736
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)256, (int)16, (int)1, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat",
+    "us": 128.672
+   }
+  ]
+ },
+ {
+  "arm": "colonels_gemv",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 131.4715,
+  "busy_us": 131.18349999999998,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.736
+   },
+   {
+    "pos": 1,
+    "name": "void fused_moe_bf16_wgmma_up_down_acc_gemv_kernel<(int)128, (int)8, (int)1, (moe_activation::Kind)0, (bool)0, (int)64>(const __nv_bfloat16 *, const __nv_bfloat1",
+    "us": 130.4635
+   }
+  ]
+ },
+ {
+  "arm": "colonels_tc",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 123.232,
+  "busy_us": 122.99199999999999,
+  "gap_us": 0.22400000000000375,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)",
+    "us": 3.392
+   },
+   {
+    "pos": 1,
+    "name": "void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)",
+    "us": 0.864
+   },
+   {
+    "pos": 2,
+    "name": "void bf16_persistent::fused_moe_bf16_wgmma_up_down_acc_kernel<(int)16, (int)64, (int)32, (int)8, (int)3, (int)128, (bool)1, (moe_activation::Kind)0, (bool)0>(co",
+    "us": 118.78399999999999
+   }
+  ]
+ },
+ {
+  "arm": "frost",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 2,
+  "span_us": 127.359,
+  "busy_us": 127.103,
+  "gap_us": 0.2560000000000002,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "flashinfer_bf16_fma_fc1_0",
+    "us": 84.287
+   },
+   {
+    "pos": 1,
+    "name": "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo645125121_tensorptrbf16gmemo256204851210485765121_tensorptri32gmemo8881_tensorptrf32gmemo8881_tensorptr",
+    "us": 42.4795
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+{
+  "phases": [
+    {
+      "name": "replay",
+      "start": 1797391145.7333589,
+      "exit": 0,
+      "seconds": 691.326043794
+    },
+    {
+      "name": "natural_stock",
+      "start": 1797391837.0612106,
+      "exit": 0,
+      "seconds": 190.56807059999994
+    },
+    {
+      "name": "natural_frost",
+      "start": 1797392027.6316075,
+      "exit": 0,
+      "seconds": 174.78666692800005
+    },
+    {
+      "name": "natural_triton",
+      "start": 1797392202.4207854,
+      "exit": 0,
+      "seconds": 126.60934949700004
+    }
+  ],
+  "status": "complete",
+  "budget_s": 3000,
+  "failed": []
+}

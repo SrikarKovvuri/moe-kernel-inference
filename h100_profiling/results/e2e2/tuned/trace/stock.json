@@ -1,0 +1,607 @@
+{
+  "1": {
+    "kernels": [
+      {
+        "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensorptrbf16gmemalign16oi64i641i_0",
+        "count": 512,
+        "device_us": 15491.042999999932
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+        "count": 992,
+        "device_us": 9025.011999999977
+      },
+      {
+        "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_ThrID10_TVLayoutSrc1409601__0",
+        "count": 512,
+        "device_us": 8441.374999999973
+      },
+      {
+        "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, 256>(__nv_bfloat16 const*, __nv_bfloat16*, int const*, float const*, int, int, bool)",
+        "count": 512,
+        "device_us": 4982.671999999893
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+        "count": 496,
+        "device_us": 4780.276999999984
+      },
+      {
+        "name": "triton_red_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_2",
+        "count": 512,
+        "device_us": 2616.9869999999755
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_1x1_h_bz_TNT",
+        "count": 496,
+        "device_us": 2445.7690000000403
+      },
+      {
+        "name": "nvjet_sm90_tst_384x8_64x4_2x1_v_bz_TNT",
+        "count": 32,
+        "device_us": 2301.463999999989
+      },
+      {
+        "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+        "count": 496,
+        "device_us": 2281.3719999999703
+      },
+      {
+        "name": "void vllm::moe::topkGating<8, 64, 4, 16, 32, int, __nv_bfloat16, (vllm::moe::ScoringFunc)0, false, false>(__nv_bfloat16 const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*, double, bool const*, int, long)",
+        "count": 512,
+        "device_us": 2005.1130000000594
+      },
+      {
+        "name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+        "count": 512,
+        "device_us": 1139.90199999999
+      },
+      {
+        "name": "triton_red_fused_add_rms_norm_view_1",
+        "count": 512,
+        "device_us": 1000.284999999878
+      },
+      {
+        "name": "triton_red_fused_add_moe_forward_rms_norm_view_0",
+        "count": 512,
+        "device_us": 983.7370000000019
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+        "count": 496,
+        "device_us": 799.1430000000219
+      },
+      {
+        "name": "_gumbel_sample_kernel",
+        "count": 32,
+        "device_us": 326.42999999999665
+      },
+      {
+        "name": "nvjet_sm90_tst_64x72_64x12_4x1_v_bz_TNT",
+        "count": 16,
+        "device_us": 189.6959999999999
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > >::Params)",
+        "count": 16,
+        "device_us": 173.79100000000471
+      },
+      {
+        "name": "Memcpy DtoH (Device -> Pinned)",
+        "count": 64,
+        "device_us": 141.7609999999986
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 32,
+        "device_us": 117.08700000000317
+      },
+      {
+        "name": "_gather_block_tables_kernel",
+        "count": 32,
+        "device_us": 112.03400000003239
+      },
+      {
+        "name": "_post_update_kernel",
+        "count": 32,
+        "device_us": 110.68900000001668
+      },
+      {
+        "name": "nvjet_sm90_tst_64x40_64x16_4x2_h_bz_TNT",
+        "count": 16,
+        "device_us": 101.18299999999999
+      },
+      {
+        "name": "_combine_sampled_and_draft_tokens_kernel",
+        "count": 32,
+        "device_us": 88.83299999999417
+      },
+      {
+        "name": "_get_num_sampled_and_rejected_kernel",
+        "count": 32,
+        "device_us": 88.54200000000128
+      },
+      {
+        "name": "Memcpy HtoD (Pinned -> Device)",
+        "count": 64,
+        "device_us": 87.51400000001104
+      },
+      {
+        "name": "_compute_slot_mappings_kernel",
+        "count": 32,
+        "device_us": 84.02799999999661
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_1x4_h_bz_TNT",
+        "count": 16,
+        "device_us": 83.10100000000057
+      },
+      {
+        "name": "triton_red_fused__to_copy_embedding_rms_norm_0",
+        "count": 32,
+        "device_us": 76.67099999998663
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 32,
+        "device_us": 73.72499999998763
+      },
+      {
+        "name": "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)",
+        "count": 32,
+        "device_us": 62.43099999998776
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 32,
+        "device_us": 60.162000000014814
+      },
+      {
+        "name": "void moe::dev::routing::routingCustom::routingIndicesBlockPermutationKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+        "count": 16,
+        "device_us": 54.75300000000061
+      },
+      {
+        "name": "_gumbel_combine_kernel",
+        "count": 32,
+        "device_us": 52.0
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+        "count": 48,
+        "device_us": 47.456999999983054
+      },
+      {
+        "name": "_prepare_pos_seq_lens_kernel",
+        "count": 32,
+        "device_us": 46.75199999997949
+      },
+      {
+        "name": "triton_poi_fused__to_copy_cat_mul_unsqueeze_1",
+        "count": 32,
+        "device_us": 44.09199999999237
+      },
+      {
+        "name": "Memcpy DtoD (Device -> Device)",
+        "count": 32,
+        "device_us": 40.862000000007356
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<bool>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<bool>, std::array<char*, 1ul>)",
+        "count": 32,
+        "device_us": 34.27200000002904
+      },
+      {
+        "name": "memcpy32_post",
+        "count": 31,
+        "device_us": 32.41900000001624
+      },
+      {
+        "name": "void (anonymous namespace)::elementwise_kernel_with_index<int, at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}>(int, at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}, function_traits<at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}>::result_type*)",
+        "count": 32,
+        "device_us": 30.302000000021508
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 32,
+        "device_us": 28.991000000005442
+      },
+      {
+        "name": "_apply_write_kernel",
+        "count": 4,
+        "device_us": 14.079999999999018
+      },
+      {
+        "name": "_prepare_prefill_inputs_kernel",
+        "count": 1,
+        "device_us": 3.7440000000005966
+      },
+      {
+        "name": "Activity Buffer Request",
+        "count": 1,
+        "device_us": 0
+      },
+      {
+        "name": "cuLaunchKernelEx",
+        "count": 341,
+        "device_us": 0
+      },
+      {
+        "name": "cudaLaunchKernel",
+        "count": 304,
+        "device_us": 0
+      },
+      {
+        "name": "cudaPointerGetAttributes",
+        "count": 64,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventQuery",
+        "count": 201,
+        "device_us": 0
+      },
+      {
+        "name": "cudaStreamIsCapturing",
+        "count": 272,
+        "device_us": 0
+      },
+      {
+        "name": "cudaMemcpyAsync",
+        "count": 160,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventRecordWithFlags",
+        "count": 128,
+        "device_us": 0
+      },
+      {
+        "name": "cuLaunchKernel",
+        "count": 50,
+        "device_us": 0
+      },
+      {
+        "name": "cudaFuncSetAttribute",
+        "count": 16,
+        "device_us": 0
+      },
+      {
+        "name": "cudaLaunchKernelExC",
+        "count": 80,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventRecord",
+        "count": 64,
+        "device_us": 0
+      },
+      {
+        "name": "cudaStreamWaitEvent",
+        "count": 32,
+        "device_us": 0
+      },
+      {
+        "name": "cudaGraphLaunch",
+        "count": 31,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventSynchronize",
+        "count": 32,
+        "device_us": 0
+      },
+      {
+        "name": "cudaDeviceSynchronize",
+        "count": 1,
+        "device_us": 0
+      }
+    ],
+    "seconds": 0.08237025200000403
+  },
+  "4": {
+    "kernels": [
+      {
+        "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensorptrbf16gmemalign16oi64i641i_0",
+        "count": 528,
+        "device_us": 42500.71499999989
+      },
+      {
+        "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_ThrID10_TVLayoutSrc1409601__0",
+        "count": 528,
+        "device_us": 22444.656999999897
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_TNT",
+        "count": 992,
+        "device_us": 8677.533999999752
+      },
+      {
+        "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, 256>(__nv_bfloat16 const*, __nv_bfloat16*, int const*, float const*, int, int, bool)",
+        "count": 528,
+        "device_us": 8671.261999999828
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, true, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 128, true, true, true, false, 1>, flash::VarlenDynamicPersistentTileScheduler<64, 128, 128, 128, true, true, true, true, false, true> > >::Params)",
+        "count": 496,
+        "device_us": 5255.985999999779
+      },
+      {
+        "name": "triton_red_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_2",
+        "count": 528,
+        "device_us": 2854.8710000002666
+      },
+      {
+        "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+        "count": 496,
+        "device_us": 2525.3020000002507
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_1x1_h_bz_TNT",
+        "count": 496,
+        "device_us": 2483.253000000259
+      },
+      {
+        "name": "nvjet_sm90_tst_384x8_64x4_2x1_v_bz_TNT",
+        "count": 33,
+        "device_us": 2375.1290000000263
+      },
+      {
+        "name": "void vllm::moe::topkGating<8, 64, 4, 16, 32, int, __nv_bfloat16, (vllm::moe::ScoringFunc)0, false, false>(__nv_bfloat16 const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*, double, bool const*, int, long)",
+        "count": 528,
+        "device_us": 2123.099999999793
+      },
+      {
+        "name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float const*, float const*, int)",
+        "count": 528,
+        "device_us": 1221.970999999985
+      },
+      {
+        "name": "triton_red_fused_add_rms_norm_view_1",
+        "count": 528,
+        "device_us": 1161.0919999999624
+      },
+      {
+        "name": "triton_red_fused_add_moe_forward_rms_norm_view_0",
+        "count": 528,
+        "device_us": 1140.1579999998012
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+        "count": 496,
+        "device_us": 891.1960000005201
+      },
+      {
+        "name": "_gumbel_sample_kernel",
+        "count": 33,
+        "device_us": 801.6920000000318
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, false, true, true, true, false, false, cutlass::bfloat16_t, 1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<128> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, false, false, 1>, flash::VarlenDynamicPersistentTileScheduler<128, 128, 256, 128, false, true, true, true, false, true> > >::Params)",
+        "count": 32,
+        "device_us": 367.35799999999654
+      },
+      {
+        "name": "nvjet_sm90_tst_64x72_64x12_4x1_v_bz_TNT",
+        "count": 32,
+        "device_us": 306.04599999999846
+      },
+      {
+        "name": "nvjet_sm90_tst_128x104_64x7_4x2_h_bz_TNT",
+        "count": 16,
+        "device_us": 214.4309999999823
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_1x4_h_bz_TNT",
+        "count": 32,
+        "device_us": 169.02400000000853
+      },
+      {
+        "name": "Memcpy DtoH (Device -> Pinned)",
+        "count": 66,
+        "device_us": 143.4589999998716
+      },
+      {
+        "name": "void moe::dev::routing::routingCustom::routingIndicesBlockPermutationKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)",
+        "count": 32,
+        "device_us": 130.2089999999971
+      },
+      {
+        "name": "_gather_block_tables_kernel",
+        "count": 33,
+        "device_us": 123.65000000003783
+      },
+      {
+        "name": "_post_update_kernel",
+        "count": 33,
+        "device_us": 118.30299999989802
+      },
+      {
+        "name": "_combine_sampled_and_draft_tokens_kernel",
+        "count": 33,
+        "device_us": 105.79299999994964
+      },
+      {
+        "name": "_get_num_sampled_and_rejected_kernel",
+        "count": 33,
+        "device_us": 102.81299999998737
+      },
+      {
+        "name": "nvjet_sm90_tst_64x40_64x16_4x2_h_bz_TNT",
+        "count": 16,
+        "device_us": 102.04599999999846
+      },
+      {
+        "name": "_compute_slot_mappings_kernel",
+        "count": 33,
+        "device_us": 88.7039999999206
+      },
+      {
+        "name": "triton_red_fused__to_copy_embedding_rms_norm_0",
+        "count": 33,
+        "device_us": 84.31700000008186
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 33,
+        "device_us": 77.28299999991941
+      },
+      {
+        "name": "Memcpy HtoD (Pinned -> Device)",
+        "count": 66,
+        "device_us": 76.16499999994448
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+        "count": 65,
+        "device_us": 65.12299999996503
+      },
+      {
+        "name": "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, bool, bool, bool, int)",
+        "count": 33,
+        "device_us": 64.42000000004191
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 33,
+        "device_us": 63.87199999996665
+      },
+      {
+        "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+        "count": 32,
+        "device_us": 54.87600000005477
+      },
+      {
+        "name": "_prepare_pos_seq_lens_kernel",
+        "count": 33,
+        "device_us": 53.34599999999682
+      },
+      {
+        "name": "triton_poi_fused__to_copy_cat_mul_unsqueeze_1",
+        "count": 33,
+        "device_us": 52.35199999998713
+      },
+      {
+        "name": "_gumbel_combine_kernel",
+        "count": 33,
+        "device_us": 52.320000000047
+      },
+      {
+        "name": "Memcpy DtoD (Device -> Device)",
+        "count": 33,
+        "device_us": 41.88600000006318
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<bool>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<bool>, std::array<char*, 1ul>)",
+        "count": 33,
+        "device_us": 36.1620000000803
+      },
+      {
+        "name": "_apply_write_kernel",
+        "count": 9,
+        "device_us": 32.51500000000033
+      },
+      {
+        "name": "memcpy32_post",
+        "count": 31,
+        "device_us": 32.220999999990454
+      },
+      {
+        "name": "void (anonymous namespace)::elementwise_kernel_with_index<int, at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}>(int, at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}, function_traits<at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(long)#1}>::result_type*)",
+        "count": 33,
+        "device_us": 31.55300000000716
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 33,
+        "device_us": 30.720999999985906
+      },
+      {
+        "name": "_prepare_prefill_inputs_kernel",
+        "count": 2,
+        "device_us": 7.711000000003878
+      },
+      {
+        "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "count": 1,
+        "device_us": 3.6480000000010477
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<bool>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, at::native::FillFunctor<bool>, std::array<char*, 1ul>, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast)",
+        "count": 1,
+        "device_us": 0.9280000000144355
+      },
+      {
+        "name": "Activity Buffer Request",
+        "count": 1,
+        "device_us": 0
+      },
+      {
+        "name": "cuLaunchKernelEx",
+        "count": 404,
+        "device_us": 0
+      },
+      {
+        "name": "cudaLaunchKernel",
+        "count": 361,
+        "device_us": 0
+      },
+      {
+        "name": "cudaPointerGetAttributes",
+        "count": 66,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventQuery",
+        "count": 244,
+        "device_us": 0
+      },
+      {
+        "name": "cudaStreamIsCapturing",
+        "count": 299,
+        "device_us": 0
+      },
+      {
+        "name": "cudaMemcpyAsync",
+        "count": 165,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventRecordWithFlags",
+        "count": 132,
+        "device_us": 0
+      },
+      {
+        "name": "cuLaunchKernel",
+        "count": 100,
+        "device_us": 0
+      },
+      {
+        "name": "cudaFuncSetAttribute",
+        "count": 32,
+        "device_us": 0
+      },
+      {
+        "name": "cudaLaunchKernelExC",
+        "count": 160,
+        "device_us": 0
+      },
+      {
+        "name": "cudaEventRecord",
+        "count": 66,
+        "device_us": 0
+      },
+      {
+        "name": "cudaStreamWaitEvent",
+        "count": 33,
+        "device_us": 0
+      },
+      {
+        "name": "Lazy Function Loading",
+        "count": 1,
+        "device_us": 0
+      }
+    ],
+    "seconds": 0.14695968400002357
+  }
+}

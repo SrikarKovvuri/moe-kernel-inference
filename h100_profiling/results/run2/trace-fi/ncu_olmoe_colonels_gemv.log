@@ -1,0 +1,23 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 16481 (/usr/local/bin/python)
+2026-12-15 02:44:35,939 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.24s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:06<00:00,  6.24s/profile]
+2026-12-15 02:44:42,407 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:44:42,412 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.16s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.16s/profile]
+2026-12-15 02:44:44,585 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:44:44,590 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_colonels_bf16:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.29s/profile][AutoTuner]: Tuning moe_colonels_bf16: 100%|██████████| 1/1 [00:02<00:00,  2.29s/profile]
+2026-12-15 02:44:46,888 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:44:46,893 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 02:44:46,894 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+==PROF== Profiling "vectorized_elementwise_kernel" - 0 (1/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "fused_moe_bf16_wgmma_up_down_..." - 1 (2/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 2 (3/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "fused_moe_bf16_wgmma_up_down_..." - 3 (4/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 4 (5/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "fused_moe_bf16_wgmma_up_down_..." - 5 (6/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "vectorized_elementwise_kernel" - 6 (7/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "fused_moe_bf16_wgmma_up_down_..." - 7 (8/60): 0%....50%....100% - 20 passes
+==PROF== Disconnected from process 16481
+==PROF== Report: /out/run2/trace-fi/ncu_olmoe_colonels_gemv.ncu-rep

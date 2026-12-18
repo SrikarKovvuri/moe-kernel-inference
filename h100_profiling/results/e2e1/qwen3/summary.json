@@ -1,0 +1,1231 @@
+{
+  "session": {
+    "model": "qwen3",
+    "reps": 5,
+    "smoke": false,
+    "deadline_s": 2700,
+    "launches": [
+      {
+        "arm": "stock",
+        "name": "0_stock",
+        "reps": [
+          0
+        ],
+        "start": 1797375355.545127,
+        "exit": 0,
+        "seconds": 460.5629297349999
+      },
+      {
+        "arm": "frost",
+        "name": "1_frost",
+        "reps": [
+          0,
+          1
+        ],
+        "start": 1797375816.1125548,
+        "exit": 0,
+        "seconds": 475.3076075890001
+      },
+      {
+        "arm": "stock",
+        "name": "2_stock",
+        "reps": [
+          1,
+          2
+        ],
+        "start": 1797376291.424334,
+        "exit": 0,
+        "seconds": 231.37440854399983
+      },
+      {
+        "arm": "frost",
+        "name": "3_frost",
+        "reps": [
+          2,
+          3
+        ],
+        "start": 1797376522.8028102,
+        "exit": 0,
+        "seconds": 239.10020629200017
+      },
+      {
+        "arm": "stock",
+        "name": "4_stock",
+        "reps": [
+          3,
+          4
+        ],
+        "start": 1797376761.9071853,
+        "exit": 0,
+        "seconds": 228.51737186299988
+      },
+      {
+        "arm": "frost",
+        "name": "5_frost",
+        "reps": [
+          4
+        ],
+        "start": 1797376990.4278827,
+        "exit": 0,
+        "seconds": 183.85287257100026
+      }
+    ],
+    "status": "complete"
+  },
+  "ratios": [
+    {
+      "family": "decode",
+      "concurrency": 1,
+      "metric": "itl_p50_ms",
+      "stock": 4.408848000139187,
+      "frost": 4.121167500102274,
+      "ratio": 1.0700724976306293,
+      "min": 1.0659956313356342,
+      "max": 1.0719942959404,
+      "lo": 1.0659956313356342,
+      "hi": 1.0719942959404,
+      "pairs": 5,
+      "spread": 0.0014596735366179114
+    },
+    {
+      "family": "decode",
+      "concurrency": 1,
+      "metric": "tpot_p50_ms",
+      "stock": 4.408755945097951,
+      "frost": 4.121076645097834,
+      "ratio": 1.069338677848285,
+      "min": 1.0673769910220243,
+      "max": 1.0713848382725282,
+      "lo": 1.0673769910220243,
+      "hi": 1.0713848382725282,
+      "pairs": 5,
+      "spread": 0.0013771442257570765
+    },
+    {
+      "family": "decode",
+      "concurrency": 1,
+      "metric": "ttft_p50_ms",
+      "stock": 50.89780600019367,
+      "frost": 50.990597000009075,
+      "ratio": 1.0062677144149217,
+      "min": 0.968866877487712,
+      "max": 1.057472419123921,
+      "lo": 0.968866877487712,
+      "hi": 1.057472419123921,
+      "pairs": 5,
+      "spread": 0.04158493986046441
+    },
+    {
+      "family": "decode",
+      "concurrency": 1,
+      "metric": "e2e_p50_ms",
+      "stock": 1174.841808500105,
+      "frost": 1101.7768140000044,
+      "ratio": 1.0671815923596968,
+      "min": 1.0637419716337302,
+      "max": 1.0687750018534312,
+      "lo": 1.0637419716337302,
+      "hi": 1.0687750018534312,
+      "pairs": 5,
+      "spread": 0.0024238524298214603
+    },
+    {
+      "family": "decode",
+      "concurrency": 1,
+      "metric": "tok_s",
+      "stock": 217.84284981068976,
+      "frost": 232.23597145984093,
+      "ratio": 1.065993655061497,
+      "min": 1.0640405662745858,
+      "max": 1.068256287197984,
+      "lo": 1.0640405662745858,
+      "hi": 1.068256287197984,
+      "pairs": 5,
+      "spread": 0.0028545882980197668
+    },
+    {
+      "family": "decode",
+      "concurrency": 2,
+      "metric": "itl_p50_ms",
+      "stock": 5.649189999758164,
+      "frost": 5.283607000023949,
+      "ratio": 1.0694615045170397,
+      "min": 1.0680568619744795,
+      "max": 1.0763941090658824,
+      "lo": 1.0680568619744795,
+      "hi": 1.0763941090658824,
+      "pairs": 5,
+      "spread": 0.007749345078710279
+    },
+    {
+      "family": "decode",
+      "concurrency": 2,
+      "metric": "tpot_p50_ms",
+      "stock": 5.633789770587885,
+      "frost": 5.2633571627452245,
+      "ratio": 1.0706594470189004,
+      "min": 1.06714517862565,
+      "max": 1.0757065302670243,
+      "lo": 1.06714517862565,
+      "hi": 1.0757065302670243,
+      "pairs": 5,
+      "spread": 0.006525157302012419
+    },
+    {
+      "family": "decode",
+      "concurrency": 2,
+      "metric": "ttft_p50_ms",
+      "stock": 95.10210349981207,
+      "frost": 96.66872649995639,
+      "ratio": 0.9798766739882321,
+      "min": 0.949275022261143,
+      "max": 1.0284918146206374,
+      "lo": 0.949275022261143,
+      "hi": 1.0284918146206374,
+      "pairs": 5,
+      "spread": 0.05259913026211582
+    },
+    {
+      "family": "decode",
+      "concurrency": 2,
+      "metric": "e2e_p50_ms",
+      "stock": 1529.8268559999997,
+      "frost": 1442.1120505001,
+      "ratio": 1.0637457905221193,
+      "min": 1.0607037034129647,
+      "max": 1.0718673484724883,
+      "lo": 1.0607037034129647,
+      "hi": 1.0718673484724883,
+      "pairs": 5,
+      "spread": 0.007389999000661396
+    },
+    {
+      "family": "decode",
+      "concurrency": 2,
+      "metric": "tok_s",
+      "stock": 334.5474072901221,
+      "frost": 354.8333626888544,
+      "ratio": 1.0639072958794449,
+      "min": 1.058816611428552,
+      "max": 1.0778530077432373,
+      "lo": 1.058816611428552,
+      "hi": 1.0778530077432373,
+      "pairs": 5,
+      "spread": 0.011569736800187025
+    },
+    {
+      "family": "decode",
+      "concurrency": 4,
+      "metric": "itl_p50_ms",
+      "stock": 7.706598999902781,
+      "frost": 7.704583000077037,
+      "ratio": 1.0002037941573936,
+      "min": 0.9997363133700232,
+      "max": 1.000292634040635,
+      "lo": 0.9997363133700232,
+      "hi": 1.000292634040635,
+      "pairs": 5,
+      "spread": 0.015725877689313217
+    },
+    {
+      "family": "decode",
+      "concurrency": 4,
+      "metric": "tpot_p50_ms",
+      "stock": 7.662571501960954,
+      "frost": 7.655668349019495,
+      "ratio": 1.000340370409977,
+      "min": 0.9998958055963105,
+      "max": 1.0023162268214352,
+      "lo": 0.9998958055963105,
+      "hi": 1.0023162268214352,
+      "pairs": 5,
+      "spread": 0.01509611013827361
+    },
+    {
+      "family": "decode",
+      "concurrency": 4,
+      "metric": "ttft_p50_ms",
+      "stock": 98.99775700000646,
+      "frost": 97.96660599988627,
+      "ratio": 1.0121754255769888,
+      "min": 0.9697578376870958,
+      "max": 1.0955280283003215,
+      "lo": 0.9697578376870958,
+      "hi": 1.0955280283003215,
+      "pairs": 5,
+      "spread": 0.08143916516055705
+    },
+    {
+      "family": "decode",
+      "concurrency": 4,
+      "metric": "e2e_p50_ms",
+      "stock": 2054.896102000157,
+      "frost": 2051.9049005000625,
+      "ratio": 0.9996134461667749,
+      "min": 0.9991713524346696,
+      "max": 1.006702450880921,
+      "lo": 0.9991713524346696,
+      "hi": 1.006702450880921,
+      "pairs": 5,
+      "spread": 0.014200307195128659
+    },
+    {
+      "family": "decode",
+      "concurrency": 4,
+      "metric": "tok_s",
+      "stock": 498.955079830017,
+      "frost": 498.57999876062416,
+      "ratio": 1.0001735923900508,
+      "min": 0.9985307148915613,
+      "max": 1.005949610219014,
+      "lo": 0.9985307148915613,
+      "hi": 1.005949610219014,
+      "pairs": 5,
+      "spread": 0.014846935605259404
+    },
+    {
+      "family": "decode",
+      "concurrency": 8,
+      "metric": "itl_p50_ms",
+      "stock": 10.598840000056953,
+      "frost": 10.538268000004791,
+      "ratio": 1.0015750886011119,
+      "min": 0.9960199311270295,
+      "max": 1.0057478135925308,
+      "lo": 0.9960199311270295,
+      "hi": 1.0057478135925308,
+      "pairs": 5,
+      "spread": 0.025759840840348103
+    },
+    {
+      "family": "decode",
+      "concurrency": 8,
+      "metric": "tpot_p50_ms",
+      "stock": 10.538375074510192,
+      "frost": 10.503967178431362,
+      "ratio": 1.0020855682097762,
+      "min": 0.9997169631137968,
+      "max": 1.0032757048355485,
+      "lo": 0.9997169631137968,
+      "hi": 1.0032757048355485,
+      "pairs": 5,
+      "spread": 0.023794065558884858
+    },
+    {
+      "family": "decode",
+      "concurrency": 8,
+      "metric": "ttft_p50_ms",
+      "stock": 101.01341149993459,
+      "frost": 102.24632099993869,
+      "ratio": 0.987784171745757,
+      "min": 0.9341846404938261,
+      "max": 1.0692696675450395,
+      "lo": 0.9341846404938261,
+      "hi": 1.0692696675450395,
+      "pairs": 5,
+      "spread": 0.08260048430968103
+    },
+    {
+      "family": "decode",
+      "concurrency": 8,
+      "metric": "e2e_p50_ms",
+      "stock": 2787.2929644998976,
+      "frost": 2778.993650499956,
+      "ratio": 1.0024070991142724,
+      "min": 0.9999264068861852,
+      "max": 1.003828681624901,
+      "lo": 0.9999264068861852,
+      "hi": 1.003828681624901,
+      "pairs": 5,
+      "spread": 0.022398780287525177
+    },
+    {
+      "family": "decode",
+      "concurrency": 8,
+      "metric": "tok_s",
+      "stock": 733.4983396227452,
+      "frost": 735.6261231837606,
+      "ratio": 1.002336453425443,
+      "min": 0.9998499442646251,
+      "max": 1.0037813637979787,
+      "lo": 0.9998499442646251,
+      "hi": 1.0037813637979787,
+      "pairs": 5,
+      "spread": 0.021473429362693697
+    },
+    {
+      "family": "decode",
+      "concurrency": 16,
+      "metric": "itl_p50_ms",
+      "stock": 14.232716999913464,
+      "frost": 14.244902499854106,
+      "ratio": 0.9988349473691065,
+      "min": 0.9963236210955239,
+      "max": 1.0020342101718904,
+      "lo": 0.9963236210955239,
+      "hi": 1.0020342101718904,
+      "pairs": 5,
+      "spread": 0.021395229363762702
+    },
+    {
+      "family": "decode",
+      "concurrency": 16,
+      "metric": "tpot_p50_ms",
+      "stock": 14.21572053725502,
+      "frost": 14.209977329412194,
+      "ratio": 1.0001950445841037,
+      "min": 0.9997070637616428,
+      "max": 1.001695116086431,
+      "lo": 0.9997070637616428,
+      "hi": 1.001695116086431,
+      "pairs": 5,
+      "spread": 0.022621311152550172
+    },
+    {
+      "family": "decode",
+      "concurrency": 16,
+      "metric": "ttft_p50_ms",
+      "stock": 105.66027100003339,
+      "frost": 105.88309599995682,
+      "ratio": 0.979456664168732,
+      "min": 0.86488737072805,
+      "max": 1.22958095090267,
+      "lo": 0.86488737072805,
+      "hi": 1.22958095090267,
+      "pairs": 5,
+      "spread": 0.18940017432297207
+    },
+    {
+      "family": "decode",
+      "concurrency": 16,
+      "metric": "e2e_p50_ms",
+      "stock": 3728.734627000108,
+      "frost": 3729.4484450000027,
+      "ratio": 0.9998085995796907,
+      "min": 0.9954372157212663,
+      "max": 1.0061642728485194,
+      "lo": 0.9954372157212663,
+      "hi": 1.0061642728485194,
+      "pairs": 5,
+      "spread": 0.025030719871338203
+    },
+    {
+      "family": "decode",
+      "concurrency": 16,
+      "metric": "tok_s",
+      "stock": 1098.3143339209596,
+      "frost": 1098.1253095600632,
+      "ratio": 0.9998278959355638,
+      "min": 0.9954436112847027,
+      "max": 1.0061587053121657,
+      "lo": 0.9954436112847027,
+      "hi": 1.0061587053121657,
+      "pairs": 5,
+      "spread": 0.025063476965435427
+    },
+    {
+      "family": "long",
+      "concurrency": 2,
+      "metric": "itl_p50_ms",
+      "stock": 5.5602409997845825,
+      "frost": 5.236800000147923,
+      "ratio": 1.061763099531684,
+      "min": 1.0592180420992579,
+      "max": 1.0671533622810925,
+      "lo": 1.0592180420992579,
+      "hi": 1.0671533622810925,
+      "pairs": 5,
+      "spread": 0.0060725619244008655
+    },
+    {
+      "family": "long",
+      "concurrency": 2,
+      "metric": "tpot_p50_ms",
+      "stock": 5.500627602363396,
+      "frost": 5.174049511811242,
+      "ratio": 1.0614168078615707,
+      "min": 1.0593977585988714,
+      "max": 1.0636844482134074,
+      "lo": 1.0593977585988714,
+      "hi": 1.0636844482134074,
+      "pairs": 5,
+      "spread": 0.004259775430920598
+    },
+    {
+      "family": "long",
+      "concurrency": 2,
+      "metric": "ttft_p50_ms",
+      "stock": 99.05192500013982,
+      "frost": 98.41985050002222,
+      "ratio": 1.011115320538841,
+      "min": 0.8920671456060165,
+      "max": 1.0435306388385535,
+      "lo": 0.8920671456060165,
+      "hi": 1.0435306388385535,
+      "pairs": 5,
+      "spread": 0.05940805859479559
+    },
+    {
+      "family": "long",
+      "concurrency": 2,
+      "metric": "e2e_p50_ms",
+      "stock": 799.432539999998,
+      "frost": 756.6424124999003,
+      "ratio": 1.0549094017984728,
+      "min": 1.0365253978149696,
+      "max": 1.0607849702055214,
+      "lo": 1.0365253978149696,
+      "hi": 1.0607849702055214,
+      "pairs": 5,
+      "spread": 0.01057030397202019
+    },
+    {
+      "family": "long",
+      "concurrency": 2,
+      "metric": "tok_s",
+      "stock": 320.5139766135389,
+      "frost": 337.4295689216666,
+      "ratio": 1.05539653476745,
+      "min": 1.0392475281870133,
+      "max": 1.0578874932097864,
+      "lo": 1.0392475281870133,
+      "hi": 1.0578874932097864,
+      "pairs": 5,
+      "spread": 0.010511768235333507
+    },
+    {
+      "family": "long",
+      "concurrency": 8,
+      "metric": "itl_p50_ms",
+      "stock": 9.462705500027369,
+      "frost": 9.06048150022798,
+      "ratio": 1.043138082746779,
+      "min": 1.0018779093310641,
+      "max": 1.0619901815788662,
+      "lo": 1.0018779093310641,
+      "hi": 1.0619901815788662,
+      "pairs": 5,
+      "spread": 0.01701578992085473
+    },
+    {
+      "family": "long",
+      "concurrency": 8,
+      "metric": "tpot_p50_ms",
+      "stock": 9.325340673226528,
+      "frost": 9.059458362206374,
+      "ratio": 1.0348300242707473,
+      "min": 1.0015453023337764,
+      "max": 1.0426506581663606,
+      "lo": 1.0015453023337764,
+      "hi": 1.0426506581663606,
+      "pairs": 5,
+      "spread": 0.019279491331565923
+    },
+    {
+      "family": "long",
+      "concurrency": 8,
+      "metric": "ttft_p50_ms",
+      "stock": 168.706903499924,
+      "frost": 172.36116699996273,
+      "ratio": 0.884655396984268,
+      "min": 0.8344742786528311,
+      "max": 1.2686510413523193,
+      "lo": 0.8344742786528311,
+      "hi": 1.2686510413523193,
+      "pairs": 5,
+      "spread": 0.06836102937810895
+    },
+    {
+      "family": "long",
+      "concurrency": 8,
+      "metric": "e2e_p50_ms",
+      "stock": 1356.5135709999367,
+      "frost": 1339.8597809999728,
+      "ratio": 1.0124295021285994,
+      "min": 0.9850629889592372,
+      "max": 1.0712973764217115,
+      "lo": 0.9850629889592372,
+      "hi": 1.0712973764217115,
+      "pairs": 5,
+      "spread": 0.021795066966465493
+    },
+    {
+      "family": "long",
+      "concurrency": 8,
+      "metric": "tok_s",
+      "stock": 750.2439424773597,
+      "frost": 759.9187459254987,
+      "ratio": 1.0128955435697249,
+      "min": 0.9853364484363395,
+      "max": 1.071443523127925,
+      "lo": 0.9853364484363395,
+      "hi": 1.071443523127925,
+      "pairs": 5,
+      "spread": 0.021617720278304997
+    },
+    {
+      "family": "prefill2k",
+      "concurrency": 1,
+      "metric": "ttft_p50_ms",
+      "stock": 47.30084399966472,
+      "frost": 48.36510400014049,
+      "ratio": 0.9779952918022738,
+      "min": 0.9509786755558555,
+      "max": 1.046536774748281,
+      "lo": 0.9509786755558555,
+      "hi": 1.046536774748281,
+      "pairs": 5,
+      "spread": 0.019582420627787922
+    },
+    {
+      "family": "prefill2k",
+      "concurrency": 1,
+      "metric": "ttft_mean_ms",
+      "stock": 47.81829237498414,
+      "frost": 49.17237587500267,
+      "ratio": 0.9819466943112818,
+      "min": 0.9601237606862417,
+      "max": 1.0585883893451524,
+      "lo": 0.9601237606862417,
+      "hi": 1.0585883893451524,
+      "pairs": 5,
+      "spread": 0.023714937779559353
+    },
+    {
+      "family": "prefill2k",
+      "concurrency": 1,
+      "metric": "req_s",
+      "stock": 20.895211673133293,
+      "frost": 20.319431882899277,
+      "ratio": 0.9820035246732726,
+      "min": 0.9599593451703096,
+      "max": 1.0588098833668962,
+      "lo": 0.9599593451703096,
+      "hi": 1.0588098833668962,
+      "pairs": 5,
+      "spread": 0.024322423682483496
+    },
+    {
+      "family": "prefill1k",
+      "concurrency": 8,
+      "metric": "ttft_p50_ms",
+      "stock": 186.12118999999439,
+      "frost": 185.9567075000541,
+      "ratio": 0.9888079810181257,
+      "min": 0.8999873815981257,
+      "max": 1.1852992091236203,
+      "lo": 0.8999873815981257,
+      "hi": 1.1852992091236203,
+      "pairs": 5,
+      "spread": 0.08858379238611591
+    },
+    {
+      "family": "prefill1k",
+      "concurrency": 8,
+      "metric": "ttft_mean_ms",
+      "stock": 181.14652024996758,
+      "frost": 179.8393582499216,
+      "ratio": 0.9925557521838068,
+      "min": 0.8985621066052931,
+      "max": 1.239108181260768,
+      "lo": 0.8985621066052931,
+      "hi": 1.239108181260768,
+      "pairs": 5,
+      "spread": 0.10853699246977144
+    },
+    {
+      "family": "prefill1k",
+      "concurrency": 8,
+      "metric": "req_s",
+      "stock": 34.27502478686033,
+      "frost": 34.66299859347557,
+      "ratio": 0.9953164569498949,
+      "min": 0.915038232621897,
+      "max": 1.2964185045661814,
+      "lo": 0.915038232621897,
+      "hi": 1.2964185045661814,
+      "pairs": 5,
+      "spread": 0.13930677899676436
+    }
+  ],
+  "graphs": {
+    "stock": [
+      {
+        "deployment": "0_stock",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferCuteDSLSm90Experts": 48
+        },
+        "frost_max_tokens": {},
+        "captured": {
+          "1": {
+            "cutedsl": 2.0
+          },
+          "2": {
+            "cutedsl": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 16656,
+            "tokens_min": 52,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      },
+      {
+        "deployment": "2_stock",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferCuteDSLSm90Experts": 48
+        },
+        "frost_max_tokens": {},
+        "captured": {
+          "1": {
+            "cutedsl": 2.0
+          },
+          "2": {
+            "cutedsl": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 7296,
+            "tokens_min": 33,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      },
+      {
+        "deployment": "4_stock",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferCuteDSLSm90Experts": 48
+        },
+        "frost_max_tokens": {},
+        "captured": {
+          "1": {
+            "cutedsl": 2.0
+          },
+          "2": {
+            "cutedsl": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 7296,
+            "tokens_min": 34,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      }
+    ],
+    "frost": [
+      {
+        "deployment": "1_frost",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferFrostExperts": 48
+        },
+        "frost_max_tokens": {
+          "2": 48
+        },
+        "captured": {
+          "1": {
+            "frost": 2.0
+          },
+          "2": {
+            "frost": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 20400,
+            "tokens_min": 34,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      },
+      {
+        "deployment": "3_frost",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferFrostExperts": 48
+        },
+        "frost_max_tokens": {
+          "2": 48
+        },
+        "captured": {
+          "1": {
+            "frost": 2.0
+          },
+          "2": {
+            "frost": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 7152,
+            "tokens_min": 34,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      },
+      {
+        "deployment": "5_frost",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferFrostExperts": 48
+        },
+        "frost_max_tokens": {
+          "2": 48
+        },
+        "captured": {
+          "1": {
+            "frost": 2.0
+          },
+          "2": {
+            "frost": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 3696,
+            "tokens_min": 34,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      }
+    ]
+  },
+  "memory": {
+    "stock": {
+      "deployments": 3,
+      "kv_cache_tokens": [
+        149504
+      ],
+      "num_gpu_blocks": [
+        2336
+      ],
+      "used_mib_startup": 73209,
+      "used_mib_end": 73445,
+      "torch_max_reserved_gib": 57.1796875,
+      "startup_s": 109.51816138200002
+    },
+    "frost": {
+      "deployments": 3,
+      "kv_cache_tokens": [
+        149504
+      ],
+      "num_gpu_blocks": [
+        2336
+      ],
+      "used_mib_startup": 73207,
+      "used_mib_end": 73445,
+      "torch_max_reserved_gib": 57.1796875,
+      "startup_s": 122.10576761499988
+    }
+  },
+  "determinism": {
+    "stock": {
+      "recheck_requests": 16,
+      "recheck_identical": 16,
+      "same_pairs": 21,
+      "same_identical": 21,
+      "cross_pairs": 86,
+      "cross_identical": 86
+    },
+    "frost": {
+      "recheck_requests": 16,
+      "recheck_identical": 16,
+      "same_pairs": 24,
+      "same_identical": 24,
+      "cross_pairs": 83,
+      "cross_identical": 83
+    }
+  },
+  "agreement": {
+    "prompts": 32,
+    "tokens_each": 128,
+    "exact": 5,
+    "matched_token_share": 0.486328125,
+    "first_difference_min": 2,
+    "first_difference_median": 33,
+    "prefix_logprob_delta_max": 0.6118516325950623,
+    "prefix_logprob_delta_median": 0.000252370024099946,
+    "chosen_probability_at_split": [
+      {
+        "position": 53,
+        "stock": 0.561381476962031,
+        "frost": 0.951700719588833
+      },
+      {
+        "position": 33,
+        "stock": 0.49063313790828955,
+        "frost": 0.5531179180803505
+      },
+      {
+        "position": 17,
+        "stock": 0.519329514866661,
+        "frost": 0.48948758559998456
+      },
+      {
+        "position": 75,
+        "stock": 0.4400386078429761,
+        "frost": 0.38077879843426754
+      },
+      {
+        "position": 18,
+        "stock": 0.47392794252059783,
+        "frost": 0.45127924633270405
+      },
+      {
+        "position": 111,
+        "stock": 0.5026645468214332,
+        "frost": 0.46791642633508607
+      },
+      {
+        "position": 121,
+        "stock": 0.5426536123910737,
+        "frost": 0.6617365572271339
+      },
+      {
+        "position": 108,
+        "stock": 0.2072412198323518,
+        "frost": 0.1911644011993613
+      },
+      {
+        "position": 96,
+        "stock": 0.4831354745743952,
+        "frost": 0.43650491212490555
+      },
+      {
+        "position": 8,
+        "stock": 0.18663542471774364,
+        "frost": 0.20432942580128283
+      },
+      {
+        "position": 27,
+        "stock": 0.457373663991154,
+        "frost": 0.5156783933726167
+      },
+      {
+        "position": 29,
+        "stock": 0.1865549018847935,
+        "frost": 0.17225133378639837
+      },
+      {
+        "position": 16,
+        "stock": 0.3197784254188624,
+        "frost": 0.345937357126117
+      },
+      {
+        "position": 32,
+        "stock": 0.47021107770077886,
+        "frost": 0.49747768534409664
+      },
+      {
+        "position": 45,
+        "stock": 0.22061328408685402,
+        "frost": 0.2142477220954989
+      },
+      {
+        "position": 55,
+        "stock": 0.1062334284083347,
+        "frost": 0.10680051136645438
+      },
+      {
+        "position": 85,
+        "stock": 0.48612799934896483,
+        "frost": 0.4250544204226519
+      },
+      {
+        "position": 33,
+        "stock": 0.49994212628722107,
+        "frost": 0.5621321392892814
+      },
+      {
+        "position": 69,
+        "stock": 0.14975079545674758,
+        "frost": 0.16139512211461945
+      },
+      {
+        "position": 38,
+        "stock": 0.15580193566220274,
+        "frost": 0.16676336982102177
+      },
+      {
+        "position": 106,
+        "stock": 0.46535482335589784,
+        "frost": 0.43502880056190973
+      },
+      {
+        "position": 16,
+        "stock": 0.0741737958383698,
+        "frost": 0.07080077566863467
+      },
+      {
+        "position": 24,
+        "stock": 0.5228414488885298,
+        "frost": 0.4914769969350049
+      },
+      {
+        "position": 2,
+        "stock": 0.19523890196301885,
+        "frost": 0.18623209218286613
+      },
+      {
+        "position": 21,
+        "stock": 0.4999921312964796,
+        "frost": 0.5621667182212264
+      },
+      {
+        "position": 97,
+        "stock": 0.4999976148675707,
+        "frost": 0.5621733527943898
+      },
+      {
+        "position": 17,
+        "stock": 0.49650948339841705,
+        "frost": 0.5588118869897073
+      }
+    ]
+  },
+  "timed_agreement": {
+    "1": {
+      "requests": 80,
+      "exact": 5,
+      "first_difference_median": 33
+    },
+    "2": {
+      "requests": 80,
+      "exact": 9,
+      "first_difference_median": 37
+    },
+    "4": {
+      "requests": 80,
+      "exact": 80,
+      "first_difference_median": null
+    },
+    "8": {
+      "requests": 80,
+      "exact": 74,
+      "first_difference_median": 66.0
+    },
+    "16": {
+      "requests": 80,
+      "exact": 78,
+      "first_difference_median": 32.5
+    }
+  },
+  "gsm8k": {
+    "problems": 250,
+    "stock_accuracy": 0.96,
+    "frost_accuracy": 0.968,
+    "both": 238,
+    "stock_only": 2,
+    "frost_only": 4,
+    "p_value": 0.6875,
+    "identical_outputs": 76,
+    "concurrency": 2,
+    "tok_s": {
+      "stock": 340.1771201725391,
+      "frost": 360.6759559748943
+    }
+  },
+  "kernels": {
+    "1": {
+      "stock_only": {
+        "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)": 1488,
+        "cudaEventRecord": 64
+      },
+      "frost_only": {
+        "flashinfer_bf16_fma_fc1_0": 1488,
+        "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo87687681_tensorptrbf16gmemo128204876815728647681_tensorptri32gmemo1881_tensorptrf32gmemo1881_tensorptrbf16gmemo1204820481_True_True_2_1": 1488
+      },
+      "errors": []
+    },
+    "2": {
+      "stock_only": {
+        "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> > >(moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, 128, 8, moe::dev::routing::TopKExpertSelect<moe::dev::routing::NoOpPreprocess, moe::dev::routing::SoftmaxPostprocess> >)": 1488,
+        "cudaLaunchKernelExC": 480,
+        "cudaMemsetAsync": 33
+      },
+      "frost_only": {
+        "flashinfer_bf16_fma_fc1_0": 1488,
+        "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo167687681_tensorptrbf16gmemo128204876815728647681_tensorptri32gmemo2881_tensorptrf32gmemo2881_tensorptrbf16gmemo2204820481_True_True_1_1": 1440,
+        "flashinfer_bf16_fma_fc2_kernel__kernel_tensorptrbf16gmemo87687681_tensorptrbf16gmemo128204876815728647681_tensorptri32gmemo1881_tensorptrf32gmemo1881_tensorptrbf16gmemo1204820481_True_True_2_1": 48
+      },
+      "errors": []
+    },
+    "4": {
+      "stock_only": {},
+      "frost_only": {},
+      "errors": []
+    }
+  },
+  "verdict": {
+    "backend_and_graphs": true,
+    "decode_faster_at_cutoff": true,
+    "no_median_below_parity": false,
+    "reproducible_within_deployment": true,
+    "kv_cache_kept": true,
+    "gsm8k_within_noise": true
+  }
+}

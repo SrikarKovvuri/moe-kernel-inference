@@ -183,6 +183,22 @@ def measure(fn, *, device, warmup=20, repetitions=100):
     return result
 
 
+def capture_graph(fn):
+    """Capture one call after side-stream warmup; returns the graph and its static output."""
+    side = torch.cuda.Stream()
+    side.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(side):
+        for _ in range(3):
+            fn()
+    torch.cuda.current_stream().wait_stream(side)
+    graph = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph):
+        out = fn()
+    graph.replay()
+    torch.cuda.synchronize()
+    return graph, out
+
+
 def write_json(path, value):
     """Replace atomically so interrupted runs retain valid completed rows."""
     path = Path(path)
@@ -192,7 +208,9 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def run_case(config, *, tokens, distribution, dtype, device, seed, backend, warmup, repetitions):
+def run_case(
+    config, *, tokens, distribution, dtype, device, seed, backend, warmup, repetitions, graph=False
+):
     routing = synthetic_routing(config, tokens, distribution, seed).to(device)
     weights = ExpertWeights.random(config, seed=seed + 1, dtype=dtype, device=device)
     x = torch.randn(
@@ -225,6 +243,18 @@ def run_case(config, *, tokens, distribution, dtype, device, seed, backend, warm
     cuda = torch.device(device).type == "cuda"
     telemetry_before = gpu_telemetry() if cuda else None
     timing = measure(fn, device=device, warmup=warmup, repetitions=repetitions)
+    graph_timing = None
+    if graph and backend == "triton_grouped" and tokens > 0:
+        captured, out = capture_graph(fn)
+        graph_timing = measure(
+            captured.replay, device=device, warmup=warmup, repetitions=repetitions
+        )
+        graph_timing.update(
+            mode="cuda_graph",
+            allocation_policy="captured pool",
+            output_identical_to_eager=bool(torch.equal(out, fn())),
+        )
+        del captured, out
     result = {
         "config": asdict(config),
         "tokens": tokens,
@@ -251,6 +281,8 @@ def run_case(config, *, tokens, distribution, dtype, device, seed, backend, warm
         "timing": timing,
         "weight_bytes": config.weight_bytes(torch.empty((), dtype=dtype).element_size()),
     }
+    if graph_timing is not None:
+        result["graph_timing"] = graph_timing
     if cuda:
         result.update(gpu_telemetry_before=telemetry_before, gpu_telemetry_after=gpu_telemetry())
     return result
@@ -270,6 +302,12 @@ def main(argv=None):
     p.add_argument("--repetitions", type=int, default=100)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--threads", type=int, default=1)
+    p.add_argument(
+        "--graph",
+        action="store_true",
+        help="also time triton_grouped as a replayed CUDA graph; the PyTorch loop syncs "
+        "with the host and cannot be captured",
+    )
     p.add_argument("--output", type=Path, default=Path("runs/baseline.json"))
     args = p.parse_args(argv)
     if min(args.tokens) < 0 or args.warmup < 0 or args.repetitions < 1 or args.threads < 1:
@@ -279,6 +317,8 @@ def main(argv=None):
         p.error("baseline timing supports CPU or CUDA")
     if "triton_grouped" in args.backends and device.type != "cuda":
         p.error("triton_grouped requires CUDA")
+    if args.graph and device.type != "cuda":
+        p.error("--graph requires CUDA")
     if device.type == "cuda" and not torch.cuda.is_available():
         p.error("CUDA is unavailable; use --device cpu --backends torch for logic validation")
     torch.set_num_threads(args.threads)
@@ -307,12 +347,18 @@ def main(argv=None):
                         backend=backend,
                         warmup=args.warmup,
                         repetitions=args.repetitions,
+                        graph=args.graph,
                     )
                     report["results"].append(result)
                     write_json(args.output, report)
+                    graph_text = ""
+                    if "graph_timing" in result:
+                        graph_ms = result["graph_timing"]["cuda_event"]["median_ms"]
+                        graph_text = f", {graph_ms:.4f} ms CUDA graph"
                     print(
                         f"{backend} T={tokens} {distribution}: "
-                        f"{result['timing']['wall']['median_ms']:.4f} ms wall; correctness passed",
+                        f"{result['timing']['wall']['median_ms']:.4f} ms wall{graph_text}; "
+                        "correctness passed",
                         flush=True,
                     )
     except Exception as exc:

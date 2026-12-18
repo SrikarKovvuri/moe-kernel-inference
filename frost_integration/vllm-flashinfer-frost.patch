@@ -1,0 +1,1118 @@
+diff --git a/docs/design/moe_kernel_features.md b/docs/design/moe_kernel_features.md
+index 02d66bf83f..42868ebbca 100644
+--- a/docs/design/moe_kernel_features.md
++++ b/docs/design/moe_kernel_features.md
+@@ -108,6 +108,7 @@ To be used with a particular `FusedMoEPrepareAndFinalizeModular` subclass, MoE k
+ | flashinfer | standard | nvfp4,</br>fp8 | T | <sup>5</sup> | N | Y | [`FlashInferExperts`][vllm.model_executor.layers.fused_moe.experts.flashinfer_cutlass_moe.FlashInferExperts] |
+ | flashinfer cutedsl (batched) | batched | nvfp4,</br>mxfp8 | G(16),G(32) | silu | <sup>6</sup> | Y | [`FlashInferCuteDSLBatchedExperts`][vllm.model_executor.layers.fused_moe.experts.flashinfer_cutedsl_batched_moe.FlashInferCuteDSLBatchedExperts] |
+ | flashinfer cutedsl (SM90) | standard | N/A | N/A | silu, gelu_tanh,</br>swigluoai,</br>situ,</br>relu2_no_mul | N | Y | [`FlashInferCuteDSLSm90Experts`][vllm.model_executor.layers.fused_moe.experts.flashinfer_cutedsl_sm90_moe.FlashInferCuteDSLSm90Experts] |
++| flashinfer frost (SM90) | standard | N/A | N/A | silu | N | Y | [`FlashInferFrostExperts`][vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe.FlashInferFrostExperts] |
+ | gpt oss triton | standard | N/A | N/A | <sup>5</sup> | Y | Y | [`triton_kernel_fused_experts`][vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.triton_kernel_fused_experts],</br>[`OAITritonExperts`][vllm.model_executor.layers.fused_moe.experts.gpt_oss_triton_kernels_moe.OAITritonExperts] |
+ | marlin | standard,</br>batched | <sup>3</sup> / N/A | <sup>3</sup> / N/A | silu,</br>swigluoai | Y | Y | [`fused_marlin_moe`][vllm.model_executor.layers.fused_moe.experts.marlin_moe.fused_marlin_moe],</br>[`MarlinExperts`][vllm.model_executor.layers.fused_moe.experts.marlin_moe.MarlinExperts],</br>[`BatchedMarlinExperts`][vllm.model_executor.layers.fused_moe.experts.marlin_moe.BatchedMarlinExperts] |
+ | trtllm | standard | mxfp4,</br>nvfp4 | G(16),G(32) | <sup>7</sup> | N | Y | [`TrtLlmMxfp4ExpertsMonolithic`][vllm.model_executor.layers.fused_moe.experts.trtllm_mxfp4_moe.TrtLlmMxfp4ExpertsMonolithic],</br>[`TrtLlmMxfp4ExpertsModular`][vllm.model_executor.layers.fused_moe.experts.trtllm_mxfp4_moe.TrtLlmMxfp4ExpertsModular],</br>[`TrtLlmNvFp4ExpertsMonolithic`][vllm.model_executor.layers.fused_moe.experts.trtllm_nvfp4_moe.TrtLlmNvFp4ExpertsMonolithic],</br>[`TrtLlmNvfp4ExpertsModular`][vllm.model_executor.layers.fused_moe.experts.trtllm_nvfp4_moe.TrtLlmNvFp4ExpertsModular] |
+diff --git a/tests/kernels/moe/test_flashinfer_frost_moe.py b/tests/kernels/moe/test_flashinfer_frost_moe.py
+new file mode 100644
+index 0000000000..b0bb1ac5f0
+--- /dev/null
++++ b/tests/kernels/moe/test_flashinfer_frost_moe.py
+@@ -0,0 +1,399 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""Tests for the FlashInfer Frost unquantized (bf16) MoE on SM90, which runs
++small batches on Frost and larger ones on the SM90 CuTe-DSL experts, both
++reading one copy of the CuTe-DSL weights."""
++
++from types import SimpleNamespace
++
++import pytest
++import torch
++
++from vllm.config import ParallelConfig, VllmConfig, set_current_vllm_config
++from vllm.model_executor.layers.fused_moe.activation import MoEActivation
++from vllm.model_executor.layers.fused_moe.config import (
++    FusedMoEConfig,
++    FusedMoEParallelConfig,
++    FusedMoEQuantConfig,
++    RoutingMethodType,
++)
++from vllm.model_executor.layers.fused_moe.experts.flashinfer_cutedsl_sm90_moe import (
++    FlashInferCuteDSLSm90Experts,
++)
++from vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe import (
++    FlashInferFrostExperts,
++    FrostDecodePath,
++)
++from vllm.model_executor.layers.fused_moe.oracle.unquantized import (
++    UnquantizedMoeBackend,
++    convert_to_unquantized_kernel_format,
++    make_unquantized_moe_kernel,
++)
++from vllm.model_executor.layers.fused_moe.router.fused_topk_router import fused_topk
++from vllm.platforms import current_platform
++from vllm.utils.flashinfer import has_flashinfer_frost_moe
++from vllm.utils.torch_utils import set_random_seed
++
++if not has_flashinfer_frost_moe() or not current_platform.is_device_capability(90):
++    pytest.skip(
++        "Requires FlashInfer Frost MoE with grouped up/gate rows on SM90",
++        allow_module_level=True,
++    )
++
++pytestmark = pytest.mark.usefixtures("vllm_config", "workspace_init")
++
++_MAX_TOKENS_ENV = "VLLM_FLASHINFER_FROST_MAX_TOKENS"
++
++# (e, topk, k, n)
++_SHAPES = [
++    pytest.param(8, 2, 512, 256, id="small"),
++    pytest.param(64, 8, 2048, 1024, id="olmoe"),
++    pytest.param(128, 8, 2048, 768, id="qwen3-30b-a3b"),
++    pytest.param(256, 8, 2048, 512, id="qwen3.5-35b-a3b"),
++]
++
++
++@pytest.fixture
++def vllm_config():
++    with set_current_vllm_config(
++        VllmConfig(parallel_config=ParallelConfig(pipeline_parallel_size=1))
++    ):
++        yield
++
++
++def _make_moe_config(e: int, topk: int, k: int, n: int) -> FusedMoEConfig:
++    return FusedMoEConfig(
++        num_experts=e,
++        experts_per_token=topk,
++        hidden_dim=k,
++        intermediate_size=n,
++        num_local_experts=e,
++        num_logical_experts=e,
++        activation=MoEActivation.SILU,
++        device="cuda",
++        moe_parallel_config=FusedMoEParallelConfig.make_no_parallel(),
++        in_dtype=torch.bfloat16,
++        routing_method=RoutingMethodType.TopK,
++        max_num_tokens=128,
++    )
++
++
++def _random_moe_inputs(m, n, k, e, topk):
++    """`(hidden_states, w13, w2, topk_weights, topk_ids)`, weights in the
++    checkpoint `[gate; up]` layout."""
++    hidden_states = torch.randn((m, k), device="cuda", dtype=torch.bfloat16) / 10
++    hidden_states *= (512 / k) ** 0.5
++    w13 = torch.randn((e, 2 * n, k), device="cuda", dtype=torch.bfloat16) / 15
++    w2 = torch.randn((e, k, n), device="cuda", dtype=torch.bfloat16) / 15
++    score = torch.randn((m, e), device="cuda", dtype=torch.bfloat16)
++    topk_weights, topk_ids, _ = fused_topk(hidden_states, score, topk, renormalize=True)
++    return hidden_states, w13, w2, topk_weights, topk_ids
++
++
++def _reference(a, w13, w2, topk_weights, topk_ids) -> torch.Tensor:
++    """fp32 SwiGLU experts with the kernels' bf16 hand-off of the activated
++    intermediate."""
++    m, topk = topk_ids.shape
++    n = w2.shape[2]
++    x = a.view(m, 1, -1).repeat(1, topk, 1).reshape(m * topk, -1).float()
++    flat_ids = topk_ids.reshape(-1)
++    out = torch.zeros(m * topk, w2.shape[1], dtype=torch.float32, device=a.device)
++    for expert in flat_ids.unique().tolist():
++        mask = flat_ids == expert
++        gemm1 = x[mask] @ w13[expert].float().T
++        h = torch.nn.functional.silu(gemm1[:, :n]) * gemm1[:, n:]
++        out[mask] = h.to(a.dtype).float() @ w2[expert].float().T
++    return (out.view(m, topk, -1) * topk_weights.view(m, topk, 1).float()).sum(dim=1)
++
++
++def _make_kernel(moe_config: FusedMoEConfig, w13: torch.Tensor, w2: torch.Tensor):
++    """Oracle-built kernel plus the converted weights it reads; loading
++    compiles Frost for every batch size up to the cutoff."""
++    backend = UnquantizedMoeBackend.FLASHINFER_FROST
++    w13, w2 = convert_to_unquantized_kernel_format(
++        backend, moe_config, w13.clone(), w2.clone()
++    )
++    kernel = make_unquantized_moe_kernel(
++        FusedMoEQuantConfig.make(), moe_config, backend, FlashInferFrostExperts
++    )
++    kernel.fused_experts.process_weights_after_loading(
++        SimpleNamespace(w13_weight=w13, w2_weight=w2)
++    )
++    return kernel, w13, w2
++
++
++def _apply(
++    kernel,
++    w13,
++    w2,
++    a,
++    topk_weights,
++    topk_ids,
++    apply_router_weight_on_input: bool = False,
++) -> torch.Tensor:
++    output = kernel.apply(
++        hidden_states=a,
++        w1=w13,
++        w2=w2,
++        topk_weights=topk_weights,
++        topk_ids=topk_ids,
++        activation=MoEActivation.SILU,
++        global_num_experts=w13.shape[0],
++        expert_map=None,
++        apply_router_weight_on_input=apply_router_weight_on_input,
++    )
++    assert isinstance(output, torch.Tensor)
++    return output
++
++
++def _record_paths(monkeypatch, run_cutedsl: bool = True) -> list[tuple[str, int]]:
++    """Log `("frost" | "cutedsl", num_tokens)` for every kernel call."""
++    calls: list[tuple[str, int]] = []
++    run_frost = FrostDecodePath.run
++    cutedsl_apply = FlashInferCuteDSLSm90Experts.apply
++
++    def frost(self, output, hidden_states, *args):
++        calls.append(("frost", hidden_states.shape[0]))
++        return run_frost(self, output, hidden_states, *args)
++
++    def cutedsl(self, output, hidden_states, *args):
++        calls.append(("cutedsl", hidden_states.shape[0]))
++        if run_cutedsl:
++            return cutedsl_apply(self, output, hidden_states, *args)
++
++    monkeypatch.setattr(FrostDecodePath, "run", frost)
++    monkeypatch.setattr(FlashInferCuteDSLSm90Experts, "apply", cutedsl)
++    return calls
++
++
++@pytest.mark.parametrize("m", [1, 2, 3, 4, 5, 8, 16, 64])
++@pytest.mark.parametrize("e,topk,k,n", _SHAPES)
++@torch.inference_mode()
++def test_flashinfer_frost_moe(monkeypatch, m, e, topk, k, n):
++    """Batches up to the cutoff run Frost, larger ones CuTe-DSL; both match
++    the fp32 reference."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    set_random_seed(7)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    calls = _record_paths(monkeypatch)
++    output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
++    assert calls == [("frost" if m <= 8 else "cutedsl", m)]
++    torch.testing.assert_close(
++        output.float(),
++        _reference(a, w13, w2, topk_weights, topk_ids),
++        atol=2e-2,
++        rtol=2e-2,
++    )
++
++
++@pytest.mark.parametrize("m", [1, 4, 8])
++@torch.inference_mode()
++def test_flashinfer_frost_moe_agrees_with_cutedsl(monkeypatch, m):
++    """Frost and CuTe-DSL read the same converted weights."""
++    e, topk, k, n = 64, 8, 2048, 1024
++    set_random_seed(13)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    outputs = {}
++    for max_tokens in ("8", "0"):
++        monkeypatch.setenv(_MAX_TOKENS_ENV, max_tokens)
++        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++        outputs[max_tokens] = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
++    torch.testing.assert_close(
++        outputs["8"].float(), outputs["0"].float(), atol=2e-2, rtol=2e-2
++    )
++
++
++@torch.inference_mode()
++def test_flashinfer_frost_moe_shares_weights_and_output(monkeypatch):
++    """Frost registers the CuTe-DSL tensors themselves, without a copy, and
++    writes the layer output in place."""
++    from flashinfer.fused_moe import MoEWeightPack
++
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    m, e, topk, k, n = 2, 128, 8, 2048, 768
++    set_random_seed(11)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    before = torch.accelerator.memory_allocated()
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    added = torch.accelerator.memory_allocated() - before
++    # The converted weights themselves; loading keeps no second copy.
++    assert added < w13_k.nbytes + w2_k.nbytes + (w13_k.nbytes + w2_k.nbytes) // 8
++
++    views = []
++    prepare_for = MoEWeightPack.prepare_for
++
++    def record(self, key, view):
++        views.append(view)
++        return prepare_for(self, key, view)
++
++    monkeypatch.setattr(MoEWeightPack, "prepare_for", record)
++    frost = kernel.fused_experts.frost
++    layer = frost._moe_layer()
++    results = []
++
++    def spy(act, weights):
++        result = layer(act, weights)
++        results.append((result, act.output))
++        return result
++
++    monkeypatch.setattr(frost, "_layer", spy)
++    output = torch.empty_like(a)
++    frost.run(output, a, w13_k, w2_k, topk_weights, topk_ids, False)
++    assert views[0]["w1_weight"].data_ptr() == w13_k.data_ptr()
++    assert views[0]["w2_weight"].data_ptr() == w2_k.data_ptr()
++    assert views[0]["gated_weight_group_size"] == 32
++    result, buffer = results[0]
++    assert buffer is output and result.data_ptr() == output.data_ptr()
++    torch.testing.assert_close(
++        output.float(),
++        _reference(a, w13, w2, topk_weights, topk_ids),
++        atol=2e-2,
++        rtol=2e-2,
++    )
++
++
++@pytest.mark.parametrize("max_tokens,m,expected", [(4, 4, "frost"), (4, 5, "cutedsl")])
++@torch.inference_mode()
++def test_flashinfer_frost_moe_cutoff(monkeypatch, max_tokens, m, expected):
++    """`VLLM_FLASHINFER_FROST_MAX_TOKENS` moves the Frost/CuTe-DSL boundary;
++    outside autotuning no other batch size runs."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, str(max_tokens))
++    e, topk, k, n = 64, 8, 2048, 1024
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    assert kernel.fused_experts.frost.max_tokens == max_tokens
++    calls = _record_paths(monkeypatch)
++    _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
++    assert calls == [(expected, m)]
++
++
++@torch.inference_mode()
++def test_flashinfer_frost_moe_autotune_tunes_every_frost_size(monkeypatch):
++    """The autotuning forward runs at the largest batch, which CuTe-DSL
++    handles; it must also run Frost at every size up to the cutoff, since
++    Frost tunes per exact token count."""
++    from flashinfer.autotuner import autotune
++
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "4")
++    m, e, topk, k, n = 64, 64, 8, 2048, 1024
++    set_random_seed(17)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    calls = _record_paths(monkeypatch)
++    with autotune(True):
++        output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
++    assert calls == [("frost", t) for t in range(1, 5)] + [("cutedsl", m)]
++    torch.testing.assert_close(
++        output.float(),
++        _reference(a, w13, w2, topk_weights, topk_ids),
++        atol=2e-2,
++        rtol=2e-2,
++    )
++
++
++@pytest.mark.parametrize("m", [1, 3, 8])
++@torch.inference_mode()
++def test_flashinfer_frost_moe_cuda_graph(monkeypatch, m):
++    """Loading compiles Frost, so a graph captured before any other Frost call
++    replays Frost on refilled inputs."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    e, topk, k, n = 128, 8, 2048, 768
++    set_random_seed(19)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    # A CuTe-DSL batch sizes the modular kernel's workspace outside capture.
++    large = _random_moe_inputs(16, n, k, e, topk)
++    _apply(kernel, w13_k, w2_k, large[0], large[3], large[4])
++    torch.accelerator.synchronize()
++    calls = _record_paths(monkeypatch)
++    graph = torch.cuda.CUDAGraph()
++    with torch.cuda.graph(graph):
++        output = _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids)
++    assert calls == [("frost", m)]
++    fresh_a, _, _, fresh_weights, fresh_ids = _random_moe_inputs(m, n, k, e, topk)
++    a.copy_(fresh_a)
++    topk_weights.copy_(fresh_weights)
++    topk_ids.copy_(fresh_ids)
++    graph.replay()
++    torch.accelerator.synchronize()
++    torch.testing.assert_close(
++        output.float(),
++        _reference(fresh_a, w13, w2, fresh_weights, fresh_ids),
++        atol=2e-2,
++        rtol=2e-2,
++    )
++
++
++@torch.inference_mode()
++def test_flashinfer_frost_moe_unwarmed_capture_runs_cutedsl(monkeypatch):
++    """Frost cannot compile while a graph is captured; a Frost path that was
++    never warmed up leaves captured small batches to CuTe-DSL."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    monkeypatch.setattr(FrostDecodePath, "warm", lambda self, w1, w2: None)
++    m, e, topk, k, n = 2, 64, 8, 2048, 1024
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    experts = kernel.fused_experts
++    assert not experts.frost.is_warm
++    calls = _record_paths(monkeypatch, run_cutedsl=False)
++    monkeypatch.setattr(torch.cuda, "is_current_stream_capturing", lambda: True)
++    experts.apply(
++        torch.empty_like(a),
++        a,
++        w13_k,
++        w2_k,
++        topk_weights,
++        topk_ids,
++        MoEActivation.SILU,
++        e,
++        None,
++        None,
++        None,
++        None,
++        None,
++        None,
++        False,
++    )
++    assert calls == [("cutedsl", m)]
++
++
++@torch.inference_mode()
++def test_flashinfer_frost_moe_is_deterministic(monkeypatch):
++    """Frost combines the top-k routes in a fixed order, so repeated runs are
++    bitwise identical."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    e, topk, k, n = 128, 8, 2048, 768
++    set_random_seed(23)
++    for m in range(1, 9):
++        a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++        kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++        outputs = [
++            _apply(kernel, w13_k, w2_k, a, topk_weights, topk_ids).clone()
++            for _ in range(5)
++        ]
++        for output in outputs[1:]:
++            assert torch.equal(output, outputs[0])
++
++
++@torch.inference_mode()
++def test_flashinfer_frost_moe_router_weight_on_input(monkeypatch):
++    """With the router weights applied to the input (top-1, e.g. Llama 4),
++    Frost combines with unit scales."""
++    monkeypatch.setenv(_MAX_TOKENS_ENV, "8")
++    m, e, topk, k, n = 4, 8, 1, 512, 256
++    set_random_seed(5)
++    a, w13, w2, topk_weights, topk_ids = _random_moe_inputs(m, n, k, e, topk)
++    kernel, w13_k, w2_k = _make_kernel(_make_moe_config(e, topk, k, n), w13, w2)
++    output = _apply(
++        kernel,
++        w13_k,
++        w2_k,
++        a,
++        topk_weights,
++        topk_ids,
++        apply_router_weight_on_input=True,
++    )
++    weighted_a = (a * topk_weights).to(a.dtype)
++    reference = _reference(weighted_a, w13, w2, torch.ones_like(topk_weights), topk_ids)
++    torch.testing.assert_close(output.float(), reference, atol=2e-2, rtol=2e-2)
+diff --git a/tests/kernels/moe/test_unquantized_backend_selection.py b/tests/kernels/moe/test_unquantized_backend_selection.py
+index 9a79366314..691257ccfe 100644
+--- a/tests/kernels/moe/test_unquantized_backend_selection.py
++++ b/tests/kernels/moe/test_unquantized_backend_selection.py
+@@ -819,3 +819,149 @@ def test_flashinfer_cutedsl_sm90_backend_parallel_fallback(
+             return
+         selected_backend, _ = select_unquantized_moe_backend(moe_config=moe_config)
+     assert selected_backend == expected
++
++
++def _patch_frost_hopper_platform(has_frost_moe: bool = True):
++    frost = "vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe."
++    return (
++        *_patch_hopper_cuda_platform(),
++        patch.object(
++            current_platform,
++            "is_device_capability",
++            side_effect=lambda capability, device_id=0: capability in (90, (9, 0)),
++        ),
++        patch(frost + "has_flashinfer_frost_moe", return_value=has_frost_moe),
++    )
++
++
++@pytest.mark.parametrize(
++    (
++        "moe_backend",
++        "in_dtype",
++        "intermediate_size",
++        "tp_size",
++        "has_frost_moe",
++        "expected",
++        "error",
++    ),
++    [
++        (
++            "flashinfer_frost",
++            torch.bfloat16,
++            1024,
++            1,
++            True,
++            UnquantizedMoeBackend.FLASHINFER_FROST,
++            None,
++        ),
++        # Opt-in only: the Hopper default stays CuTe-DSL.
++        (
++            "auto",
++            torch.bfloat16,
++            1024,
++            1,
++            True,
++            UnquantizedMoeBackend.FLASHINFER_CUTEDSL,
++            None,
++        ),
++        ("flashinfer_frost", torch.float16, 1024, 1, True, None, "torch.float16"),
++        ("flashinfer_frost", torch.bfloat16, 96, 1, True, None, "divisible by 128"),
++        ("flashinfer_frost", torch.bfloat16, 1024, 2, True, None, "parallel config"),
++        # FlashInfer without grouped up/gate rows cannot share CuTe-DSL weights.
++        ("flashinfer_frost", torch.bfloat16, 1024, 1, False, None, "current device"),
++    ],
++)
++def test_select_flashinfer_frost_backend(
++    moe_backend, in_dtype, intermediate_size, tp_size, has_frost_moe, expected, error
++):
++    """`--moe-backend flashinfer_frost` selects Frost for single-rank bf16
++    layers with a 128-aligned intermediate size and raises otherwise."""
++    with contextlib.ExitStack() as stack:
++        for p in _patch_frost_hopper_platform(has_frost_moe):
++            stack.enter_context(p)
++        moe_config = make_dummy_moe_config(
++            num_experts=64,
++            experts_per_token=8,
++            hidden_dim=2048,
++            intermediate_size=intermediate_size,
++            in_dtype=in_dtype,
++        )
++        moe_config.moe_backend = moe_backend
++        moe_config.moe_parallel_config.tp_size = tp_size
++        if error is not None:
++            with pytest.raises(ValueError, match=error):
++                select_unquantized_moe_backend(moe_config=moe_config)
++            return
++        selected_backend, experts_cls = select_unquantized_moe_backend(
++            moe_config=moe_config
++        )
++    assert selected_backend == expected
++    if expected == UnquantizedMoeBackend.FLASHINFER_FROST:
++        assert experts_cls.__name__ == "FlashInferFrostExperts"
++
++
++@pytest.mark.parametrize(
++    ("num_experts", "intermediate_size", "override", "expected"),
++    [
++        (64, 1024, None, 1),  # OLMoE-1B-7B
++        (128, 768, None, 2),  # Qwen3-30B-A3B
++        (256, 512, None, 3),  # Qwen3.5-35B-A3B
++        (8, 1024, None, 0),
++        (256, 2048, None, 0),  # DeepSeek-V3
++        (8, 14336, None, 0),  # Mixtral-8x7B
++        (64, 1024, "8", 8),
++        (64, 1024, "12", 8),
++        (8, 14336, "2", 2),
++        (64, 1024, "0", 0),
++        (64, 1024, "-1", 0),
++    ],
++)
++def test_flashinfer_frost_max_tokens(
++    monkeypatch, num_experts, intermediate_size, override, expected
++):
++    """The Frost cutoff shrinks with fewer or larger experts, is 0 for
++    unmeasured expert shapes and is clamped to 0-8 when set through
++    `VLLM_FLASHINFER_FROST_MAX_TOKENS`."""
++    from vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe import (
++        frost_max_tokens,
++    )
++
++    if override is None:
++        monkeypatch.delenv("VLLM_FLASHINFER_FROST_MAX_TOKENS", raising=False)
++    else:
++        monkeypatch.setenv("VLLM_FLASHINFER_FROST_MAX_TOKENS", override)
++    moe_config = make_dummy_moe_config(
++        num_experts=num_experts, intermediate_size=intermediate_size
++    )
++    assert frost_max_tokens(moe_config) == expected
++
++
++def test_flashinfer_frost_shares_cutedsl_weight_layout():
++    """`flashinfer_frost` converts the checkpoint exactly as CuTe-DSL does,
++    into the `[up G | gate G]` rows its FlashInfer weight view declares."""
++    from vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe import (
++        CUTEDSL_GATE_UP_GROUP,
++    )
++    from vllm.model_executor.layers.fused_moe.oracle.unquantized import (
++        convert_to_unquantized_kernel_format,
++    )
++
++    e, k, n, g = 3, 16, 256, CUTEDSL_GATE_UP_GROUP
++    moe_config = make_dummy_moe_config(num_experts=e, hidden_dim=k, intermediate_size=n)
++    gate, up = torch.randn(e, n, k), torch.randn(e, n, k)
++    w2 = torch.randn(e, k, n)
++    converted = {
++        backend: convert_to_unquantized_kernel_format(
++            backend, moe_config, torch.cat([gate, up], dim=1), w2.clone()
++        )
++        for backend in (
++            UnquantizedMoeBackend.FLASHINFER_FROST,
++            UnquantizedMoeBackend.FLASHINFER_CUTEDSL,
++        )
++    }
++    w13, frost_w2 = converted[UnquantizedMoeBackend.FLASHINFER_FROST]
++    cutedsl_w13, cutedsl_w2 = converted[UnquantizedMoeBackend.FLASHINFER_CUTEDSL]
++    blocks = (up.view(e, n // g, g, k), gate.view(e, n // g, g, k))
++    assert torch.equal(w13, torch.stack(blocks, dim=2).view(e, 2 * n, k))
++    assert torch.equal(w13, cutedsl_w13)
++    assert torch.equal(frost_w2, cutedsl_w2)
+diff --git a/vllm/config/kernel.py b/vllm/config/kernel.py
+index ece82e7fc3..82d13a150a 100644
+--- a/vllm/config/kernel.py
++++ b/vllm/config/kernel.py
+@@ -140,6 +140,7 @@ InTreeMoEBackend = Literal[
+     "flashinfer_trtllm",
+     "flashinfer_cutlass",
+     "flashinfer_cutedsl",
++    "flashinfer_frost",
+     "flashinfer_moe_ep_cutedsl",
+     "flashinfer_b12x",
+     "b12x",
+@@ -465,6 +466,10 @@ class KernelConfig:
+     - "flashinfer_cutedsl": Use FlashInfer with CuteDSL kernels (NVFP4, and
+       MXFP8 with `--all2all-backend deepep_low_latency` or `nixl_ep`, on
+       Blackwell; unquantized bf16/fp16 on Hopper)
++    - "flashinfer_frost": Use FlashInfer's Frost low-latency kernels for
++      small unquantized bf16 batches on Hopper, and the "flashinfer_cutedsl"
++      kernels, which share its weights, for larger ones (cutoff:
++      `VLLM_FLASHINFER_FROST_MAX_TOKENS`)
+     - "flashinfer_moe_ep_cutedsl": Use FlashInfer's CuTeDSL MoE-EP
+       mega-kernel with NVFP4 or MXFP4 weights on Blackwell (SM100/SM103,
+       where MXFP4 checkpoints are requantized to NVFP4 at load, or SM107,
+diff --git a/vllm/envs.py b/vllm/envs.py
+index 0edb0dbd1b..6e4bd9e0c6 100644
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -250,6 +250,7 @@ if TYPE_CHECKING:
+     VLLM_FLASHINFER_ALLREDUCE_BACKEND: Literal["auto", "trtllm", "mnnvl"] = "auto"
+     VLLM_FLASHINFER_WORKSPACE_BUFFER_SIZE: int = 394 * 1024 * 1024
+     VLLM_FLASHINFER_MOE_A2A_LOW_PRECISION_COMBINE: bool = False
++    VLLM_FLASHINFER_FROST_MAX_TOKENS: int | None = None
+     VLLM_XGRAMMAR_CACHE_MB: int = 512
+     VLLM_REGEX_COMPILATION_TIMEOUT_S: int = 5
+     VLLM_MSGPACK_ZERO_COPY_THRESHOLD: int = 256
+@@ -2050,6 +2051,12 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     "VLLM_FLASHINFER_MOE_A2A_LOW_PRECISION_COMBINE": lambda: bool(
+         int(os.getenv("VLLM_FLASHINFER_MOE_A2A_LOW_PRECISION_COMBINE", "0"))
+     ),
++    # `--moe-backend flashinfer_frost` only: the largest batch (0-8 tokens)
++    # that runs the Frost kernels; larger batches run FlashInfer CuTe-DSL, and
++    # 0 runs CuTe-DSL throughout. Unset picks a cutoff from the expert shape.
++    "VLLM_FLASHINFER_FROST_MAX_TOKENS": lambda: maybe_convert_int(
++        os.environ.get("VLLM_FLASHINFER_FROST_MAX_TOKENS")
++    ),
+     # Control the maximum number of tokens per expert supported by the
+     # NVFP4 MoE CUTLASS Kernel. This value is used to create a buffer for
+     # the blockscale tensor of activations NVFP4 Quantization.
+diff --git a/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py b/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py
+new file mode 100644
+index 0000000000..e4e8dcde71
+--- /dev/null
++++ b/vllm/model_executor/layers/fused_moe/experts/flashinfer_frost_moe.py
+@@ -0,0 +1,388 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""FlashInfer SM90 CuTe-DSL MoE experts that run small unquantized batches on
++FlashInfer's Frost low-latency kernels.
++
++Frost (`FrostLowLatencyConfig`) runs routed experts with CUDA-core FMA
++kernels, which beat the tensor-core grouped GEMMs while only a few tokens are
++routed; it accepts at most eight tokens per call. Batches up to the cutoff run
++Frost, and every other batch runs `FlashInferCuteDSLSm90Experts` unchanged.
++Both read one copy of the weights: Frost reads the CuTe-DSL conversion's
++32-row up/gate interleave in place (FlashInfer's `gated_weight_group_size`
++weight-view field), so nothing is converted or duplicated at run time.
++
++`FrostDecodePath` holds everything Frost-specific, so the CuTe-DSL experts
++could own it directly if Frost becomes an option of that backend.
++
++Frost tunes its tactics per exact token count. FlashInfer autotuning runs one
++dummy forward at the largest batch; during it every Frost batch size is tuned
++before CuTe-DSL runs the batch. Loading the weights also compiles Frost for
++every batch size up to the cutoff, so CUDA graphs captured without
++autotuning replay it as well.
++"""
++
++import torch
++
++import vllm.envs as envs
++import vllm.model_executor.layers.fused_moe.modular_kernel as mk
++from vllm.logger import init_logger
++from vllm.model_executor.layers.fused_moe.activation import MoEActivation
++from vllm.model_executor.layers.fused_moe.config import (
++    FusedMoEConfig,
++    FusedMoEParallelConfig,
++    FusedMoEQuantConfig,
++)
++from vllm.model_executor.layers.fused_moe.experts.flashinfer_cutedsl_sm90_moe import (
++    FlashInferCuteDSLSm90Experts,
++)
++from vllm.model_executor.layers.quantization.utils.quant_utils import QuantKey
++from vllm.platforms import current_platform
++from vllm.utils.flashinfer import has_flashinfer_frost_moe, is_flashinfer_autotuning
++
++logger = init_logger(__name__)
++
++# Frost's largest admitted batch; tactics are tuned for every size up to it.
++FROST_TOKEN_LIMIT = 8
++# Frost requires H divisible by 128 and pads I to 128; an aligned I lets it
++# read the CuTe-DSL weights, whose I is unpadded, in place.
++_FROST_ALIGNMENT = 128
++_FROST_MAX_TOP_K = 32
++_FROST_BACKEND_KEY = "frost_low_latency"
++# Rows per up/gate block of `interleave_w13_up_gate_for_flashinfer_cutedsl_sm90`.
++CUTEDSL_GATE_UP_GROUP = 32
++
++
++def frost_max_tokens(moe_config: FusedMoEConfig) -> int:
++    """Largest batch that runs Frost rather than the CuTe-DSL experts.
++
++    Frost reads an expert's weights once per token routed to it, so its lead
++    shrinks as tokens start sharing experts: sooner with fewer or larger
++    experts, and sooner when decode tokens agree on their experts. Each cutoff
++    is the largest batch up to which Frost beat CuTe-DSL by at least 5% at
++    every size in repeated H100 layer benchmarks (OLMoE-1B-7B, Qwen3-30B-A3B,
++    Qwen3.5-35B-A3B, the last also on recorded decode routing); unmeasured
++    expert shapes run CuTe-DSL throughout.
++    `VLLM_FLASHINFER_FROST_MAX_TOKENS` overrides them.
++    """
++    override = envs.VLLM_FLASHINFER_FROST_MAX_TOKENS
++    if override is not None:
++        return max(0, min(override, FROST_TOKEN_LIMIT))
++    if moe_config.intermediate_size_per_partition <= 1024:
++        if moe_config.num_experts >= 256:
++            return 3
++        if moe_config.num_experts >= 128:
++            return 2
++        if moe_config.num_experts >= 64:
++            return 1
++    return 0
++
++
++class FrostDecodePath:
++    """FlashInfer Frost for batches of up to `max_tokens` tokens, reading the
++    SM90 CuTe-DSL weight layout in place. Its owner runs every other batch."""
++
++    @staticmethod
++    def unsupported_reason(moe_config: FusedMoEConfig) -> str | None:
++        """Why Frost cannot serve the layer, or `None` if it can."""
++        parallel = moe_config.moe_parallel_config
++        if moe_config.in_dtype != torch.bfloat16:
++            return f"kernel does not support {moe_config.in_dtype} activations"
++        if moe_config.activation != MoEActivation.SILU or not moe_config.is_act_and_mul:
++            return f"kernel does not support {moe_config.activation} activation"
++        if moe_config.has_bias:
++            return "kernel does not support expert biases"
++        if moe_config.swiglu_limit is not None:
++            return "kernel does not support a SwiGLU clamp limit"
++        if moe_config.intermediate_size_per_partition % _FROST_ALIGNMENT:
++            return (
++                "kernel requires an intermediate size divisible by "
++                f"{_FROST_ALIGNMENT}, got "
++                f"{moe_config.intermediate_size_per_partition}"
++            )
++        if moe_config.hidden_dim % _FROST_ALIGNMENT:
++            return f"kernel does not support {moe_config.hidden_dim} hidden dim"
++        if moe_config.experts_per_token > _FROST_MAX_TOP_K:
++            return f"kernel supports top-k up to {_FROST_MAX_TOP_K}"
++        if (
++            parallel.tp_size != 1
++            or parallel.ep_size != 1
++            or parallel.dp_size != 1
++            or moe_config.num_local_experts != moe_config.num_experts
++        ):
++            return f"kernel does not support parallel config {parallel}"
++        return None
++
++    def __init__(self, moe_config: FusedMoEConfig, max_tokens: int):
++        self.moe_config = moe_config
++        self.max_tokens = max_tokens
++        self._layer = None
++        self._warm = False
++
++    def handles(self, num_tokens: int) -> bool:
++        return 0 < num_tokens <= self.max_tokens
++
++    @property
++    def is_warm(self) -> bool:
++        return self._warm
++
++    def _moe_layer(self):
++        if self._layer is None:
++            from flashinfer.fused_moe import (
++                BackendOptions,
++                ExpertConfig,
++                FrostLowLatencyConfig,
++                MoEConfig,
++                MoELayer,
++                QuantConfig,
++                RoutingConfig,
++                SwiGLU,
++            )
++
++            num_experts = self.moe_config.num_experts
++            self._layer = MoELayer(
++                MoEConfig(
++                    routing=RoutingConfig(
++                        num_experts=num_experts,
++                        top_k=self.moe_config.experts_per_token,
++                    ),
++                    quant=QuantConfig(),
++                    experts=ExpertConfig(
++                        intermediate_size=self.moe_config.intermediate_size_per_partition,
++                        local_num_experts=num_experts,
++                        local_expert_offset=0,
++                        num_fused_shared_experts=0,
++                    ),
++                    activation=SwiGLU(),
++                    backend=BackendOptions(
++                        candidates=(
++                            FrostLowLatencyConfig(max_num_tokens=FROST_TOKEN_LIMIT),
++                        )
++                    ),
++                )
++            )
++        return self._layer
++
++    def run(
++        self,
++        output: torch.Tensor,
++        hidden_states: torch.Tensor,
++        w1: torch.Tensor,
++        w2: torch.Tensor,
++        topk_weights: torch.Tensor,
++        topk_ids: torch.Tensor,
++        apply_router_weight_on_input: bool | None,
++    ) -> None:
++        """Writes the layer output into `output`; `w1` is the CuTe-DSL w13."""
++        from flashinfer.fused_moe import MoEActivationPack, MoEWeightPack
++
++        if apply_router_weight_on_input:
++            # The weights are already applied to the input.
++            topk_weights = torch.ones_like(topk_weights, dtype=torch.float32)
++        # Frost loads 16-byte vectors from the input and stores them to the
++        # output it writes in place.
++        if not hidden_states.is_contiguous() or hidden_states.data_ptr() % 16:
++            hidden_states = hidden_states.clone(memory_format=torch.contiguous_format)
++        in_place = output.is_contiguous() and output.data_ptr() % 16 == 0
++        weights = MoEWeightPack()
++        weights.prepare_for(
++            _FROST_BACKEND_KEY,
++            {
++                "w1_weight": w1,
++                "w2_weight": w2,
++                "gated_weight_group_size": CUTEDSL_GATE_UP_GROUP,
++            },
++        )
++        result = self._moe_layer()(
++            MoEActivationPack(
++                hidden_states,
++                None,
++                topk_ids.to(torch.int32).contiguous(),
++                topk_weights.to(torch.float32).contiguous(),
++                output=output if in_place else None,
++            ),
++            weights,
++        )
++        if result.data_ptr() != output.data_ptr():
++            output.copy_(result)
++
++    def _run_each_size(
++        self,
++        hidden_states: torch.Tensor,
++        w1: torch.Tensor,
++        w2: torch.Tensor,
++        limit: int,
++    ) -> None:
++        """Runs batches of 1 to `limit` tokens. Each token is routed to
++        distinct experts, spread across the batch as in decode traffic;
++        dummy-run routes can collapse onto a few experts."""
++        device = hidden_states.device
++        num_experts = self.moe_config.num_experts
++        topk = self.moe_config.experts_per_token
++        for t in range(1, limit + 1):
++            ids = torch.arange(t * topk, device=device, dtype=torch.int32)
++            ids = (ids % num_experts).view(t, topk)
++            weights = torch.full(
++                (t, topk), 1.0 / topk, device=device, dtype=torch.float32
++            )
++            output = torch.empty_like(hidden_states[:t])
++            self.run(output, hidden_states[:t], w1, w2, weights, ids, False)
++
++    def warm(self, w1: torch.Tensor, w2: torch.Tensor) -> None:
++        """Compiles every batch size before any CUDA graph capture."""
++        if self._warm or not self.max_tokens:
++            return
++        hidden_states = torch.zeros(
++            (self.max_tokens, self.moe_config.hidden_dim),
++            device=w1.device,
++            dtype=w1.dtype,
++        )
++        self._run_each_size(hidden_states, w1, w2, self.max_tokens)
++        self._warm = True
++
++    def tune(
++        self, hidden_states: torch.Tensor, w1: torch.Tensor, w2: torch.Tensor
++    ) -> None:
++        """Tunes every batch size up to the cutoff within the active FlashInfer
++        autotuning context."""
++        # A winner cached by an earlier untuned call would survive tuning.
++        self._moe_layer().reset_winner()
++        limit = min(self.max_tokens, hidden_states.shape[0])
++        self._run_each_size(hidden_states, w1, w2, limit)
++        self._warm = self._warm or limit == self.max_tokens
++
++
++class FlashInferFrostExperts(FlashInferCuteDSLSm90Experts):
++    """bf16 SM90 CuTe-DSL experts that run batches of up to
++    `frost.max_tokens` tokens on FlashInfer Frost, reading the same weights.
++
++    Frost serves single-rank layers with gated SiLU (no clamp limit), no
++    expert biases, hidden and intermediate sizes divisible by 128 and top-k up
++    to 32; other layers use `flashinfer_cutedsl`.
++    """
++
++    def __init__(
++        self,
++        moe_config: FusedMoEConfig,
++        quant_config: FusedMoEQuantConfig,
++    ):
++        super().__init__(moe_config, quant_config)
++        max_tokens = frost_max_tokens(moe_config)
++        if self.activation_config.clamp_limit is not None and max_tokens:
++            logger.warning_once(
++                "FlashInfer Frost has no SwiGLU clamp limit; running every "
++                "batch on FlashInfer CuTe-DSL."
++            )
++            max_tokens = 0
++        self.frost = FrostDecodePath(moe_config, max_tokens)
++        logger.info_once(
++            "FlashInfer Frost MoE runs batches of up to %d tokens; larger "
++            "batches run FlashInfer CuTe-DSL.",
++            max_tokens,
++        )
++
++    @staticmethod
++    def is_supported_config(
++        cls: type[mk.FusedMoEExperts],
++        moe_config: FusedMoEConfig,
++        weight_key: QuantKey | None,
++        activation_key: QuantKey | None,
++        activation_format: mk.FusedMoEActivationFormat,
++    ) -> tuple[bool, str | None]:
++        supported, reason = FlashInferCuteDSLSm90Experts.is_supported_config(
++            cls, moe_config, weight_key, activation_key, activation_format
++        )
++        if not supported:
++            return False, reason
++        reason = FrostDecodePath.unsupported_reason(moe_config)
++        return reason is None, reason
++
++    @staticmethod
++    def _supports_current_device() -> bool:
++        return (
++            FlashInferCuteDSLSm90Experts._supports_current_device()
++            and current_platform.is_device_capability(90)
++            and has_flashinfer_frost_moe()
++        )
++
++    @staticmethod
++    def _supports_no_act_and_mul() -> bool:
++        return False
++
++    @staticmethod
++    def _supports_activation(activation: MoEActivation) -> bool:
++        return activation == MoEActivation.SILU
++
++    @staticmethod
++    def _supports_parallel_config(moe_parallel_config: FusedMoEParallelConfig) -> bool:
++        # Frost runs the full expert set of one rank.
++        return (
++            moe_parallel_config.tp_size == 1
++            and moe_parallel_config.ep_size == 1
++            and moe_parallel_config.dp_size == 1
++        )
++
++    @staticmethod
++    def _supports_shape(hidden_dim: int) -> bool:
++        return hidden_dim % _FROST_ALIGNMENT == 0
++
++    def process_weights_after_loading(self, layer: torch.nn.Module) -> None:
++        super().process_weights_after_loading(layer)
++        # Also surfaces FlashInfer support errors at load rather than first use.
++        self.frost.warm(layer.w13_weight, layer.w2_weight)
++
++    def apply(
++        self,
++        output: torch.Tensor,
++        hidden_states: torch.Tensor,
++        w1: torch.Tensor,
++        w2: torch.Tensor,
++        topk_weights: torch.Tensor,
++        topk_ids: torch.Tensor,
++        activation: MoEActivation,
++        global_num_experts: int,
++        expert_map: torch.Tensor | None,
++        a1q_scale: torch.Tensor | None,
++        a2_scale: torch.Tensor | None,
++        workspace13: torch.Tensor | None,
++        workspace2: torch.Tensor | None,
++        expert_tokens_meta: mk.ExpertTokensMetadata | None,
++        apply_router_weight_on_input: bool | None,
++    ):
++        frost = self.frost
++        if frost.max_tokens and is_flashinfer_autotuning():
++            frost.tune(hidden_states, w1, w2)
++        if frost.handles(hidden_states.shape[0]):
++            if frost.is_warm or not torch.cuda.is_current_stream_capturing():
++                frost.warm(w1, w2)
++                frost.run(
++                    output,
++                    hidden_states,
++                    w1,
++                    w2,
++                    topk_weights,
++                    topk_ids,
++                    apply_router_weight_on_input,
++                )
++                return
++            # Frost cannot compile during capture.
++            logger.warning_once(
++                "FlashInfer Frost was not compiled before CUDA graph capture; "
++                "captured small batches run FlashInfer CuTe-DSL."
++            )
++        super().apply(
++            output,
++            hidden_states,
++            w1,
++            w2,
++            topk_weights,
++            topk_ids,
++            activation,
++            global_num_experts,
++            expert_map,
++            a1q_scale,
++            a2_scale,
++            workspace13,
++            workspace2,
++            expert_tokens_meta,
++            apply_router_weight_on_input,
++        )
+diff --git a/vllm/model_executor/layers/fused_moe/oracle/unquantized.py b/vllm/model_executor/layers/fused_moe/oracle/unquantized.py
+index 540b8ef299..3227103afe 100644
+--- a/vllm/model_executor/layers/fused_moe/oracle/unquantized.py
++++ b/vllm/model_executor/layers/fused_moe/oracle/unquantized.py
+@@ -39,6 +39,8 @@ class UnquantizedMoeBackend(Enum):
+     FLASHINFER_TRTLLM = "FlashInfer TRTLLM"
+     FLASHINFER_CUTLASS = "FlashInfer CUTLASS"
+     FLASHINFER_CUTEDSL = "FlashInfer CuTeDSL"
++    # Opt-in only (`--moe-backend flashinfer_frost`): not in the priority lists.
++    FLASHINFER_FROST = "FlashInfer Frost"
+     AITER = "ROCm AITER"
+     TRITON = "TRITON"
+     BATCHED_TRITON = "BATCHED_TRITON"
+@@ -145,6 +147,13 @@ def backend_to_kernel_cls(
+ 
+         return [FlashInferCuteDSLSm90Experts]
+ 
++    elif backend == UnquantizedMoeBackend.FLASHINFER_FROST:
++        from vllm.model_executor.layers.fused_moe.experts.flashinfer_frost_moe import (
++            FlashInferFrostExperts,
++        )
++
++        return [FlashInferFrostExperts]
++
+     elif backend == UnquantizedMoeBackend.AITER:
+         from vllm.model_executor.layers.fused_moe.experts.rocm_aiter_moe import (
+             AiterUnquantizedExperts,
+@@ -206,6 +215,7 @@ def map_unquantized_backend(runner_backend: MoEBackend) -> UnquantizedMoeBackend
+         "flashinfer_trtllm": UnquantizedMoeBackend.FLASHINFER_TRTLLM,
+         "flashinfer_cutlass": UnquantizedMoeBackend.FLASHINFER_CUTLASS,
+         "flashinfer_cutedsl": UnquantizedMoeBackend.FLASHINFER_CUTEDSL,
++        "flashinfer_frost": UnquantizedMoeBackend.FLASHINFER_FROST,
+         "aiter": UnquantizedMoeBackend.AITER,
+     }
+     if backend := mapping.get(runner_backend):
+@@ -407,7 +417,10 @@ def unquantized_round_up_hidden_size_and_intermediate_size(
+     """Round up dimensions before allocation to satisfy the selected kernel."""
+     if backend == UnquantizedMoeBackend.FLASHINFER_TRTLLM:
+         intermediate_size = round_up(intermediate_size, 128)
+-    elif backend == UnquantizedMoeBackend.FLASHINFER_CUTEDSL:
++    elif backend in (
++        UnquantizedMoeBackend.FLASHINFER_CUTEDSL,
++        UnquantizedMoeBackend.FLASHINFER_FROST,
++    ):
+         intermediate_size = round_up(intermediate_size, 32)
+     elif backend == UnquantizedMoeBackend.AITER:
+         intermediate_size = round_up(
+@@ -487,7 +500,12 @@ def convert_to_unquantized_kernel_format(
+             # Non-gated MoE: w13 is a single projection, no need to swap.
+             w13_weight = swap_w13_to_w31(w13_weight)
+ 
+-    elif unquantized_backend == UnquantizedMoeBackend.FLASHINFER_CUTEDSL:
++    elif unquantized_backend in (
++        UnquantizedMoeBackend.FLASHINFER_CUTEDSL,
++        # Frost runs on small batches of the CuTe-DSL experts, reading this
++        # layout in place.
++        UnquantizedMoeBackend.FLASHINFER_FROST,
++    ):
+         if moe_config.activation == MoEActivation.SWIGLUOAI:
+             # gpt-oss interleaves the gate/up rows; unpack to `[gate; up]`.
+             w13_weight = torch.cat([w13_weight[:, 0::2], w13_weight[:, 1::2]], dim=1)
+diff --git a/vllm/utils/flashinfer.py b/vllm/utils/flashinfer.py
+index ea829e8386..b1b6d476d1 100644
+--- a/vllm/utils/flashinfer.py
++++ b/vllm/utils/flashinfer.py
+@@ -820,6 +820,31 @@ def has_flashinfer_cutedsl_moe_bf16() -> bool:
+     return mod is not None and hasattr(mod, "cute_dsl_fused_moe_bf16")
+ 
+ 
++@functools.cache
++def has_flashinfer_frost_moe() -> bool:
++    """Return `True` if FlashInfer ships the Frost low-latency MoE backend
++    (`FrostLowLatencyConfig`, under the unified `MoELayer` API) and it reads
++    bf16 weights in grouped up/gate rows (`gated_weight_group_size`), the
++    SM90 CuTe-DSL layout."""
++    # Frost builds its kernels with the CuTe DSL.
++    if not has_flashinfer_moe() or not has_flashinfer_cutedsl():
++        return False
++    mod = _get_submodule("flashinfer.fused_moe")
++    if mod is None or not all(
++        hasattr(mod, name)
++        for name in (
++            "FrostLowLatencyConfig",
++            "MoELayer",
++            "MoEWeightPack",
++            "MoEActivationPack",
++        )
++    ):
++        return False
++    # Added with grouped-row support, which also writes the caller's output.
++    prepare = mod.FrostLowLatencyConfig.prepare_bf16_weights
++    return "gated_weight_group_size" in inspect.signature(prepare).parameters
++
++
+ @functools.cache
+ def has_flashinfer_b12x_gemm() -> bool:
+     """Return True if FlashInfer b12x FP4 GEMM backend is available (SM120+)."""
+@@ -1540,6 +1565,7 @@ __all__ = [
+     "has_flashinfer_fused_kda_decode",
+     "has_flashinfer_cutedsl_moe_nvfp4",
+     "has_flashinfer_cutedsl_moe_bf16",
++    "has_flashinfer_frost_moe",
+     "has_flashinfer_bf16_fp4",
+     "has_flashinfer_b12x_moe",
+     "has_flashinfer_b12x_gemm",

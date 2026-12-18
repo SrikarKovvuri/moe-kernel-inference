@@ -1,0 +1,23 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 304 (/usr/local/bin/python)
+2026-12-15 00:49:12,942 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.97s/profile][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:17<00:00, 17.97s/profile]
+2026-12-15 00:49:31,155 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:49:31,165 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:01<00:00,  1.17s/profile][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:01<00:00,  1.17s/profile]
+2026-12-15 00:49:32,354 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+==WARNING== Unable to access the following 6 metrics: ctc__rx_bytes_data_user.sum, ctc__rx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__rx_bytes_data_user.sum.per_second, ctc__tx_bytes_data_user.sum, ctc__tx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__tx_bytes_data_user.sum.per_second.
+
+
+==PROF== Profiling "routingIndicesBlockKernel" - 0 (1/60): 0%
+==WARNING== Backing up device memory in system memory. Kernel replay might be slow. Consider using "--replay-mode application" to avoid memory save-and-restore.
+....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 1 (2/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 2 (3/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moeUnpermuteKernel" - 3 (4/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "routingIndicesBlockKernel" - 4 (5/60): 0%....50%....100% - 38 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 5 (6/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 6 (7/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moeUnpermuteKernel" - 7 (8/60): 0%....50%....100% - 39 passes
+==PROF== Disconnected from process 304
+==PROF== Report: /out/run1/trace-dsv3/ncu_dsv3_cutedsl.ncu-rep

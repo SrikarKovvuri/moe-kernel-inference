@@ -1,0 +1,281 @@
+[
+ {
+  "arm": "cutedsl",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 251.312,
+  "busy_us": 282.192,
+  "gap_us": -30.879999999999995,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.016
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 157.28
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 80.736
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 42.16
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 236.496,
+  "busy_us": 238.256,
+  "gap_us": -1.7760000000000105,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.08
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 156.816
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 79.392
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 1,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 247.392,
+  "busy_us": 247.136,
+  "gap_us": 0.2400000000000091,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)9>(const int *, int *, int *, long *, long, int, int",
+    "us": 4.368
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 3.68
+   },
+   {
+    "pos": 2,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16>(const long *, te",
+    "us": 3.072
+   },
+   {
+    "pos": 3,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)32, (int)128, (int)64, (int)3, (",
+    "us": 154.57600000000002
+   },
+   {
+    "pos": 4,
+    "name": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cute::tuple<long, long, long>>, cutlass::gemm::collective::Col",
+    "us": 81.6
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 480.256,
+  "busy_us": 520.864,
+  "gap_us": -40.08000000000001,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.112
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 310.304
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 154.07999999999998
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 54.096000000000004
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 464.592,
+  "busy_us": 466.464,
+  "gap_us": -1.8879999999999768,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)8, ",
+    "us": 2.08
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 310.208
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 154.352
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 2,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 473.4085,
+  "busy_us": 473.2475,
+  "gap_us": 0.22399999999998954,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)9>(const int *, int *, int *, long *, long, int, int",
+    "us": 4.368
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 3.888
+   },
+   {
+    "pos": 2,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16>(const long *, te",
+    "us": 3.024
+   },
+   {
+    "pos": 3,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)128, (int)128, (int)64, (int)3, ",
+    "us": 304.6875
+   },
+   {
+    "pos": 4,
+    "name": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cute::tuple<long, long, long>>, cutlass::gemm::collective::Col",
+    "us": 157.696
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 4,
+  "span_us": 1627.0725,
+  "busy_us": 1770.2565,
+  "gap_us": -143.7600000000001,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)",
+    "us": 2.72
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 1078.7845000000002
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 530.3525
+   },
+   {
+    "pos": 3,
+    "name": "void tensorrt_llm::_v1::kernels::cute_dsl::moeUnpermuteKernel<__nv_bfloat16, float, (int)256>(const T1 *, T1 *, const int *, const T2 *, int, int, bool)",
+    "us": 158.94400000000002
+   }
+  ]
+ },
+ {
+  "arm": "cutedsl_fused_finalize",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 3,
+  "span_us": 1609.6005,
+  "busy_us": 1611.9685,
+  "gap_us": -2.367999999999938,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void moe::dev::routing::routingCustom::routingIndicesDynBlockKernel<moe::dev::routing::routingCustom::KernelParams<__nv_bfloat16, __nv_bfloat16, (int)256, (int)",
+    "us": 2.72
+   },
+   {
+    "pos": 1,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_gather_grouped_gemm_act_fusionSm90ContiguousGatherGroupedGemmActFusionKernel_object_at__tensor",
+    "us": 1078.944
+   },
+   {
+    "pos": 2,
+    "name": "kernel_cutlass_kernel_flashinferfused_moecute_dslhoppercontiguous_grouped_gemm_finalize_fusionSm90ContiguousGroupedGemmFinalizeFusionKernel_object_at__CopyAtom_",
+    "us": 530.5285
+   }
+  ]
+ },
+ {
+  "arm": "cutlass",
+  "tokens": 8,
+  "replays": 20,
+  "kernels": 5,
+  "span_us": 1601.04,
+  "busy_us": 1600.7040000000002,
+  "gap_us": 0.31999999999993634,
+  "per_kernel": [
+   {
+    "pos": 0,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)8, (int)9>(const int *, int *, int *, long *, long, int, int",
+    "us": 4.352
+   },
+   {
+    "pos": 1,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::expandInputRowsKernel<__nv_bfloat16, __nv_bfloat16, (tensorrt_llm::kernels::cutlass_kernels::TmaWarpSpecializedGrou",
+    "us": 3.664
+   },
+   {
+    "pos": 2,
+    "name": "void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16>(const long *, te",
+    "us": 3.008
+   },
+   {
+    "pos": 3,
+    "name": "void fused_moe::run_global<fused_moe::Fused_Moe_Kernel_sm80<cutlass::bfloat16_t, cutlass::bfloat16_t, cutlass::bfloat16_t, (int)128, (int)128, (int)64, (int)3, ",
+    "us": 1048.1129999999998
+   },
+   {
+    "pos": 4,
+    "name": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cute::tuple<long, long, long>>, cutlass::gemm::collective::Col",
+    "us": 540.912
+   }
+  ]
+ }
+]

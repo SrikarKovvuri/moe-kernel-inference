@@ -1,0 +1,18 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 2155 (/usr/local/bin/python)
+Using default MoE config. Performance might be sub-optimal! Config file not found at /usr/local/lib/python3.12/site-packages/vllm/model_executor/layers/fused_moe/configs/E=8,N=14336,device_name=NVIDIA_H100_80GB_HBM3.json
+==WARNING== Unable to access the following 6 metrics: ctc__rx_bytes_data_user.sum, ctc__rx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__rx_bytes_data_user.sum.per_second, ctc__tx_bytes_data_user.sum, ctc__tx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__tx_bytes_data_user.sum.per_second.
+
+
+==PROF== Profiling "vectorized_elementwise_kernel" - 0 (1/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "fused_moe_kernel" - 1 (2/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "act_and_mul_kernel" - 2 (3/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "fused_moe_kernel" - 3 (4/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moe_sum_vec_kernel" - 4 (5/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moe_align_block_size_small_ba..." - 5 (6/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "fused_moe_kernel" - 6 (7/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "act_and_mul_kernel" - 7 (8/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "fused_moe_kernel" - 8 (9/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moe_sum_vec_kernel" - 9 (10/60): 0%....50%....100% - 39 passes
+==PROF== Disconnected from process 2155
+==PROF== Report: /out/run1/trace-qwen35/ncu_mixtral_triton_shipped.ncu-rep

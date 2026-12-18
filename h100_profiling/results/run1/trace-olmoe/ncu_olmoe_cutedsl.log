@@ -1,0 +1,21 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 361 (/usr/local/bin/python)
+2026-12-15 00:46:32,375 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:18<00:00, 18.94s/profile][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 1/1 [00:18<00:00, 18.94s/profile]
+2026-12-15 00:46:51,620 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 00:46:51,646 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu:  50%|█████     | 1/2 [00:00<?, ?profile/s][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:01<00:00,  1.29s/profile][AutoTuner]: Tuning CuteDslFusedMoE::run_moe_sm90::Swiglu: 100%|██████████| 2/2 [00:01<00:00,  1.29s/profile]
+2026-12-15 00:46:52,978 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+==WARNING== Unable to access the following 6 metrics: ctc__rx_bytes_data_user.sum, ctc__rx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__rx_bytes_data_user.sum.per_second, ctc__tx_bytes_data_user.sum, ctc__tx_bytes_data_user.sum.pct_of_peak_sustained_elapsed, ctc__tx_bytes_data_user.sum.per_second.
+
+
+==PROF== Profiling "routingIndicesBlockKernel" - 0 (1/60): 0%....50%....100% - 38 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 1 (2/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 2 (3/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moeUnpermuteKernel" - 3 (4/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "routingIndicesBlockKernel" - 4 (5/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 5 (6/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "kernel_cutlass_kernel_flashin..." - 6 (7/60): 0%....50%....100% - 39 passes
+==PROF== Profiling "moeUnpermuteKernel" - 7 (8/60): 0%....50%....100% - 39 passes
+==PROF== Disconnected from process 361
+==PROF== Report: /out/run1/trace-olmoe/ncu_olmoe_cutedsl.ncu-rep

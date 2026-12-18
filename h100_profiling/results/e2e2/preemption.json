@@ -1,0 +1,133 @@
+{
+ "event": "Modal preempted the job's first container at about 03:40 UTC and restarted the input in a second container at 03:40:59. The restart re-ran deployments 0-2 (skipping their existing trials), overwriting their records, tactic snapshots, agreement and recheck files, and finished 3_frost.",
+ "restart_utc": "2026-12-16T03:40:59+00:00",
+ "trials_from_preempted_container": [
+  "frost_decode_c16_0",
+  "frost_decode_c16_1",
+  "frost_decode_c1_0",
+  "frost_decode_c1_1",
+  "frost_decode_c1_2",
+  "frost_decode_c2_0",
+  "frost_decode_c2_1",
+  "frost_decode_c4_0",
+  "frost_decode_c4_1",
+  "frost_decode_c8_0",
+  "frost_decode_c8_1",
+  "frost_long_c2_0",
+  "frost_long_c2_1",
+  "frost_long_c8_0",
+  "frost_long_c8_1",
+  "frost_prefill1k_c8_0",
+  "frost_prefill1k_c8_1",
+  "frost_prefill2k_c1_0",
+  "frost_prefill2k_c1_1",
+  "stock_decode_c16_0",
+  "stock_decode_c16_1",
+  "stock_decode_c16_2",
+  "stock_decode_c1_0",
+  "stock_decode_c1_1",
+  "stock_decode_c1_2",
+  "stock_decode_c2_0",
+  "stock_decode_c2_1",
+  "stock_decode_c2_2",
+  "stock_decode_c4_0",
+  "stock_decode_c4_1",
+  "stock_decode_c4_2",
+  "stock_decode_c8_0",
+  "stock_decode_c8_1",
+  "stock_decode_c8_2",
+  "stock_long_c2_0",
+  "stock_long_c2_1",
+  "stock_long_c2_2",
+  "stock_long_c8_0",
+  "stock_long_c8_1",
+  "stock_long_c8_2",
+  "stock_prefill1k_c8_0",
+  "stock_prefill1k_c8_1",
+  "stock_prefill1k_c8_2",
+  "stock_prefill2k_c1_0",
+  "stock_prefill2k_c1_1",
+  "stock_prefill2k_c1_2"
+ ],
+ "cross_container_pairs": [
+  "decode_c16_2",
+  "decode_c2_2",
+  "decode_c4_2",
+  "decode_c8_2",
+  "long_c2_2",
+  "long_c8_2",
+  "prefill1k_c8_2",
+  "prefill2k_c1_2"
+ ],
+ "preempted_container_frost_tactics": {
+  "1_frost": [
+   "ffma",
+   1,
+   2
+  ],
+  "3_frost": [
+   "ffma",
+   1,
+   2
+  ]
+ },
+ "note_on_records": "Deployment records and autotune snapshots for 0_stock, 1_frost, 2_stock and 3_frost describe the restarted container's deployments. The preempted container's Frost tactics above come from its startup log lines.",
+ "itl_p50_ratio_same_container_pairs": {
+  "decode_c1": {
+   "ratio": 1.0586,
+   "min": 1.0481,
+   "max": 1.0636,
+   "lo": 1.0566,
+   "hi": 1.0604,
+   "pairs": 11
+  },
+  "decode_c2": {
+   "ratio": 0.9996,
+   "min": 0.9829,
+   "max": 1.0085,
+   "lo": 0.9941,
+   "hi": 1.0012,
+   "pairs": 10
+  },
+  "decode_c4": {
+   "ratio": 0.9979,
+   "min": 0.9791,
+   "max": 1.0009,
+   "lo": 0.9924,
+   "hi": 1.0007,
+   "pairs": 10
+  },
+  "decode_c8": {
+   "ratio": 1.0012,
+   "min": 0.9824,
+   "max": 1.0074,
+   "lo": 0.9976,
+   "hi": 1.0034,
+   "pairs": 10
+  },
+  "decode_c16": {
+   "ratio": 1.0024,
+   "min": 0.9852,
+   "max": 1.0052,
+   "lo": 0.9953,
+   "hi": 1.0037,
+   "pairs": 10
+  },
+  "long_c2": {
+   "ratio": 0.9997,
+   "min": 0.9827,
+   "max": 1.0202,
+   "lo": 0.9937,
+   "hi": 1.0083,
+   "pairs": 10
+  },
+  "long_c8": {
+   "ratio": 1.0029,
+   "min": 0.9586,
+   "max": 1.054,
+   "lo": 0.9904,
+   "hi": 1.0279,
+   "pairs": 10
+  }
+ }
+}

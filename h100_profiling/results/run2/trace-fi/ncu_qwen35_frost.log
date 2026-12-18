@@ -1,0 +1,23 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 34371 (/usr/local/bin/python)
+2026-12-15 02:51:53,004 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.66s/profile][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.66s/profile]
+2026-12-15 02:51:59,673 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:51:59,679 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.37s/profile][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.37s/profile]
+2026-12-15 02:52:06,051 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:52:06,056 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[AutoTuner]: Tuning moe_frost_low_latency:   0%|          | 0/1 [00:00<?, ?profile/s][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.41s/profile][AutoTuner]: Tuning moe_frost_low_latency: 100%|██████████| 1/1 [00:06<00:00,  6.41s/profile]
+2026-12-15 02:52:12,468 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-15 02:52:12,472 - INFO - autotuner.py:1279 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-15 02:52:12,473 - INFO - autotuner.py:1305 - flashinfer.jit: [Autotuner]: Autotuning process ends
+==PROF== Profiling "flashinfer_bf16_fma_fc1_0" - 0 (1/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc2_kerne..." - 1 (2/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc1_0" - 2 (3/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc2_kerne..." - 3 (4/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc1_0" - 4 (5/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc2_kerne..." - 5 (6/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc1_0" - 6 (7/60): 0%....50%....100% - 20 passes
+==PROF== Profiling "flashinfer_bf16_fma_fc2_kerne..." - 7 (8/60): 0%....50%....100% - 20 passes
+==PROF== Disconnected from process 34371
+==PROF== Report: /out/run2/trace-fi/ncu_qwen35_frost.ncu-rep

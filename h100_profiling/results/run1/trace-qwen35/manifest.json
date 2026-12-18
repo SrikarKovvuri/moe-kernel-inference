@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA H100 80GB HBM3",
+ "sms": 132,
+ "capability": [
+  9,
+  0
+ ],
+ "l2_bytes": 52428800,
+ "cuda": "13.2",
+ "smi": "name, uuid, driver_version, clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W]\nNVIDIA H100 80GB HBM3, GPU-35c779df-f2ce-3c18-7973-cb8051dde1c7, 620.70.10, 1980 MHz, 2619 MHz, 700.00 W\n",
+ "packages": {
+  "torch": "2.14.0+cu132",
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "triton": "3.8.0",
+  "flashinfer-python": "0.7.6.post1",
+  "nvidia-cutlass-dsl": "4.8.0"
+ }
+}

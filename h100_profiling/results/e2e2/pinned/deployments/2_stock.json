@@ -1,0 +1,1000 @@
+{
+  "args": {
+    "model": "/weights/olmoe",
+    "dtype": "bfloat16",
+    "tensor_parallel_size": 1,
+    "max_num_seqs": 16,
+    "max_num_batched_tokens": 2048,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.8,
+    "enable_prefix_caching": false,
+    "enforce_eager": false,
+    "seed": 73,
+    "disable_log_stats": true,
+    "worker_extension_cls": "frost_integration.e2e.extension.FrostProbe",
+    "moe_backend": "auto"
+  },
+  "vllm": "0.35.0rc1.dev914+g349acd674",
+  "flashinfer": "0.7.6.post1",
+  "architecture": [
+    "OlmoeForCausalLM"
+  ],
+  "dtype": "torch.bfloat16",
+  "graph_mode": "FULL_AND_PIECEWISE",
+  "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "compile_mode": "3",
+  "num_gpu_blocks": 6404,
+  "block_size": 64,
+  "kv_cache_tokens": 409856,
+  "kernel": "KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, deepep_v2_do_expand=False, deepep_v2_do_cpu_sync=False, monokernel=False, amd_kernels=AmdKernelsConfig(enabled=True, serving_transient_gib=None, disabled_routes=[], indexer_max_ctx=0, prefill_warmup=True), moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+  "autotune_cache": "/tmp/fi-autotune-61_5juur",
+  "memory": {
+    "used_mib": 65355,
+    "total_mib": 81559
+  },
+  "startup_s": 42.89306667000005,
+  "arm": "stock",
+  "model": "olmoe",
+  "reps": [
+    1,
+    2
+  ],
+  "first": false,
+  "startup_status": {
+    "kv": {
+      "num_gpu_blocks": 6404,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferCuteDSLSm90Experts": 16
+    },
+    "frost_max_tokens": {},
+    "frost_warm": {},
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 16
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 80
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 64,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 128,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 256,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 512,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 768,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1024,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1280,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1536,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1792,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 80
+      }
+    ],
+    "jit": [],
+    "precompile": {
+      "buckets": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        768,
+        1024,
+        1280,
+        1536,
+        1792,
+        2048
+      ],
+      "seconds": 7.140571439000041
+    },
+    "torch_memory": {
+      "allocated": 13922898432,
+      "reserved": 13992198144,
+      "max_allocated": 14058595328,
+      "max_reserved": 14120124416
+    }
+  },
+  "pinned": "/out/e2e2/e2e_more/pinned_store",
+  "tactics": [
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 1,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            128
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            1
+          ],
+          false
+        ]
+      ],
+      "file": "767744536d23809b32059d25",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 2,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            128
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "399784ab2fc0e25faae1dee9",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 4,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "5d88e939a30b440bff84651b",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 8,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "80a6702288fd5ac7b048449f",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 16,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            128
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "212eb25f244c43bad2a8bd92",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 32,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "34176cae2358a23cadfcf727",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 64,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "f49d336b5ce3c91388074a25",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 128,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "4f34af3bc166646edce06460",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 256,
+      "tactic": [
+        64,
+        [
+          [
+            64,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            64,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "3f56ddbb1234d67fc99b9ab8",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 512,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            128
+          ],
+          1
+        ],
+        [
+          [
+            128,
+            256
+          ],
+          [
+            1,
+            1
+          ],
+          false
+        ]
+      ],
+      "file": "404dcd48f6de96c01bbbe2ab",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 768,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "da20458147aca3d39ac87302",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 1024,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            192
+          ],
+          16
+        ],
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "a34c4ff87090909b46ff99b0",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 1280,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            128,
+            256
+          ],
+          [
+            1,
+            1
+          ],
+          false
+        ]
+      ],
+      "file": "aaa93a25973bc85d593765bc",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 1536,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            256
+          ],
+          8
+        ],
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "d64b703efe1eec1328b49eea",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 1792,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            256
+          ],
+          8
+        ],
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "cfa33c723017572821296413",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "cutedsl",
+      "op": "CuteDslFusedMoE::run_moe_sm90::Swiglu",
+      "tokens": 2048,
+      "tactic": [
+        128,
+        [
+          [
+            128,
+            256
+          ],
+          1
+        ],
+        [
+          [
+            128,
+            128
+          ],
+          [
+            1,
+            2
+          ],
+          false
+        ]
+      ],
+      "file": "fccf383d2f1aa8d3e524710e",
+      "env": "f0776d3d79955ffe"
+    },
+    {
+      "kind": "frost",
+      "op": "moe_frost_low_latency",
+      "tokens": 1,
+      "tactic": [
+        "ffma",
+        1,
+        1
+      ],
+      "file": "8b709def30e4317e5c6228d1",
+      "env": "f0776d3d79955ffe"
+    }
+  ],
+  "pinned_problems": [],
+  "timed_s": 42.20989160199997,
+  "telemetry_error": null,
+  "status": {
+    "kv": {
+      "num_gpu_blocks": 6404,
+      "block_size": 64
+    },
+    "experts": {
+      "FlashInferCuteDSLSm90Experts": 16
+    },
+    "frost_max_tokens": {},
+    "frost_warm": {},
+    "captured": [
+      {
+        "path": "cutedsl",
+        "tokens": 1,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 4,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 8,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 16,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 24,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 32,
+        "calls": 16
+      }
+    ],
+    "eager": [
+      {
+        "path": "cutedsl",
+        "tokens": 40,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 44,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 62,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 64,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 65,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 66,
+        "calls": 96
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 67,
+        "calls": 112
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 68,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 69,
+        "calls": 48
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 70,
+        "calls": 160
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 71,
+        "calls": 272
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 72,
+        "calls": 80
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 73,
+        "calls": 208
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 137,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 138,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 142,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 143,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 145,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 204,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 206,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 208,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 209,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 210,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 211,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 277,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 481,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 484,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 487,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 491,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 526,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 539,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 540,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 541,
+        "calls": 64
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 542,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 543,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 545,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 564,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 586,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 972,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1024,
+        "calls": 32
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1032,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1077,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1103,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1725,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 1851,
+        "calls": 16
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2000,
+        "calls": 256
+      },
+      {
+        "path": "cutedsl",
+        "tokens": 2048,
+        "calls": 144
+      }
+    ],
+    "jit": [],
+    "precompile": {
+      "buckets": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        768,
+        1024,
+        1280,
+        1536,
+        1792,
+        2048
+      ],
+      "seconds": 7.140571439000041
+    },
+    "torch_memory": {
+      "allocated": 13922898432,
+      "reserved": 14302576640,
+      "max_allocated": 14092282368,
+      "max_reserved": 14302576640
+    }
+  },
+  "accuracy_s": 1.7910970049999833,
+  "memory_end": {
+    "used_mib": 65651,
+    "total_mib": 81559
+  },
+  "lifetime_s": 87.16744888699986,
+  "complete": true
+}

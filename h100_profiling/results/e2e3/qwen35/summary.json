@@ -1,0 +1,487 @@
+{
+  "session": {
+    "model": "qwen35",
+    "reps": 5,
+    "smoke": false,
+    "deadline_s": 2400,
+    "pinned": null,
+    "launches": [
+      {
+        "arm": "stock",
+        "name": "0_stock",
+        "reps": [
+          0
+        ],
+        "start": 1797392461.54732,
+        "exit": 1,
+        "seconds": 320.83384314
+      }
+    ],
+    "status": "failed",
+    "reason": "0_stock exited 1"
+  },
+  "ratios": [],
+  "graphs": {
+    "stock": [
+      {
+        "deployment": "0_stock",
+        "ok": true,
+        "graph_mode": "FULL_AND_PIECEWISE",
+        "capture_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32
+        ],
+        "experts": {
+          "FlashInferCuteDSLSm90Experts": 40
+        },
+        "frost_max_tokens": {},
+        "captured": {
+          "1": {
+            "cutedsl": 2.0
+          },
+          "2": {
+            "cutedsl": 2.0
+          },
+          "4": {
+            "cutedsl": 2.0
+          },
+          "8": {
+            "cutedsl": 2.0
+          },
+          "16": {
+            "cutedsl": 2.0
+          },
+          "24": {
+            "cutedsl": 1.0
+          },
+          "32": {
+            "cutedsl": 1.0
+          }
+        },
+        "eager": {
+          "cutedsl": {
+            "calls": 2880,
+            "tokens_min": 34,
+            "tokens_max": 2048,
+            "at_cutoff": 0
+          }
+        }
+      }
+    ]
+  },
+  "memory": {
+    "stock": {
+      "deployments": 1,
+      "kv_cache_tokens": [
+        487424
+      ],
+      "num_gpu_blocks": [
+        448
+      ],
+      "used_mib_startup": 76703,
+      "used_mib_end": null,
+      "torch_max_reserved_gib": 64.890625,
+      "startup_s": 272.217697235
+    }
+  },
+  "determinism": {
+    "stock": {
+      "recheck_requests": 0,
+      "recheck_identical": 0,
+      "same_pairs": 0,
+      "same_identical": 0,
+      "cross_pairs": 0,
+      "cross_identical": 0
+    },
+    "frost": {
+      "recheck_requests": 0,
+      "recheck_identical": 0,
+      "same_pairs": 0,
+      "same_identical": 0,
+      "cross_pairs": 0,
+      "cross_identical": 0
+    }
+  },
+  "agreement": null,
+  "timed_agreement": {},
+  "gsm8k": null,
+  "kernels": null,
+  "tactics": {
+    "deployments": [
+      {
+        "deployment": "0_stock",
+        "arm": "stock",
+        "pinned": false,
+        "frost": {},
+        "cutedsl_id": "b9350b3d",
+        "cutedsl": {
+          "1": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "2": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ],
+          "4": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "8": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "16": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "32": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "64": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "128": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "256": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "512": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ],
+          "768": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "1024": [
+            64,
+            [
+              [
+                64,
+                64
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                1
+              ],
+              false
+            ]
+          ],
+          "1280": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "1536": [
+            64,
+            [
+              [
+                64,
+                128
+              ],
+              1
+            ],
+            [
+              [
+                64,
+                128
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "1792": [
+            128,
+            [
+              [
+                128,
+                256
+              ],
+              16
+            ],
+            [
+              [
+                128,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ],
+          "2048": [
+            128,
+            [
+              [
+                128,
+                256
+              ],
+              1
+            ],
+            [
+              [
+                128,
+                64
+              ],
+              [
+                1,
+                2
+              ],
+              false
+            ]
+          ]
+        },
+        "itl_c1_ms": 3.738835500001869,
+        "itl_c2_ms": 4.478024999997388
+      }
+    ],
+    "frost_sets": 0,
+    "cutedsl_sets": 1
+  },
+  "telemetry": {
+    "0_stock": {
+      "trials": 7,
+      "samples": 83,
+      "sm_mhz_median": 1980.0,
+      "sm_mhz_min": 1980.0,
+      "temp_c_max": 43.91,
+      "power_w_mean": 388.6252568681319,
+      "reasons": []
+    }
+  },
+  "jit_trials": [],
+  "verdict": {
+    "backend_and_graphs": true,
+    "decode_faster_at_cutoff": false,
+    "no_median_below_parity": false,
+    "reproducible_within_deployment": false,
+    "kv_cache_kept": false,
+    "no_moe_jit_during_inference": true
+  }
+}
