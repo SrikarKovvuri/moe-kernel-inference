@@ -93,6 +93,29 @@ Serving values below are medians from the archived summaries. Changes use **medi
 
 No training-time result is claimed. Final-study peak GPU memory is not inferred from a different study's telemetry.
 
+### Frost + CuTeDSL MoE backend for vLLM (separate study)
+
+A separate study adds an opt-in vLLM MoE backend, `--moe-backend flashinfer_frost`,
+for BF16 on H100. Below a per-model batch cutoff it runs FlashInfer's Frost
+low-latency kernel; above it, the SM90 CuTe DSL MoE. Both read one shared copy
+of the expert weights. On one H100 in CUDA-graph mode, decode was faster per
+token at small batches: 1.059× on OLMoE (batch 1), 1.070× and 1.069× on
+Qwen3-30B-A3B (batches 1 and 2), and 1.066× and 1.076× on Qwen3.5-35B-A3B
+(batches 1 and 2). Larger batches, prefill and memory were unchanged.
+See the [report](reports/frost-vllm-integration.md) and
+[frost_integration/](frost_integration/).
+
+Upstream contributions (FlashInfer):
+
+- [#11051](https://github.com/flashinfer-ai/flashinfer/pull/11051): Frost BF16/FP16
+  writes into a caller-provided output buffer (`MoEActivationPack.output`).
+  Status: open, under review.
+- [#11052](https://github.com/flashinfer-ai/flashinfer/pull/11052): Frost reads the
+  SM90 CuTe DSL grouped `[up 32 | gate 32]` FC1 layout directly, so both backends
+  share one copy of the expert weights. Status: open, under review.
+
+The vLLM backend itself has not been proposed upstream.
+
 ## 5. Repository Structure
 
 ```text
@@ -115,6 +138,9 @@ No training-time result is claimed. Final-study peak GPU memory is not inferred 
 ├── t8_dispatch/                 # Eight-row dispatch study
 ├── t8_parity/                   # Final fused block and serving results
 ├── t8_nsight/                   # GPU timeline, controls and offline viewer
+├── frost_integration/           # Frost + CuTeDSL vLLM backend patches and end-to-end harness
+├── h100_profiling/              # H100 layer benchmarks and Frost study results
+├── reports/                     # Midpoint report and Frost integration report
 ├── results/dashboard/           # Static dashboard and archived source data
 ├── paper/                       # IEEE LaTeX source and vector figures
 ├── output/pdf/PhaseMoE.pdf       # Existing paper PDF

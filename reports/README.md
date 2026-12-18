@@ -26,9 +26,9 @@ It does not contain an implemented research optimization or a performance verdic
   of whether an independent H100 BF16 expert-GEMM optimization is worth pursuing,
   based on main at `6bc3bc4`, upstream vLLM and FlashInfer, and published work.
 - `frost-vllm-integration.md`: findings and implementation guide for an opt-in vLLM
-  backend that runs FlashInfer Frost for small H100 decode batches and FlashInfer
-  CUTLASS otherwise, from one weight copy. Based on the run1/run2 H100 measurements
-  and source reads of vLLM `349acd67` and FlashInfer 0.7.6.post1.
+  backend that runs FlashInfer Frost for small H100 decode batches and the SM90 CuTe
+  DSL MoE otherwise, from one shared weight copy, with end-to-end results on OLMoE,
+  Qwen3-30B-A3B and Qwen3.5-35B-A3B. Built on vLLM `349acd67` and FlashInfer 0.7.6.post1.
 
 The report uses the fresh run. Both laptop sets are preliminary laptop/WSL measurements,
 not target-cluster, actual decode, pretrained quality or production-performance claims.
