@@ -1,0 +1,35 @@
+{
+  "status": "illustrative_only",
+  "implemented": false,
+  "area": "scheduling",
+  "cases": [
+    {
+      "component": "wavefront",
+      "operation": "build_wavefront",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "stream_assignment",
+      "operation": "assign_streams",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "dependency_graph",
+      "operation": "resolve_dependencies",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "microbatch",
+      "operation": "split_microbatches",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    }
+  ]
+}

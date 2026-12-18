@@ -1,0 +1,58 @@
+"""Nonfunctional regression report sketch. No runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class RegressionReporterOptions:
+    """Descriptive settings only; none activate an implementation."""
+
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+    tags: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class RegressionReporterResult:
+    """Explicit absence of a computed result or measured performance."""
+
+    status: str = "unimplemented"
+    executed: bool = False
+    payload: Optional[Mapping[str, Any]] = None
+    diagnostics: Tuple[str, ...] = (
+        "Design scaffold only; no backend is registered.",
+    )
+
+
+class RegressionReporter:
+    """API shape for discussion. Allocates no device resources."""
+
+    def __init__(self, options: Optional[RegressionReporterOptions] = None):
+        self.options = options or RegressionReporterOptions()
+
+    def describe(self) -> Mapping[str, Any]:
+        """Describe the placeholder without probing hardware or loading code."""
+        return {
+            "component": "regression_report",
+            "area": "profiling",
+            "implemented": False,
+            "backend": None,
+        }
+
+    def compare_runs(self, metadata: Mapping[str, Any]) -> RegressionReporterResult:
+        """Return an explicit placeholder; do not inspect or mutate inputs."""
+        return RegressionReporterResult()
+
+    def explain(self, metadata: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Describe missing implementation without claiming a valid plan."""
+        return {
+            "status": "unimplemented",
+            "decisions": (),
+            "required_backend": "not configured",
+        }
+
+    def reset(self) -> None:
+        """No state or resources exist to release."""
+        return None

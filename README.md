@@ -221,3 +221,13 @@ Fusion scope, execution strategies and scheduling policy remain open decisions.
 - [OLMoE paper](https://arxiv.org/abs/2409.02060)
 - [OLMoE configuration](https://huggingface.co/allenai/OLMoE-1B-7B-0924/blob/6d84c48581ece794365f2b8e9cfb043c68ade9c5/config.json)
 - [Triton grouped-GEMM tutorial](https://triton-lang.org/main/getting-started/tutorials/08-grouped-gemm.html)
+
+## Experiment dashboard
+
+[Static experiment dashboard](results/dashboard/) · [Owner-private hosted preview](https://phasemoe-experiments-dec18.aedinpereira.chatgpt.site)
+
+The static export includes archived baseline/candidate serving comparisons, system
+telemetry, run configurations, CSV export, and source provenance. See its README
+for local viewing and static hosting. It displays a selected subset of experiments.
+Dashboard code was generated with AI assistance. The isolated `design_mockups/`
+files are nonfunctional interface sketches and are excluded from all results.

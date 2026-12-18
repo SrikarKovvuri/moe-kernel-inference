@@ -1,0 +1,35 @@
+{
+  "status": "illustrative_only",
+  "implemented": false,
+  "area": "memory",
+  "cases": [
+    {
+      "component": "workspace_pool",
+      "operation": "reserve_workspace",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "buffer_lifetime",
+      "operation": "analyze_lifetimes",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "transfer_plan",
+      "operation": "plan_transfers",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    },
+    {
+      "component": "layout_policy",
+      "operation": "select_layout",
+      "input_metadata": {},
+      "expected_status": "unimplemented",
+      "expected_executed": false
+    }
+  ]
+}

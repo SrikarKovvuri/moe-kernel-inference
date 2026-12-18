@@ -1,0 +1,58 @@
+"""Nonfunctional compatibility sketch. No runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class CompatibilityPlannerOptions:
+    """Descriptive settings only; none activate an implementation."""
+
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+    tags: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class CompatibilityPlannerResult:
+    """Explicit absence of a computed result or measured performance."""
+
+    status: str = "unimplemented"
+    executed: bool = False
+    payload: Optional[Mapping[str, Any]] = None
+    diagnostics: Tuple[str, ...] = (
+        "Design scaffold only; no backend is registered.",
+    )
+
+
+class CompatibilityPlanner:
+    """API shape for discussion. Allocates no device resources."""
+
+    def __init__(self, options: Optional[CompatibilityPlannerOptions] = None):
+        self.options = options or CompatibilityPlannerOptions()
+
+    def describe(self) -> Mapping[str, Any]:
+        """Describe the placeholder without probing hardware or loading code."""
+        return {
+            "component": "compatibility",
+            "area": "configuration",
+            "implemented": False,
+            "backend": None,
+        }
+
+    def check_compatibility(self, metadata: Mapping[str, Any]) -> CompatibilityPlannerResult:
+        """Return an explicit placeholder; do not inspect or mutate inputs."""
+        return CompatibilityPlannerResult()
+
+    def explain(self, metadata: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Describe missing implementation without claiming a valid plan."""
+        return {
+            "status": "unimplemented",
+            "decisions": (),
+            "required_backend": "not configured",
+        }
+
+    def reset(self) -> None:
+        """No state or resources exist to release."""
+        return None

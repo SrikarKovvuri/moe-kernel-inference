@@ -1,0 +1,58 @@
+"""Nonfunctional latency breakdown sketch. No runtime integration."""
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class LatencyBreakdownOptions:
+    """Descriptive settings only; none activate an implementation."""
+
+    enabled: bool = False
+    strategy: str = "unimplemented"
+    capacity_hint: Optional[int] = None
+    tags: Tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class LatencyBreakdownResult:
+    """Explicit absence of a computed result or measured performance."""
+
+    status: str = "unimplemented"
+    executed: bool = False
+    payload: Optional[Mapping[str, Any]] = None
+    diagnostics: Tuple[str, ...] = (
+        "Design scaffold only; no backend is registered.",
+    )
+
+
+class LatencyBreakdown:
+    """API shape for discussion. Allocates no device resources."""
+
+    def __init__(self, options: Optional[LatencyBreakdownOptions] = None):
+        self.options = options or LatencyBreakdownOptions()
+
+    def describe(self) -> Mapping[str, Any]:
+        """Describe the placeholder without probing hardware or loading code."""
+        return {
+            "component": "latency_breakdown",
+            "area": "profiling",
+            "implemented": False,
+            "backend": None,
+        }
+
+    def summarize_latency(self, metadata: Mapping[str, Any]) -> LatencyBreakdownResult:
+        """Return an explicit placeholder; do not inspect or mutate inputs."""
+        return LatencyBreakdownResult()
+
+    def explain(self, metadata: Mapping[str, Any]) -> Mapping[str, Any]:
+        """Describe missing implementation without claiming a valid plan."""
+        return {
+            "status": "unimplemented",
+            "decisions": (),
+            "required_backend": "not configured",
+        }
+
+    def reset(self) -> None:
+        """No state or resources exist to release."""
+        return None
