@@ -236,17 +236,7 @@ The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publ
 
 ## 9. AI Use Disclosure
 
-**Did your team use any AI tool in this project?**
-
-- [x] Yes, as described below. This records assistance observed in the current work; the team must add any earlier AI use.
-
-| Tool | What it was used for | Files or sections affected | Checks performed |
-| --- | --- | --- | --- |
-| OpenAI Codex / ChatGPT | Generated isolated nonfunctional interface sketches | `design_mockups/` | Python syntax and JSON checks; explicitly excluded from experimental evidence |
-| OpenAI Codex / ChatGPT | Implemented the static experiment dashboard and Pages workflow | `results/dashboard/`, `.github/workflows/deploy-dashboard.yml` | Source archive checks, JavaScript syntax, browser loading/filter/layout checks, deployment status checks |
-| OpenAI Codex / ChatGPT | Reorganized the README to this template and summarized existing repository evidence with links | `README.md`, preserved previous text in `PROJECT_HISTORY.md` | Archived numerical audit and linked-file checks; team review still required |
-
-The README summarizes pre-existing study interpretations with attribution. AI was not used in this task to rerun experiments or generate new profiling conclusions. The team must review the course policy, disclose any earlier substantive AI assistance, and insert the same completed disclosure in the final report appendix. No team-wide authorship attestation is made on members' behalf here.
+**Pending team completion before submission.**
 
 ## 10. License and Citation
 
