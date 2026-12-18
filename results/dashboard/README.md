@@ -29,8 +29,9 @@ archived measurements. See each source study for its original analysis.
 
 The deployment workflow publishes this directory at
 https://srikarkovvuri.github.io/moe-kernel-inference/ after changes reach main.
-The repository owner must first set Settings → Pages → Source to GitHub Actions.
-Check the workflow status before using this target URL as a live submission link.
+GitHub Pages is enabled with Source set to GitHub Actions. Deployment
+50356001204 succeeded on December 18, 2026. The public page and its archive
+were verified to return HTTP 200 without authentication.
 
 The final H100 table includes the archived stock-first and fused-first paired
 summaries and GSM8K task scores, separately from the earlier cross-hardware study.

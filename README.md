@@ -26,7 +26,7 @@ Each member must supply their own 2–4 sentence statement naming their technica
 | Item | Link / status |
 | --- | --- |
 | GitHub repository | [SrikarKovvuri/moe-kernel-inference](https://github.com/SrikarKovvuri/moe-kernel-inference) |
-| Experiment-tracking dashboard | [GitHub Pages target](https://srikarkovvuri.github.io/moe-kernel-inference/) — deployment pending owner setup; [static export](results/dashboard/) is available |
+| Experiment-tracking dashboard | [Public GitHub Pages dashboard](https://srikarkovvuri.github.io/moe-kernel-inference/) · [static export](results/dashboard/) |
 | Existing paper PDF | [PhaseMoE.pdf](output/pdf/PhaseMoE.pdf) · [LaTeX source](paper/PhaseMoE.tex) |
 | Final report submission file | Pending final review and placement in `deliverables/` as `Team35_HPML_Final_Report.pdf` |
 | Final presentation | Not found in the repository; team must supply `Team35_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
@@ -204,14 +204,14 @@ Open `http://localhost:8000/results/dashboard/`. Audit duration is machine-depen
 
 ## 7. Experiment Tracking
 
-- **Dashboard:** [GitHub Pages target](https://srikarkovvuri.github.io/moe-kernel-inference/), pending owner enablement and successful deployment.
+- **Dashboard:** [Public GitHub Pages dashboard](https://srikarkovvuri.github.io/moe-kernel-inference/).
 - **Platform:** Static HTML/JavaScript export hosted on GitHub Pages; this is an archived-results viewer, not a live logging service.
 - **Saved export:** [`results/dashboard/`](results/dashboard/), with source file paths and Git blob SHAs in `data/archive.json`.
 - **Run tags:** `stock` = baseline; other Phase 2 variants = candidates. Final H100 comparison uses `A_Y` = stock A versus fused Y, with `serve` and `repeat` identifying the two allocations.
 - **Views:** Hardware/workload/concurrency comparison, run table, CSV export, telemetry, quality records, and the final H100 paired summaries.
 - **Coverage limits:** Selected archived studies, not every repository run. Training/validation curves are not supplied for this inference study. The final kernel's frozen development selection is in [selection.json](t8_parity/selection.json); the viewer does not present an unrecorded hyperparameter sweep.
 
-The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publishes only `results/dashboard/`. The repository owner must enable **Settings → Pages → Source: GitHub Actions**. Publication is not confirmed until the deployment succeeds and the public URL opens without authentication.
+The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publishes only `results/dashboard/`. GitHub Pages is enabled with **Source: GitHub Actions**. [Deployment 50356001204](https://github.com/SrikarKovvuri/moe-kernel-inference/actions/runs/50356001204) succeeded on December 18, 2026; the dashboard and its source data were verified to return HTTP 200 without authentication.
 
 ## 8. Correctness, Trade-offs and Observations
 
