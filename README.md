@@ -6,9 +6,12 @@
 
 ## Team Information
 
-- **Team ID:** Pending confirmation from the team.
-- **Members:** Aedin Pereira, Srikar Kovvuri, David Samtani, as listed in the [midpoint report](reports/midpoint-report.md).
-- **UNIs, confirmed GitHub handles, individual roles, and contact:** Pending confirmation from the team.
+- **Team ID:** 35
+- **Members:**
+  - David Samtani — **dws2141**
+  - Srikar Kovvuri — **srk2211**
+  - Aedin Pereira — **ap4672**
+- **Confirmed GitHub handles, individual roles, and contact:** Pending confirmation from the team.
 
 ### Contribution Statements
 
@@ -25,8 +28,8 @@ Each member must supply their own 2–4 sentence statement naming their technica
 | GitHub repository | [SrikarKovvuri/moe-kernel-inference](https://github.com/SrikarKovvuri/moe-kernel-inference) |
 | Experiment-tracking dashboard | [GitHub Pages target](https://srikarkovvuri.github.io/moe-kernel-inference/) — deployment pending owner setup; [static export](results/dashboard/) is available |
 | Existing paper PDF | [PhaseMoE.pdf](output/pdf/PhaseMoE.pdf) · [LaTeX source](paper/PhaseMoE.tex) |
-| Final report submission file | Pending Team ID, final review, and placement in `deliverables/` as `Team<ID>_HPML_Final_Report.pdf` |
-| Final presentation | Not found in the repository; team must supply `Team<ID>_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
+| Final report submission file | Pending final review and placement in `deliverables/` as `Team35_HPML_Final_Report.pdf` |
+| Final presentation | Not found in the repository; team must supply `Team35_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
 
 The current paper is an existing artifact, not a verified CourseWorks submission. The team must confirm the final report and presentation uploaded to CourseWorks are identical to the repository deliverables.
 
