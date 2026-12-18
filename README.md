@@ -1,233 +1,264 @@
-# PhaseMoE: small-batch MoE inference
+# HPML Final Project: PhaseMoE — Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference
 
-## Paper
+> **Course:** COMS 6998 High Performance Machine Learning, Columbia University
+> **Semester:** Fall 2026
+> **Instructor:** Dr. Kaoutar El Maghraoui
 
-[**PhaseMoE: Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference**](output/pdf/PhaseMoE.pdf)
-([IEEE LaTeX source](paper/PhaseMoE.tex) · [vector figures](paper/figures/)).
+## Team Information
 
-For Overleaf, upload `PhaseMoE.tex` and its sibling `figures/` directory together.
-The references are in the source. To compile locally from the repository root,
-run `tectonic --outdir output/pdf paper/PhaseMoE.tex` with Tectonic 0.17.
-The included figures are ready to use.
+- **Team ID:** Pending confirmation from the team.
+- **Members:** Aedin Pereira, Srikar Kovvuri, David Samtani, as listed in the [midpoint report](reports/midpoint-report.md).
+- **UNIs, confirmed GitHub handles, individual roles, and contact:** Pending confirmation from the team.
 
-To check the archived results or redraw the figures, run these commands from
-the repository root with Python 3.12. The checks use the standard library.
-The figure script uses NumPy 2.1.3 and Matplotlib 3.10.1. Neither step launches
-a benchmark or loads model weights.
+### Contribution Statements
 
-```sh
-python paper/check_results.py
-python paper/figures.py
+Each member must supply their own 2–4 sentence statement naming their technical work, files, and workflow steps. Commit authorship alone is not a contribution statement.
+
+- **Aedin Pereira:** Pending member-authored statement.
+- **Srikar Kovvuri:** Pending member-authored statement.
+- **David Samtani:** Pending member-authored statement.
+
+## Submission Links
+
+| Item | Link / status |
+| --- | --- |
+| GitHub repository | [SrikarKovvuri/moe-kernel-inference](https://github.com/SrikarKovvuri/moe-kernel-inference) |
+| Experiment-tracking dashboard | [GitHub Pages target](https://srikarkovvuri.github.io/moe-kernel-inference/) — deployment pending owner setup; [static export](results/dashboard/) is available |
+| Existing paper PDF | [PhaseMoE.pdf](output/pdf/PhaseMoE.pdf) · [LaTeX source](paper/PhaseMoE.tex) |
+| Final report submission file | Pending Team ID, final review, and placement in `deliverables/` as `Team<ID>_HPML_Final_Report.pdf` |
+| Final presentation | Not found in the repository; team must supply `Team<ID>_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
+
+The current paper is an existing artifact, not a verified CourseWorks submission. The team must confirm the final report and presentation uploaded to CourseWorks are identical to the repository deliverables.
+
+---
+
+## 1. Problem Statement
+
+PhaseMoE targets **inference**, specifically small-batch autoregressive decoding in sparse mixture-of-experts models. The work studies route preparation and expert execution when a few tokens select uneven, overlapping sets of experts. The archived study examines scheduling overhead and repeated expert-weight access, then evaluates specialized routing and eight-row execution paths against production vLLM backends. The project scope and original analysis are documented in the [paper](paper/PhaseMoE.tex), [baseline design](docs/baseline-design.md), and [final H100 study](t8_parity/README.md).
+
+## 2. Model and Setup
+
+| Component | Recorded setup |
+| --- | --- |
+| Final model | Pretrained **Qwen3.5-35B-A3B**, BF16, full 40-layer language model, tensor parallelism 1; [checkpoint revision and preparation](qwen35_validation/REPRODUCE.md) |
+| Earlier model | OLMoE-1B-7B: 64 experts, top-8, hidden width 2048, intermediate width 1024; [baseline design](docs/baseline-design.md) |
+| Final software | Python 3.12; PyTorch **2.14.0+cu132**, Triton **3.8.0**, vLLM **0.35.0rc1.dev914+g349acd674**, FlashInfer **0.7.6.post1**; [recorded environment](t8_parity/REPRODUCE.md) |
+| Final hardware | One **NVIDIA H100 80 GB** per deployment; two independent serving allocations |
+| Additional hardware | L40S and RTX 4060 Laptop; [cross-hardware study](cross_hardware_validation/README.md), [local checks](t8_parity/REPRODUCE.md) |
+| Serving inputs | Pinned ShareGPT slice plus curated prompt cohorts; fingerprints and preparation in [workload manifest](qwen35_validation/results/workloads/manifest.json) and [preparation guide](qwen35_validation/REPRODUCE.md) |
+| Task evaluation | **128 GSM8K test questions**, selected by SHA-256 ranking, zero-shot, thinking disabled, up to 384 output tokens, concurrency eight; [manifest](t8_parity/gsm_manifest.json), [scorer](t8_parity/gsm.py) |
+| Dataset licenses | GSM8K upstream is linked from the [reproduction guide](t8_parity/REPRODUCE.md); licenses for all reused prompt/checkpoint sources still require team review. No new license assertion is made here. |
+| Changes from upstream | Worker-local, opt-in hook for eligible eight-row expert calls, installed before CUDA Graph capture; original upstream source is not edited by the research harness. A separate default-off native patch targets a different vLLM pin and is not the measured serving path. [Design](t8_parity/DESIGN.md), [patch status](t8_parity/upstream/README.md) |
+
+The [pinned local development requirements](requirements/validation-linux.txt) describe the RTX 4060 environment, **not** the final H100 stack. Do not use that file as a claim of H100 environment reproduction.
+
+## 3. Baseline, Bottleneck and Optimizations
+
+**Baseline:** Automatic vLLM with FlashInfer CuTeDSL SM90, unchanged model and BF16 precision. The final complete-block baseline averaged **142.34 µs GPU time** across 180 captured cases; stock serving medians at concurrency eight were **841.32** and **865.38 tokens/s** on the two allocations. [Block records](t8_parity/results/blocks.csv), [first serving summary](t8_parity/results/serve_summary.csv), [repeat summary](t8_parity/results/repeat_summary.csv).
+
+**Bottleneck evidence:** The existing [profile and controls](t8_nsight/README.md) distinguish route-map, reduction, and projection-path costs on three captured H100 inputs. The stock path launches four routed kernels versus three for PhaseMoE. The study reports that grouping benefit depends on expert reuse; it does not establish an H100 hardware-counter-based memory-bandwidth diagnosis. H100 Nsight Compute failed, while valid GPU timelines came from CUPTI. See [raw launch records](t8_nsight/results/cupti_kernels.csv) and the separate [RTX 4060 counter study](t8_nsight/COMPUTE.md).
+
+The following summarizes hypotheses and findings already documented in the linked studies; it introduces no new profiling interpretation.
+
+| Hypothesis from the study | Optimization | Predicted effect | Recorded measured effect |
+| --- | --- | --- | --- |
+| Small batches bound assignments per expert and permit cheaper schedule construction | Standalone schedule builder | Reduce schedule-construction overhead; no preregistered numerical prediction located | Builder 69.05 → 35.29 µs, 1.956×; complete OLMoE block 1.024×. [Recorded comparison](retest_vllm/05_metadata/fixed_mix.csv) |
+| Shared expert assignments can be handled inside projections | Implicit ownership/grouping | Avoid a separate schedule while sharing rows; no numerical prediction located | Outcome depends on matched projection geometry and reuse; see [matched study](execution_study/README.md), not a blanket speedup claim |
+| A fixed eight-row path can combine ballots, eight-wide tiles, fused activation and ordered reduction | Frozen fused Qwen kernel, arm Y | Reduce complete-block time while preserving the tested arithmetic contract | 142.34 → 129.66 µs; 180/180 exact block outputs. [Block evidence](t8_parity/results/blocks.csv) |
+| Complete-block improvements may carry into serving | Hook eligible expert calls before graph capture | Test end-to-end transfer; no universal predicted percentage | C8 paired throughput +7.91% and +5.17%; mixed first-token latency. [Serving study](t8_parity/README.md) |
+
+## 4. Results Summary
+
+Serving values below are medians from the archived summaries. Changes use **median paired ratios**, so they can differ from the ratio of the displayed medians. Negative latency changes mean lower latency.
+
+| Metric and scope | Baseline | Optimized | Change | Source |
+| --- | --- | --- | --- | --- |
+| Complete-block GPU latency, mean of per-case medians | 142.34 µs | 129.66 µs | 1.098× speedup | [180 cases](t8_parity/results/blocks.csv) |
+| C8 throughput, stock-first allocation | 841.32 tokens/s | 908.19 tokens/s | +7.91% paired | [Summary](t8_parity/results/serve_summary.csv) |
+| C8 throughput, fused-first allocation | 865.38 tokens/s | 908.80 tokens/s | +5.17% paired | [Summary](t8_parity/results/repeat_summary.csv) |
+| C8 inter-token latency p50, stock-first | 8.417 ms | 7.832 ms | −6.96% paired | [Summary](t8_parity/results/serve_summary.csv) |
+| C8 inter-token latency p50, fused-first | 8.260 ms | 7.682 ms | −6.86% paired | [Summary](t8_parity/results/repeat_summary.csv) |
+| C8 first-token latency p95, fused-first | 147.74 ms | 167.53 ms | +14.68% paired; regression | [Summary](t8_parity/results/repeat_summary.csv) |
+| GSM8K accuracy, each allocation | 81/128 (63.3%) | 81/128 (63.3%) | 0 percentage points | [First scores](t8_parity/results/serve_math.csv), [repeat scores](t8_parity/results/repeat_math.csv) |
+
+**Measurement method:** Complete-block results use 31 shuffled CUDA Graph rounds on 180 cases: nine request groups × five layers × four positions. Full-model serving uses five prompt rotations per warmed engine on each of two H100 allocations. Each C8 rotation streams 32 requests × 128 output tokens, greedy decode, prefix caching off, without HTTP. Separate scheduler replay and quality passes are not timed primary requests. Fixed-continuation scoring excludes one warm replay. See the [full timing and warm-up protocol](t8_parity/REPRODUCE.md).
+
+**Headline result:** The archived Qwen3.5 BF16 C8 study reports +5.17% to +7.91% paired throughput on two H100 allocations, with a first-token tail regression on one allocation and incomplete live-response agreement.
+
+No training-time result is claimed. Final-study peak GPU memory is not inferred from a different study's telemetry.
+
+## 5. Repository Structure
+
+```text
+.
+├── README.md                    # HPML final-project summary
+├── PROJECT_HISTORY.md           # Preserved previous README and study index
+├── pyproject.toml               # Root package and optional dependencies
+├── requirements/                # Pinned local development environment
+├── scripts/                     # Root baseline runners and report tools
+├── src/phasemoe/                # Conservative OLMoE baseline
+├── tests/                       # Root correctness tests
+├── docs/                        # Baseline design, plans and cluster guide
+├── investigation/               # Independent audit and controlled experiments
+├── block_study/                 # Complete-block and scaling measurements
+├── retest_vllm/                 # Matched execution and metadata retests
+├── vllm_main_integration/        # Production-integration experiments
+├── implicit_grouping/           # Implicit ownership experiments
+├── cross_hardware_validation/   # L40S/H100 comparisons
+├── qwen35_validation/            # Qwen checkpoint, routes and validation
+├── t8_dispatch/                 # Eight-row dispatch study
+├── t8_parity/                   # Final fused block and serving results
+├── t8_nsight/                   # GPU timeline, controls and offline viewer
+├── results/dashboard/           # Static dashboard and archived source data
+├── paper/                       # IEEE LaTeX source and vector figures
+├── output/pdf/PhaseMoE.pdf       # Existing paper PDF
+└── design_mockups/              # Nonfunctional .example sketches; not results
 ```
 
-The measurements come from [commit a8c9537](https://github.com/SrikarKovvuri/moe-kernel-inference/tree/a8c95376f30d9c045d46ca72c422230d463f2347).
-The linked studies document their hardware, dependencies and original commands.
+`LICENSE`, root `requirements.txt`/`environment.yml`, root `configs/`, and final `deliverables/` are not currently present. Experiment-specific configurations, manifests, and frozen selections are in the study directories. The team must decide whether to consolidate these to meet the submission layout.
 
-| Paper result | Archived data and protocol |
-| --- | --- |
-| Profile and early experiments | [Stage durations](vllm_main_integration/profiling/kernel_stages.csv), [profile setup](vllm_main_integration/REPRODUCE.md), [early controls](investigation/raw_results/controlled-ablations.json), [retests](retest_vllm/REPRODUCE.md) |
-| Routing and scheduling | [Overlap sweep](implicit_grouping/REPRODUCE.md), [standalone comparison](retest_vllm/05_metadata/fixed_mix.csv), [pretrained routes](qwen35_validation/REPRODUCE.md), [matched readers](execution_study/REPRODUCE.md) |
-| Block timing and correctness | [Eight-wide tiles](t8_dispatch/REPRODUCE.md), [180 cases](t8_parity/results/blocks.csv), [grouping ablation](t8_nsight/results/latency.csv), [laptop memory counters](t8_nsight/COMPUTE.md) |
-| Full-model serving | [Runtime and quality checks](t8_parity/REPRODUCE.md), [stock first](t8_parity/results/serve_pairs.csv), [PhaseMoE first](t8_parity/results/repeat_pairs.csv) |
+## 6. How to Reproduce
 
-## H100 decode experiments
+### 6.1 Environment
 
-The [Qwen3.5 serving study](t8_parity/README.md) measured **7.91% and 5.17%
-higher throughput** than automatic vLLM at concurrency eight on two H100
-allocations. First-token latency varied and some generated responses differed.
-The [GPU timeline and controls](t8_nsight/README.md) show where the time went
-on three captured inputs. With 62 distinct experts, most of the 15.0 µs block
-saving remained after giving FlashInfer a free route map and the same reduction.
-With 19 distinct experts, turning off grouping inside PhaseMoE cost 52.0 µs.
+```bash
+git clone https://github.com/SrikarKovvuri/moe-kernel-inference.git
+cd moe-kernel-inference
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-[Offline replay viewer](t8_nsight/results/explore.html) ·
-[Competitive baselines](execution_study/README.md) ·
-[Eight-row dispatch](t8_dispatch/README.md) ·
-[Initial serving results](t8_serving/README.md) ·
-[Opt-in patch draft](t8_parity/upstream/README.md)
+For the local Linux/WSL CUDA baseline, install the recorded stack:
 
-## Original midpoint and experiment history
+```bash
+python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements/validation-linux.txt
+python -m pip install -e . --no-deps
+```
 
-The root project preserves the conservative midpoint checkpoint, which establishes
-and characterizes an OLMoE-shaped MoE baseline.
-The team's second-half research is to independently design, implement and evaluate
-GPU execution strategies for uneven expert workloads. No proposed optimization or
-optimization speedup is part of that baseline checkpoint.
+The final H100 study uses the separate stack in Section 2 and its [reproduction guide](t8_parity/REPRODUCE.md). Full-model replication needs an H100 80 GB, the pinned checkpoint, prepared states, and a funded workspace. The CPU audit below needs only Python 3.12 and the standard library; it does not require model weights, CUDA, or cloud credentials.
 
-The original brute-force fusion experiment is separately available in
-[approach_1_individual_kernel_fusion](approach_1_individual_kernel_fusion/README.md),
-with its original source, tests, raw measurements, and an isolated runner. It is a
-historical attempt with negative results, not a finished research contribution.
-The commands below run the root baseline; approach-specific commands are in that
-folder's README. Neither package imports the other.
+### 6.2 Data
 
-The separate [implementation and performance investigation](investigation/README.md)
-audits that attempt with independent correctness checks, controlled experiments,
-and profiling. It preserves the original kernels and labels diagnostic code separately.
+Weights and original prompt text are not committed. Follow [Qwen environment/data preparation](qwen35_validation/REPRODUCE.md) for checkpoint revision, source prompt fingerprints, private volumes and captured states. [prepare_gsm.py](t8_parity/prepare_gsm.py) reconstructs the pinned 128-question GSM8K input selection:
 
-The [occupancy-specialized down-projection experiment](occupancy_specialized_down/README.md)
-tests M=1..64 tokens per expert against tuned grouped baselines on the local RTX 4060.
-No tested specialization passed the three-trial repeatability threshold; its
-[report](occupancy_specialized_down/reports/report.md) includes the complete table,
-plot, raw measurements and reproduction commands. It is isolated from the midpoint.
+```bash
+python t8_parity/prepare_gsm.py --out /tmp/phasemoe-gsm
+```
 
-The [mixed-batch bucketing report](mixed_batch_bucketing/results/report.md) compares
-one grouped down GEMM with precomputed exact-count buckets on two synthetic mixes
-and six first-layer prefill routes. One launch finished sooner in every mixed
-trial, including when each bucket used its own tuned tile.
+This preparation accesses upstream data; it is not required for auditing the archived headline results. Review upstream dataset and model licenses before redistributing inputs.
 
-The [complete expert-block study](block_study/REPORT.md) measures routing preparation,
-direct assignment indexing, and token-count dispatch on the local RTX 4060 Laptop.
-Each approach has its own implementation, frozen configurations and measurements:
+### 6.3 Baseline and Optimized Runs
 
-- [Fused metadata preparation](metadata_fusion/README.md)
-- [Direct-indexed expert execution](direct_indexed/README.md)
-- [Token-count dispatch](adaptive_execution/README.md)
+CPU baseline smoke test:
 
-The study also includes [controlled grouped-GEMM scaling](block_study/SCALING.md),
-a [matched and tuned vLLM comparison](production_baseline/README.md), and
-[commands for reproducing the measurements](block_study/REPRODUCE.md).
-
-The [16-to-17 assignment cliff study](occupancy_cliff/README.md) tests how much
-of a row-tile boundary survives production tuning. On the RTX 4060 Laptop,
-the best full-block configuration selected for each shape from 57 candidates
-took 41–43% longer across five trials for 6.25% more useful work. A separate
-control holds the batch at 512 assignments and varies the number of experts
-that cross the boundary.
-
-The [router-generated schedule experiment](router_generated_schedule/README.md)
-compares the complete routed layer against vLLM. On remixed decode requests
-its tuned packed candidate measured 1.052× by graph events and 1.043× by
-synchronized graph wall time. The [matched vLLM retests](retest_vllm/README.md)
-add the missing standalone schedule builder and evaluate six expert-execution
-ideas. On the original high-overlap T8 decode batches, specializing the
-builder saved 47.1 µs and placing that same builder inside the router saved
-a further 6.7 µs per layer. On the remixed batches the respective savings
-were 38.0 and 0.2 µs. [Builder measurements](retest_vllm/baseline/README.md).
-
-The [Phase 1 vLLM integration study](vllm_main_integration/README.md) replays trained
-OLMoE layers 0, 8 and 15 on a pinned vLLM main build. It separates the effect of
-grouping two tokens from faster metadata construction and router fusion, tests a
-guarded 62-line production patch, and measures a competing upstream CUDA change.
-The [reproduction guide](vllm_main_integration/REPRODUCE.md) includes the local
-benchmarks and the planned Columbia GPU and full-model serving runs.
-
-The [Phase 1.5 implicit grouping study](implicit_grouping/README.md) tests whether
-expert kernels can find shared rows directly from top-8 IDs. On 60 trained
-two-token OLMoE cases the owner averaged 1.079× over tuned vLLM and 1.078× on
-repeat. The existing standalone builder performed similarly. The study also
-tests synthetic 128- and 256-expert shapes and a small native dispatch change
-that regressed on disjoint routes.
-
-[Phase 2](cross_hardware_validation/) compares the same workloads on L40S
-and H100, including complete OLMoE serving. The strongest grouping gains were
-on synthetic 256-expert batches. The verified L40S serving gain was 0.29%
-at concurrency two.
-
-[Phase 3](qwen35_validation/) tests the original BF16 Qwen3.5-35B-A3B
-checkpoint on H100. At eight decode rows, implicit grouping sped up the
-complete MoE block by 8.84% and 9.63% over unchanged Triton on two GPUs.
-Its advantage over a separate schedule builder was 0.43% and 0.60%.
-Automatic vLLM already grouped experts with FlashInfer. Full-model
-generation differed across backends, limiting the production claim.
-
-## What is implemented
-
-- OLMoE-1B-7B dimensions: 64 experts, top-8 routing, hidden width 2048,
-  intermediate width 1024; selected top-k probabilities are not renormalized.
-- Independent FP32 token-wise oracle and an expert-loop PyTorch reference.
-- A fixed Triton grouped-GEMM baseline with a separate output reduction.
-- Deterministic uniform, balanced and skewed synthetic routing; occupancy counts/histograms.
-- Baseline correctness tests, eager latency measurement, basic stage profiling and plots.
-
-All active experts use the same grouped projection path. The retained baseline
-is extracted from the existing grouped implementation, not a new optimization.
-Its gate/up stage computes both projections and SiLU multiplication in one launch;
-its down projection materializes every routed row before output reduction.
-The root baseline has no selectable strategy, threshold policy, alternative
-dispatcher or tuning tool.
-See [baseline design](docs/baseline-design.md) for the exact scope and limitations.
-
-The PyTorch reference loops over experts; it is **not** a grouped-GEMM implementation.
-The custom Triton baseline is a reproducible starting point, not an established
-production-performance standard or the team's final kernel design.
-
-## Setup and correctness
-
-Python 3.10+ is required. Install the appropriate PyTorch build in an isolated environment.
-For CPU development:
-
-```sh
-python -m venv .venv
-# Activate the environment for your shell.
+```bash
 python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e ".[dev,plots]"
+python -m pip install -e '.[dev,plots]'
 python -m pytest -q
 python -m phasemoe.benchmark --preset tiny --device cpu --tokens 1 8 \
   --warmup 1 --repetitions 3 --output runs/cpu-smoke.json
 ```
 
-CPU tests skip GPU cases and do not require Triton. No checkpoint is downloaded.
-For the validated Linux/WSL CUDA stack, install CUDA PyTorch first, then the GPU extra:
+This validates the root baseline; it does not reproduce the H100 speedup. A fresh baseline/optimized H100 campaign requires the frozen setup and explicit paid-run commands in [t8_parity/REPRODUCE.md](t8_parity/REPRODUCE.md). The campaign compares stock A and fused Y. No paid job is launched by the offline commands below.
 
-```sh
-python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -e ".[dev,plots,gpu]"
-python -m pytest -q
-bash scripts/run_midpoint.sh runs/midpoint
+### 6.4 Evaluation
+
+```bash
+python -m unittest t8_parity.test_gsm t8_parity.test_analysis
+python paper/check_results.py
 ```
 
-Exact development versions are in [requirements/validation-linux.txt](requirements/validation-linux.txt).
-The runner executes tests, 18 BF16 cases (T=1/8/128, three routing distributions,
-two baselines), basic stage profiling and figures. It does not install packages or submit jobs.
-The [cluster guide](docs/cluster-runbook.md) explains the Slurm template.
+For new local CUDA numerical checks, use `python -m t8_parity.test_local` in the recorded CUDA environment. [The guide](t8_parity/REPRODUCE.md) documents six layouts, post-capture slot changes, poisoned unused rows, independent FP32 products, and the H100 task-quality checks.
 
-## Individual experiments
+### 6.5 Profiling
 
-```sh
-python -m phasemoe.benchmark --preset olmoe --device cuda --dtype bfloat16 \
-  --tokens 1 8 128 --distributions uniform balanced skewed \
-  --backends torch triton_grouped --warmup 20 --repetitions 100 \
-  --output runs/baseline.json
-python -m phasemoe.profiling --tokens 8 --warmup 20 --repetitions 100 \
-  --output runs/profile.json --trace runs/trace.json
-python -m phasemoe.plots runs/baseline.json --output runs/figures
+Offline profile audit and viewer regeneration:
+
+```bash
+python -m unittest t8_nsight.test_analysis
+python t8_nsight/analyze.py
+python t8_nsight/viewer.py
 ```
 
-Full-block timing includes route packing, grouped projections, activation,
-allocation and weighted output reduction. It excludes router logits/top-k,
-attention, normalization and model loading. Inputs, weights and routes are synthetic;
-small token counts are not actual decode and large counts are not model prefill.
-Both synchronized wall time and CUDA-event samples are retained. Isolated stage
-medians must not be summed into an end-to-end latency claim.
+Open [the offline GPU launch viewer](t8_nsight/results/explore.html) locally. New captures require compatible hardware, original states and the [recorded profiling procedure](t8_nsight/README.md#reproduction). H100 hardware counters remain unavailable in these archives.
 
-## Midpoint evidence and remaining work
+### 6.6 Quickstart: Headline Result
 
-Read the [midpoint report](reports/midpoint-report.md), [PDF](reports/midpoint-report.pdf),
-[Word draft](reports/midpoint-report.docx), and [evidence index](reports/README.md).
-Preliminary measurements use a power-constrained RTX 4060 Laptop under WSL2.
-They characterize this baseline; they do not establish target-GPU performance or
-validate any future optimization. Raw samples, correctness tolerances, hardware,
-source hashes and dirty-tree status are recorded. Measurements collected during
-the restructure retain their original metadata; use the recorded source hashes
-and the checkpoint files, not the parent Git revision alone, to identify that code.
+These CPU commands **verify the saved headline measurements**; they do not rerun GPU inference or recreate timing samples:
 
-The [research plan](docs/experiment-plan.md) covers target-GPU replication,
-stronger external baselines, real routing data, and independent kernel exploration.
-Fusion scope, execution strategies and scheduling policy remain open decisions.
+```bash
+python paper/check_results.py
+python -m unittest t8_parity.test_gsm t8_parity.test_analysis
+python -m http.server 8000
+```
 
-## Important Links
-- [Repository](https://github.com/SrikarKovvuri/moe-kernel-inference)
-- [OLMoE paper](https://arxiv.org/abs/2409.02060)
-- [OLMoE configuration](https://huggingface.co/allenai/OLMoE-1B-7B-0924/blob/6d84c48581ece794365f2b8e9cfb043c68ade9c5/config.json)
-- [Triton grouped-GEMM tutorial](https://triton-lang.org/main/getting-started/tutorials/08-grouped-gemm.html)
+Open `http://localhost:8000/results/dashboard/`. Audit duration is machine-dependent; no fresh GPU runtime estimate has been measured here. For fresh H100 measurements, follow [the paid reproduction protocol](t8_parity/REPRODUCE.md#paid-reproduction-on-h100).
 
-## Experiment dashboard
+**Checkpoints:** Not needed for archived-data checks. Fresh inference requires [the pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-35B-A3B/tree/2508b2437e382c605eb0fc52b83f5545960f6b4a); earlier OLMoE studies have their own model manifests.
 
-[Static experiment dashboard](results/dashboard/) · [Owner-private hosted preview](https://phasemoe-experiments-dec18.aedinpereira.chatgpt.site)
+## 7. Experiment Tracking
 
-The static export includes archived baseline/candidate serving comparisons, system
-telemetry, run configurations, CSV export, and source provenance. See its README
-for local viewing and static hosting. It displays a selected subset of experiments.
-Dashboard code was generated with AI assistance. The isolated `design_mockups/`
-files are nonfunctional interface sketches and are excluded from all results.
+- **Dashboard:** [GitHub Pages target](https://srikarkovvuri.github.io/moe-kernel-inference/), pending owner enablement and successful deployment.
+- **Platform:** Static HTML/JavaScript export hosted on GitHub Pages; this is an archived-results viewer, not a live logging service.
+- **Saved export:** [`results/dashboard/`](results/dashboard/), with source file paths and Git blob SHAs in `data/archive.json`.
+- **Run tags:** `stock` = baseline; other Phase 2 variants = candidates. Final H100 comparison uses `A_Y` = stock A versus fused Y, with `serve` and `repeat` identifying the two allocations.
+- **Views:** Hardware/workload/concurrency comparison, run table, CSV export, telemetry, quality records, and the final H100 paired summaries.
+- **Coverage limits:** Selected archived studies, not every repository run. Training/validation curves are not supplied for this inference study. The final kernel's frozen development selection is in [selection.json](t8_parity/selection.json); the viewer does not present an unrecorded hyperparameter sweep.
+
+The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publishes only `results/dashboard/`. The repository owner must enable **Settings → Pages → Source: GitHub Actions**. Publication is not confirmed until the deployment succeeds and the public URL opens without authentication.
+
+## 8. Correctness, Trade-offs and Observations
+
+**Correctness and quality checks, as reported in the existing studies:**
+
+- Fused Y matched stock bitwise on **180/180 complete-block cases**; the earlier packed X matched **0/180**. [Block data](t8_parity/results/blocks.csv).
+- Twenty intermediate probes found zero differing BF16 elements among **3,604,480** compared elements. A separate FP32 reference passed the recorded tolerance checks. [Numerical protocol](t8_parity/REPRODUCE.md), [original analysis](t8_parity/README.md).
+- Stock and fused produced identical sequences on all **128 GSM8K questions** in each allocation and both scored **81/128**. The same small question set was reused; this is not proof of general quality equivalence. [Scores](t8_parity/results/serve_math.csv), [repeat](t8_parity/results/repeat_math.csv).
+- Timed live C8 responses matched **113/160** and **125/160**. These results remain separate from the bitwise replay and task-quality checks. [Serving summaries](t8_parity/README.md).
+
+**Recorded observations and limitations:**
+
+- **Eight-row specialization:** Complete-block means fell from 142.34 to 129.66 µs under the tested contract. See [design and original explanation](t8_parity/DESIGN.md).
+- **Reuse dependence:** Disabling grouping cost 52.032 µs on the 19-expert probe, but did not hurt the 62-expert probe. These are three illustrative inputs, not population frequencies. [Ablation records and interpretation](t8_nsight/README.md).
+- **Trade-offs:** The final path is narrowly guarded by executed shape, backend and precision; generalization to other shapes and the separate native H100 patch remains open. C8 first-token p95 regressed by 14.68% in the reversed allocation. [Study disposition](t8_parity/README.md#disposition).
+- **What did not work:** Mixed-batch bucketing and several earlier specializations did not beat the chosen grouped controls consistently. Preserve these negative results. [Bucketing report](mixed_batch_bucketing/results/report.md), [down-projection study](occupancy_specialized_down/reports/report.md).
+- **Attribution limits:** Do not sum overlapping kernel lifetimes or infer a proven H100 bandwidth reduction from these traces. The existing study separates observations from attribution. [Profiler limitations](t8_nsight/README.md).
+
+![Recorded block and serving comparisons](t8_parity/results/comparison.png)
+
+![Recorded GPU timeline and controls](t8_nsight/results/profile.png)
+
+## 9. AI Use Disclosure
+
+**Did your team use any AI tool in this project?**
+
+- [x] Yes, as described below. This records assistance observed in the current work; the team must add any earlier AI use.
+
+| Tool | What it was used for | Files or sections affected | Checks performed |
+| --- | --- | --- | --- |
+| OpenAI Codex / ChatGPT | Generated isolated nonfunctional interface sketches | `design_mockups/` | Python syntax and JSON checks; explicitly excluded from experimental evidence |
+| OpenAI Codex / ChatGPT | Implemented the static experiment dashboard and Pages workflow | `results/dashboard/`, `.github/workflows/deploy-dashboard.yml` | Source archive checks, JavaScript syntax, browser loading/filter/layout checks, deployment status checks |
+| OpenAI Codex / ChatGPT | Reorganized the README to this template and summarized existing repository evidence with links | `README.md`, preserved previous text in `PROJECT_HISTORY.md` | Archived numerical audit and linked-file checks; team review still required |
+
+The README summarizes pre-existing study interpretations with attribution. AI was not used in this task to rerun experiments or generate new profiling conclusions. The team must review the course policy, disclose any earlier substantive AI assistance, and insert the same completed disclosure in the final report appendix. No team-wide authorship attestation is made on members' behalf here.
+
+## 10. License and Citation
+
+**License:** No repository-level `LICENSE` file was found. The team must choose a license and review third-party source licenses; this README does not grant a license.
+
+```bibtex
+@misc{phasemoe2026hpml,
+  title = {PhaseMoE: Exploiting Expert Reuse in Small-Batch Mixture-of-Experts Inference},
+  author = {{PhaseMoE Project Team}},
+  year = {2026},
+  note = {HPML Fall 2026 Final Project, Columbia University},
+  url = {https://github.com/SrikarKovvuri/moe-kernel-inference}
+}
+```
+
+Replace the collective author with confirmed member names if required for the final citation.
+
+**Contact:** Pending team-provided address.
+
+For the full experiment history, original baseline instructions and study index, see [PROJECT_HISTORY.md](PROJECT_HISTORY.md).

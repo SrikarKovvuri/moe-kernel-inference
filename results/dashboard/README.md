@@ -24,3 +24,13 @@ and is not experimental evidence or a performance contribution.
 Dashboard code was generated with AI assistance; no profiling interpretation or
 new performance reasoning is supplied. Comparisons are arithmetic views of
 archived measurements. See each source study for its original analysis.
+
+## GitHub Pages
+
+The deployment workflow publishes this directory at
+https://srikarkovvuri.github.io/moe-kernel-inference/ after changes reach main.
+The repository owner must first set Settings → Pages → Source to GitHub Actions.
+Check the workflow status before using this target URL as a live submission link.
+
+The final H100 table includes the archived stock-first and fused-first paired
+summaries and GSM8K task scores, separately from the earlier cross-hardware study.
