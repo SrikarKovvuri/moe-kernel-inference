@@ -31,6 +31,8 @@ Each member must supply their own 2–4 sentence statement naming their technica
 | Final report submission file | Pending final review and placement in `deliverables/` as `Team35_HPML_Final_Report.pdf` |
 | Final presentation | Not found in the repository; team must supply `Team35_HPML_Final_Presentation.pptx` or `.pdf` in `deliverables/` |
 
+The current paper is 10 pages, with main content continuing onto page 10 before the references. It needs revision to meet the six-page main-content limit. The LaTeX source does not currently include the dashboard URL or an AI-use appendix.
+
 The current paper is an existing artifact, not a verified CourseWorks submission. The team must confirm the final report and presentation uploaded to CourseWorks are identical to the repository deliverables.
 
 ---
