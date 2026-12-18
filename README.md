@@ -263,7 +263,13 @@ The workflow [deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) publ
 
 ## 9. AI Use Disclosure
 
-**Pending team completion before submission.**
+**Did your team use any AI tool in this project?** Yes.
+
+We used Cursor Tab for AI-assisted code completion and help writing code. We also used AI to help organize our thoughts and express our existing ideas in clearer language.
+
+OpenAI Codex / ChatGPT also helped create the experiment dashboard, GitHub Pages workflow, and isolated nonfunctional interface sketches, and helped format and edit this README. Checks performed during that work included syntax validation, archived-result audits, browser checks, and deployment verification. The interface sketches are not experimental evidence.
+
+The team should review this disclosure, add any other AI assistance, and include the same completed disclosure in the final report appendix before submission.
 
 ## 10. License and Citation
 
